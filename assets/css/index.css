@@ -117,14 +117,8 @@ nav ul {
 #menu-desplegable a:hover {
     background-color: #f2f2f2; /* Color de fondo al pasar el mouse */
 }
-.carousel-image-container {
-    width: 70%; /* Ancho del contenedor de imagen */
-    height: 300px; /* Altura del contenedor de imagen */
-    overflow: hidden; /* Ocultar contenido que se desborda del contenedor */
-    margin: 0 auto; /* Centrar horizontalmente el contenedor */
-}
 
-.carousel-image-container img {
-    width: 20%; /* Ajustar la imagen al ancho del contenedor */
-    height: auto; /* Altura automática para mantener la relación de aspecto */
+.carousel-inner .carousel-item img {
+    width: 300px; /* Establece el ancho deseado */
+    height: auto; /* Mantiene la proporción de aspecto */
 }
