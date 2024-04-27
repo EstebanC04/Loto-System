@@ -1,6 +1,4 @@
 <?php
-// En la clase Categoria
-require_once  '/loto/model/conexion.php';
 
 class Categoria {
     public $idCategoria;
@@ -15,8 +13,6 @@ class Categoria {
         $categorias = [];
 
         // Establecer la conexión a la base de datos
-        require_once '/loto/model/connexion.php'; // Ajusta la ruta según tu estructura de archivos
-
         try {
             // Consulta SQL para obtener todas las categorías
             $sql = "SELECT * FROM categoria";
