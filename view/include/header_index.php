@@ -15,7 +15,7 @@
         <nav class="navbar navbar-expand-lg navbar-light bg-light">
             <div class="container">
                 <a class="navbar-brand" href="#">
-                    <img src="/loto/assets/images/logo/logo-loto.png" alt="Logo" style="max-height: 40px;">
+                    <img src="/loto/assets/images/logo/logo-loto.png" alt="Logo" style="max-height: 40px;" href="/loto/index.php" >
                 </a>
                 <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -42,6 +42,10 @@
     <div id="loader-wrapper">
         <div id="loader"></div>
     </div>
+    
+    <button id="btnSubir" title="Volver arriba">
+        <i class="fas fa-arrow-up"></i>
+    </button>
     
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>

@@ -61,14 +61,12 @@ header {
     transition: all 0.3s ease;
 }
 
-/* Cambiar el color de fondo y el texto al pasar el mouse sobre el menú */
 #navbarNav li a:hover {
     background-color: #57b572;
     color: white;
     padding: 15px 20px;
 }   
 
-/* Alinea el menú al centro */
 nav ul {
     display: flex;
     justify-content: center;
@@ -76,7 +74,7 @@ nav ul {
     height: 100%;
 }
 
-/* Estilo para las opciones del menú desplegable */
+/* Estilo carrusel categorias*/
 .items{
   width:90%;
   margin:0px auto;
@@ -88,30 +86,6 @@ nav ul {
 .slick-slide img{
   width:100%;
   border: 0px solid #fff;
-}
-
-/* Estilos para las flechas de navegación del carrusel Slick */
-.slick-prev,
-.slick-next {
-    font-size: 0; /* Oculta el texto de las flechas */
-    line-height: 0; /* Asegura que la altura de la línea sea 0 */
-    position: absolute; /* Posición absoluta para que las flechas puedan ser posicionadas */
-    top: 50%; /* Alinea las flechas verticalmente en el centro */
-    width: 20px; /* Ancho de las flechas */
-    height: 20px; /* Altura de las flechas */
-    transform: translate(0, -50%); /* Desplaza las flechas verticalmente en un 50% hacia arriba */
-    z-index: 1; /* Asegura que las flechas estén por encima del contenido */
-    cursor: pointer; /* Cambia el cursor al pasar sobre las flechas */
-}
-
-.slick-prev {
-    left: 10px; /* Posiciona la flecha izquierda 10px desde el borde izquierdo */
-    background: url('/loto/assets/images/carrusel/left.png') center/cover; /* Establece la imagen de la flecha izquierda */
-}
-
-.slick-next {
-    right: 10px; /* Posiciona la flecha derecha 10px desde el borde derecho */
-    background: url('/loto/assets/images/carrusel/right.png') center/cover; /* Establece la imagen de la flecha derecha */
 }
 
 .card-product {
@@ -138,4 +112,45 @@ nav ul {
 
 .card-product .btn-primary {
     margin-top: 10px;
+}
+
+.card-product .ver-productos-btn {
+    margin-left: 50px;
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #57b572; /* Color verde */
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Estilo para el botón "Ver productos" en hover */
+.card-product .ver-productos-btn:hover {
+    background-color: white; /* Fondo blanco */
+    color: #57b572; /* Letras verdes */
+}
+
+/* Botón subir */
+#btnSubir {
+    display: none; 
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 999; 
+    background-color: #57b572;
+    border: none;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    color: whitw;
+}
+
+#btnSubir:hover {
+    background-color: #45a462;
 }
