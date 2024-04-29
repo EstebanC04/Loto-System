@@ -2,6 +2,7 @@
 
 include '../model/entities/Categoria.php';
 include '../model/entities/Producto.php';
+include '../model/conexion.php';
 
 // Usando filter_input para acceder a los datos de $_SERVER y $_GET de manera segura
 

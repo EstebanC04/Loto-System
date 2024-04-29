@@ -49,56 +49,62 @@ $(document).ready(function() {
 //Categorias&Productos
 //----------------
 
-$(document).ready(function() {
-    // Lógica para cargar las categorías al cargar la página
-    cargarCategorias();
-
-    // Lógica para cargar productos por categoría cuando se hace clic en una categoría
-    $('.categoria-btn').click(function() {
+ $(document).ready(function() {
+    $('.ver-productos-btn').click(function() {
         var idCategoria = $(this).data('id');
-        cargarProductosPorCategoria(idCategoria);
+        $.ajax({
+            url: '/loto/controller/controllerCategoria.php',
+            type: 'GET',
+            data: { action: 'getProductosByCategoria', idCategoria: idCategoria },
+            dataType: 'json',
+            success: function(response) {
+                // Limpiar el contenedor de productos
+                $('#productos-container').empty();
+                if (response.length > 0) {
+                    // Si hay productos, agregarlos al modal
+                    $.each(response, function(index, producto) {
+                        var rutaImagen = producto.imagen; // Utilizar la ruta directamente desde la respuesta JSON
+                        var card = '<div class="col-md-4 mb-4">';
+                        card += '<div class="card card-product">';
+                        card += '<img src="' + rutaImagen + '" alt="' + producto.producto + '" class="card-img-top">';
+                        card += '<div class="card-body">';
+                        card += '<h5 class="card-title">' + producto.producto + '</h5>';
+                        card += '<p class="card-text">Precio: $' + producto.valorProducto + ' por unidad</p>';
+                        card += '<p class="card-text">Cantidad: ' + producto.cantProducto + '</p>';
+                        card += '<a href="views/auth/iniciar_sesion.php" class="btn btn-primary">Comprar</a>';
+                        card += '</div></div></div>';
+                        $('#productos-container').append(card);
+                    });
+                } else {
+                    // Si no hay productos, mostrar un mensaje
+                    $('#productos-container').html('<p class="text-center">No tenemos productos disponibles en esta categoría en este momento.</p>');
+                }
+                // Mostrar el modal
+                $('#myModal').css('display', 'block');
+            },
+            error: function(xhr, status, error) {
+                // Manejar errores de la solicitud
+                console.error(xhr.responseText);
+            }
+        });
     });
-
-    // Lógica para mostrar la vista previa del producto en un pop-up cuando se hace clic en un producto
-    $(document).on('click', '.producto-preview', function() {
-        var idProducto = $(this).data('id');
-        mostrarPopupProducto(idProducto);
+    // Cerrar el modal cuando se hace clic en la "X"
+    $('.close').click(function() {
+        $('#myModal').css('display', 'none');
     });
 });
 
-function cargarCategorias() {
-    $.ajax({
-        url: 'controller.php',
-        type: 'GET',
-        data: { action: 'getCategorias' },
-        dataType: 'json',
-        success: function(response) {
-            // Manejar la respuesta y mostrar las categorías en la página
-            // (puedes usar esta respuesta para crear botones o enlaces para cada categoría)
-        },
-        error: function(xhr, status, error) {
-            // Manejar errores de la solicitud
-        }
-    });
-}
 
-function cargarProductosPorCategoria(idCategoria) {
-    $.ajax({
-        url: 'controller.php',
-        type: 'GET',
-        data: { action: 'getProductosByCategoria', idCategoria: idCategoria },
-        dataType: 'json',
-        success: function(response) {
-            // Manejar la respuesta y mostrar los productos en la página
-            // (puedes usar esta respuesta para crear elementos HTML para cada producto)
-        },
-        error: function(xhr, status, error) {
-            // Manejar errores de la solicitud
-        }
+// -----------------------
+// Carrusel nuestra historia
+// -----------------------
+$(document).ready(function(){
+    $(".owl-carousel").owlCarousel({
+        items: 3,
+        loop: true,
+        dots: true,
+        autoplay: true,
+        autoplayTimeout: 3000,
+        autoplayHoverPause: true
     });
-}
-
-function mostrarPopupProducto(idProducto) {
-    // Lógica para mostrar el pop-up con la información del producto seleccionado
-    // (puedes usar HTML y CSS para diseñar el pop-up y mostrar la información del producto)
-}
+});
