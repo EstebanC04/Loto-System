@@ -71,7 +71,7 @@ $(document).ready(function() {
                         card += '<h5 class="card-title">' + producto.producto + '</h5>';
                         card += '<p class="card-text">Precio: $' + producto.valorProducto + ' por unidad</p>';
                         card += '<p class="card-text">Cantidad: ' + producto.cantProducto + '</p>';
-                        card += '<a href="views/auth/iniciar_sesion.php" class="btn btn-primary">Comprar</a>';
+                        card += '<a href="/loto/index_log.php" class="btn btn-primary">Comprar</a>';
                         card += '</div></div></div>';
                         $('#productos-container').append(card);
                     });

@@ -236,3 +236,12 @@ html {
     color: white;
     z-index: 1;
 }
+
+
+.card-profile img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%; /* Esto hará que la imagen tenga forma circular */
+    object-fit: cover; /* Asegura que la imagen cubra el espacio sin estirarse */
+    
+}

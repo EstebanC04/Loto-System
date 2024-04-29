@@ -25,7 +25,7 @@
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav ml-auto">
                         <li class="nav-item">
-                            <a class="nav-link" href="/loto/index.php">Inicio</a>
+                            <a class="nav-link" href="/loto/">Inicio</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="#quienes-somos">¿Quiénes Somos?</a>
@@ -34,7 +34,7 @@
                             <a class="nav-link" href="#contacto">Contacto</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="views/auth/iniciar_sesion.php">Iniciar Sesión</a>
+                            <a class="nav-link" href="/loto/index_log.php">Iniciar Sesión</a>
                         </li>
                     </ul>
                 </div>
