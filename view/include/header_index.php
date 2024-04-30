@@ -28,10 +28,10 @@
                             <a class="nav-link" href="/loto/">Inicio</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#quienes-somos">¿Quiénes Somos?</a>
+                            <a class="nav-link" href="/loto/#quienes-somos">¿Quiénes Somos?</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#contacto">Contacto</a>
+                            <a class="nav-link" href="/loto/#contacto">Contacto</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="/loto/index_log.php">Iniciar Sesión</a>

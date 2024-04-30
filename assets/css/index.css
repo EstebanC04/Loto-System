@@ -178,6 +178,26 @@ nav ul {
     width: 80%; /* Ancho del 80% */
 }
 
+.modal-content .btn-primary{
+    margin-left: 50px;
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #57b572; /* Color verde */
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.modal-content .btn-primary:hover {
+    background-color: white; /* Fondo blanco */
+    color: #57b572; /* Letras verdes */
+}
+
 /* Estilo para el botón de cerrar */
 .close {
     color: #aaa;

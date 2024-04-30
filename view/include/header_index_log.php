@@ -24,10 +24,10 @@
                             <a class="nav-link" href="/loto/">Inicio</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#quienes-somos">¿Quiénes Somos?</a>
+                            <a class="nav-link" href="/loto/#quienes-somos">¿Quiénes Somos?</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#contacto">Contacto</a>
+                            <a class="nav-link" href="/loto/#contacto">Contacto</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="/loto/index_log.php">Iniciar Sesión</a>
@@ -41,7 +41,7 @@
         <div id="loader"></div>
     </div>
     
-   
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js"></script>
     <script src="/loto/assets/js/index_log.js"></script>

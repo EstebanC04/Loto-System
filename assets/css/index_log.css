@@ -73,3 +73,60 @@ nav ul {
     align-items: center;
     height: 100%;
 }
+
+.container-sesion {
+    width: 90%; /* Cambiado a un ancho más flexible */
+    max-width: 400px; /* Ancho máximo para evitar que se extienda demasiado en pantallas grandes */
+    margin: 0 auto;
+    margin-top: 30px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.2);
+}
+
+.container-sesion h2 {
+    color: #57b572;
+    margin-bottom: 10px; /* Reducir el margen inferior */
+    margin-top: 10px; /* Reducir el margen superior */
+}
+
+.container-sesion .form-group {
+    margin-bottom: 20px;
+}
+
+.container-sesion a {
+    color: #57b572;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.container-sesion a:hover {
+    color: #57b572;
+}
+
+.container-sesion button[type="submit"] {
+    background-color: #57b572;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 100%; /* Hacer que el botón ocupe todo el ancho del contenedor */
+}
+
+.container-sesion button[type="submit"]:hover {
+    border: 2px solid #57b572; /* Añadir borde sólido de 2px de ancho y color verde */
+    background-color: white; /* Fondo blanco */
+    color: #57b572; /* Letras verdes */
+}
+
+/* Estilos adicionales para hacer el formulario más responsive */
+
+@media (max-width: 576px) { /* Estilos aplicados en pantallas más pequeñas, como dispositivos móviles */
+    .container-sesion {
+        width: 90%; /* Ajuste de ancho para pantallas pequeñas */
+        max-width: none; /* Eliminar el ancho máximo */
+    }
+}

@@ -1,13 +1,21 @@
 <?php
 class Persona {
     public $idPersona;
-    public $idTipoDoc; // Relación con TipoDoc
-    public $docPersona;
-    public $idTipoPersona; // Relación con TipoPersona
-    public $primNombre;
-    public $secNombre;
-    public $primApellido;
-    public $secApellido;
-    public $celular;
-    public $idGenero; // Relación con Genero
+    public $identificacion;
+    public $nombre;
+    public $apellido;
+    // Otros atributos de la persona
+
+    public static function getByIdentificacion($conn, $identificacion) {
+        try {
+            $sql = "SELECT * FROM persona WHERE identificacion = :identificacion";
+            $stmt = $conn->prepare($sql);
+            $stmt->bindParam(':identificacion', $identificacion);
+            $stmt->execute();
+            $result = $stmt->fetch(PDO::FETCH_ASSOC);
+            return $result;
+        } catch (PDOException $e) {
+            echo "Error al obtener la persona por identificación: " . $e->getMessage();
+        }
+    }
 }
