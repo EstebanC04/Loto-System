@@ -51,7 +51,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     switch ($idRol) {
         case 1:
             // Redireccionar al front de Superuser
-            header("Location: /ruta/a/la/pagina/superuser.php");
+            header("Location: /loto/view/admin/admin.php");
             exit();
         case 2:
             // Redireccionar al front de Ventas Cajero

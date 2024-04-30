@@ -1,5 +1,5 @@
-    <!DOCTYPE html>
-    <html lang="es">
+<!DOCTYPE html>
+<html lang="es">
     <head>
         <?php include 'view/include/header_index_log.php'; ?>
     </head>
