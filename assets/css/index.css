@@ -135,6 +135,14 @@ nav ul {
     color: #57b572; /* Letras verdes */
 }
 
+@media (max-width: 576px) { /* Estilos aplicados en pantallas más pequeñas, como dispositivos móviles */
+    .slick-slide.items {
+        width: 90%; /* Ajuste de ancho para pantallas pequeñas */
+        max-width: none; /* Eliminar el ancho máximo */
+    }
+}
+
+
 /* Botón subir */
 #btnSubir {
     display: none; 

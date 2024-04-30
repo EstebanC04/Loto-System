@@ -1,4 +1,10 @@
 <?php
+// Iniciar sesión
+session_start();
+
+// Incluir archivo de conexión a la base de datos
+include_once '../model/conexion.php';
+// Incluir la entidad Usuario
 include_once '../model/entities/Usuario.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -13,23 +19,55 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         exit();
     }
 
-    include '../model/conexion.php';
-    // Validar las credenciales del usuario
-    $usuarioData = Usuario::verificarCredenciales($conn, $usuario, $contrasena);
+    // Consultar usuario en la base de datos
+    $query = "SELECT * FROM usuario WHERE usuario = :usuario";
+    $stmt = $conn->prepare($query);
+    $stmt->bindParam(':usuario', $usuario);
+    $stmt->execute();
+    $usuarioData = $stmt->fetch(PDO::FETCH_ASSOC);
 
+    // Verificar si el usuario no existe
     if (!$usuarioData) {
-        echo "Usuario no existe";
-    } else {
-        // Validar la contraseña
-        if (!password_verify($contrasena, $usuarioData['contrasena'])) {
-            echo "Contraseña incorrecta";
-        } else {
-            // Validar el tipo de usuario
-            if ($usuarioData['idTipoUsuario'] != $idTipoUsuario) {
-                echo "El usuario no corresponde con el tipo de usuario seleccionado";
-            } else {
-                echo "Inicio de sesión exitoso"; // Aquí puedes redirigir al usuario a la página de inicio o hacer cualquier otra acción necesaria
-            }
-        }
+        echo "Usuario incorrecto.";
+        exit();
+    }
+
+    // Verificar si la contraseña es incorrecta
+    if (!password_verify($contrasena, $usuarioData['contrasena'])) {
+        echo "Contraseña incorrecta.";
+        exit();
+    }
+
+    // Verificar si el tipo de usuario seleccionado no corresponde
+    if ($usuarioData['idTipoUsuario'] != $idTipoUsuario) {
+        echo "El tipo de usuario seleccionado no corresponde.";
+        exit();
+    }
+
+    // Obtener el ID de rol del usuario
+    $idRol = $usuarioData['idRol'];
+
+    // Redireccionar según el rol del usuario
+    switch ($idRol) {
+        case 1:
+            // Redireccionar al front de Superuser
+            header("Location: /ruta/a/la/pagina/superuser.php");
+            exit();
+        case 2:
+            // Redireccionar al front de Ventas Cajero
+            header("Location: /ruta/a/la/pagina/ventas_cajero.php");
+            exit();
+        case 3:
+            // Redireccionar al front de Envíos Operador
+            header("Location: /ruta/a/la/pagina/envios_operador.php");
+            exit();
+        case 4:
+            // Redireccionar al front de Cliente
+            header("Location: /ruta/a/la/pagina/cliente.php");
+            exit();
+        default:
+            echo "Rol no reconocido.";
+            exit();
     }
 }
+?>

@@ -11,16 +11,22 @@ class Usuario {
     public $idEstado; // Relación con Estado
     public $idTipoUsuario; // Relación con TipoUsuario
     
+    
+    
     // Método para obtener un usuario por su nombre de usuario
     public static function getByUsuario($conn, $usuario) {
         try {
-            // Aquí debes escribir la lógica para obtener los datos del usuario según su nombre de usuario
+            $sql = "SELECT * FROM usuario WHERE usuario = :usuario";
+            $stmt = $conn->prepare($sql);
+            $stmt->bindParam(':usuario', $usuario);
+            $stmt->execute();
+            $result = $stmt->fetch(PDO::FETCH_ASSOC);
+            return $result; // Retorna el resultado de la consulta
         } catch (PDOException $e) {
-            echo "Error al obtener el usuario: " . $e->getMessage();
+            echo "Error al obtener el usuario por nombre de usuario: " . $e->getMessage();
             return false;
         }
-    }
-    
+    }    
     // Método para verificar las credenciales del usuario
     public static function verificarCredenciales($conn, $usuario, $contrasena) {
         try {

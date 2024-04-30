@@ -1,16 +1,19 @@
 <?php
 class Persona {
     public $idPersona;
-    public $identificacion;
-    public $nombre;
-    public $apellido;
-    // Otros atributos de la persona
+    public $docPersona; // Cambiado de 'identificacion' a 'docPersona'
+    public $primNombre;
+    public $secNombre;
+    public $primApellido;
+    public $secApellido;
+    public $celular;
+    public $idGenero;
 
-    public static function getByIdentificacion($conn, $identificacion) {
+    public static function getByIdentificacion($conn, $docPersona) {
         try {
-            $sql = "SELECT * FROM persona WHERE identificacion = :identificacion";
+            $sql = "SELECT * FROM persona WHERE docPersona = :docPersona"; // Cambiado de 'identificacion' a 'docPersona'
             $stmt = $conn->prepare($sql);
-            $stmt->bindParam(':identificacion', $identificacion);
+            $stmt->bindParam(':docPersona', $docPersona); // Cambiado de ':identificacion' a ':docPersona'
             $stmt->execute();
             $result = $stmt->fetch(PDO::FETCH_ASSOC);
             return $result;
