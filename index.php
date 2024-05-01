@@ -37,7 +37,7 @@
         </div>
         <!-- Quiénes somos-->
          <div class="container mt-4 image-section" id="quienes-somos">
-            <img src="/loto_system/assets/images/banners/baner1.jpg" alt="Imagen Quiénes Somos">
+            <img src="/loto/assets/images/banners/baner1.jpg" alt="Imagen Quiénes Somos">
             <div class="overlay-text">
                     <h2><a href="#top">Inicio</a> / Quiénes Somos</h2>
                 </div>
@@ -51,22 +51,22 @@
                 </div>
             <div class="owl-carousel owl-theme mt-4">
                 <div class="item">
-                    <img src="../loto_system/assets/images/carrusel/Creacion emprendimiento.jpeg" alt="Creación Emprendimiento" class="timeline-img" width="420" height="308">
+                    <img src="/loto/assets/images/carrusel/Creacion emprendimiento.jpeg" alt="Creación Emprendimiento" class="timeline-img" width="420" height="308">
                     <h5>Creación Emprendimiento</h5>
                     <time datetime="2015">2015</time>
                 </div>
                 <div class="item">
-                    <img src="../loto_system/assets/images/carrusel/Primeros clientes.jpg" alt="Primeros clientes" class="timeline-img" width="420" height="308">
+                    <img src="/loto/assets/images/carrusel/Primeros clientes.jpg" alt="Primeros clientes" class="timeline-img" width="420" height="308">
                     <h5>Primeros clientes</h5>
                     <time datetime="2015">2015</time>
                 </div>
                 <div class="item">
-                    <img src="../loto_system/assets/images/carrusel/Punto Fisico.jpg" alt="Creación Primer punto Fisico" class="timeline-img" width="420" height="308">
+                    <img src="/loto/assets/images/carrusel/Punto Fisico.jpg" alt="Creación Primer punto Fisico" class="timeline-img" width="420" height="308">
                     <h5>Creación Primer punto Fisico</h5>
                     <time datetime="2015">2016</time>
                 </div>
                 <div class="item">
-                    <img src="../loto_system/assets/images/carrusel/Fisico En Otra Ciudad.jpg" alt="Creación Primer Punto En Otra Ciudad" class="timeline-img" width="420" height="308">
+                    <img src="/loto/assets/images/carrusel/Fisico En Otra Ciudad.jpg" alt="Creación Primer Punto En Otra Ciudad" class="timeline-img" width="420" height="308">
                     <h5>Creación Primer Punto En Otra Ciudad</h5>
                     <time datetime="2015">2018</time>
                 </div>
@@ -160,7 +160,7 @@
         </div>
           <!-- Contacto -->
         <div class="container mt-4 image-section" id="contacto">
-            <img src="../loto_system/assets/images/banners/baner2.jpg" alt="Imagen Contacto">
+            <img src="/loto/assets/images/banners/baner2.jpg" alt="Imagen Contacto">
             <div class="overlay-text">
                 <h2><a href="#top">Inicio</a> / Contacto</h2>
         </div>
