@@ -48,4 +48,27 @@ class Usuario {
             return false;
         }
     }
+
+    public static function insertUsuario($conn, $usuario) {
+        try {
+            $sql = "INSERT INTO usuario (idPersona, correo, usuario, contrasena, fechaCreacion, fechaModificacion, idRol, idEstado, idTipoUsuario)
+                    VALUES (:idPersona, :correo, :usuario, :contrasena, :fechaCreacion, :fechaModificacion, :idRol, :idEstado, :idTipoUsuario)";
+            $stmt = $conn->prepare($sql);
+            $stmt->bindParam(':idPersona', $usuario->idPersona);
+            $stmt->bindParam(':correo', $usuario->correo);
+            $stmt->bindParam(':usuario', $usuario->usuario);
+            $stmt->bindParam(':contrasena', $usuario->contrasena);
+            $stmt->bindParam(':fechaCreacion', $usuario->fechaCreacion);
+            $stmt->bindParam(':fechaModificacion', $usuario->fechaModificacion);
+            $stmt->bindParam(':idRol', $usuario->idRol);
+            $stmt->bindParam(':idEstado', $usuario->idEstado);
+            $stmt->bindParam(':idTipoUsuario', $usuario->idTipoUsuario);
+            $stmt->execute();
+            return true;
+            } catch (PDOException $e) {
+            echo "Error al insertar el usuario: " . $e->getMessage();
+            return false;
+        }
+    }
+
 }
