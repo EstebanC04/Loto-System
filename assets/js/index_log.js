@@ -33,9 +33,15 @@ document.addEventListener("DOMContentLoaded", function() {
         xhr.onreadystatechange = function() {
             if (xhr.readyState === XMLHttpRequest.DONE) {
                 if (xhr.status === 200) {
-                    // Respuesta recibida, mostrar el mensaje de error o éxito
-                    const mensaje = xhr.responseText;
-                    mostrarMensaje(mensaje);
+                    // Respuesta recibida
+                    const responseData = JSON.parse(xhr.responseText);
+                    if (responseData.status === 'success') {
+                        // Si la respuesta indica éxito, redirigir
+                        window.location.href = responseData.redirectUrl;
+                    } else {
+                        // Si no, mostrar el mensaje de error
+                        mostrarMensaje(responseData.message);
+                    }
                 } else {
                     // Ocurrió un error al enviar la petición
                     mostrarMensaje("Error de conexión");
@@ -55,4 +61,3 @@ document.addEventListener("DOMContentLoaded", function() {
         mensajeError.style.display = "block";
     }
 });
-

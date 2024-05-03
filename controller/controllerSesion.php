@@ -7,6 +7,8 @@ include_once '../model/conexion.php';
 // Incluir la entidad Usuario
 include_once '../model/entities/Usuario.php';
 
+$response = array(); // Inicializar el array de respuesta
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Verificar si los datos esperados están presentes en el POST
     $usuario = isset($_POST['usuario']) ? $_POST['usuario'] : '';
@@ -15,7 +17,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Si faltan datos, mostrar un mensaje de error y salir
     if (empty($usuario) || empty($contrasena) || empty($idTipoUsuario)) {
-        echo "Error: Los campos usuario, contraseña y tipo de usuario son obligatorios.";
+        $response['status'] = 'error';
+        $response['message'] = 'Los campos usuario, contraseña y tipo de usuario son obligatorios.';
+        echo json_encode($response);
         exit();
     }
 
@@ -28,46 +32,31 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Verificar si el usuario no existe
     if (!$usuarioData) {
-        echo "Usuario incorrecto.";
+        $response['status'] = 'error';
+        $response['message'] = 'Usuario incorrecto.';
+        echo json_encode($response);
         exit();
     }
 
     // Verificar si la contraseña es incorrecta
     if (!password_verify($contrasena, $usuarioData['contrasena'])) {
-        echo "Contraseña incorrecta.";
+        $response['status'] = 'error';
+        $response['message'] = 'Contraseña incorrecta.';
+        echo json_encode($response);
         exit();
     }
 
     // Verificar si el tipo de usuario seleccionado no corresponde
     if ($usuarioData['idTipoUsuario'] != $idTipoUsuario) {
-        echo "El tipo de usuario seleccionado no corresponde.";
+        $response['status'] = 'error';
+        $response['message'] = 'El tipo de usuario seleccionado no corresponde.';
+        echo json_encode($response);
         exit();
     }
 
-    // Obtener el ID de rol del usuario
-    $idRol = $usuarioData['idRol'];
-
-    // Redireccionar según el rol del usuario
-    switch ($idRol) {
-        case 1:
-            // Redireccionar al front de Superuser
-            header("Location: /loto/view/admin/admin.php");
-            exit();
-        case 2:
-            // Redireccionar al front de Ventas Cajero
-            header("Location: /ruta/a/la/pagina/ventas_cajero.php");
-            exit();
-        case 3:
-            // Redireccionar al front de Envíos Operador
-            header("Location: /ruta/a/la/pagina/envios_operador.php");
-            exit();
-        case 4:
-            // Redireccionar al front de Cliente
-            header("Location: /ruta/a/la/pagina/cliente.php");
-            exit();
-        default:
-            echo "Rol no reconocido.";
-            exit();
-    }
+    // Si todo está correcto, configurar la respuesta para redirigir
+    $response['status'] = 'success';
+    $response['redirectUrl'] = '/loto/view/admin/admin.php';
+    echo json_encode($response);
+    exit();
 }
-?>

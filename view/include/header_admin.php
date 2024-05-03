@@ -21,16 +21,16 @@
                     <div class="collapse navbar-collapse" id="navbarNav">
                         <ul class="navbar-nav ml-auto">
                             <li class="nav-item">
-                                <a class="nav-link" href="/loto/">Inicio</a>
+                                <a class="nav-link" href="/loto/">Usuarios</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="/loto/#quienes-somos">¿Quiénes Somos?</a>
+                                <a class="nav-link" href="/loto/#quienes-somos">Inventario</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="/loto/#contacto">Contacto</a>
+                                <a class="nav-link" href="/loto/#contacto">Ventas</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="/loto/index_log.php">Iniciar Sesión</a>
+                                <a class="nav-link" href="/loto/index_log.php">Envíos</a>
                             </li>
                         </ul>
                     </div>
