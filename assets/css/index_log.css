@@ -122,6 +122,37 @@ nav ul {
     color: #57b572; /* Letras verdes */
 }
 
+.container-sesion .form-group a{
+    font-size: smaller; /* Tamaño de fuente más pequeño */
+    justify-content: space-between; /* Alinear elementos uno al extremo del contenedor y otro al otro extremo */
+}
+
+.container-sesion a {
+    color: #57b572;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.container-sesion a:hover {
+    color: #57b572;
+}
+
+
+.update-message {
+    margin-top: 30px;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 4px;
+    text-align: center;
+    -webkit-border-radius: 4px;
+    -moz-border-radius: 4px;
+    -ms-border-radius: 4px;
+    -o-border-radius: 4px;
+    background-color: #f2dede;
+    color: #a94442;
+    border: 1px solid #ebccd1;
+}
+
 /* Estilos adicionales para hacer el formulario más responsive */
 
 @media (max-width: 576px) { /* Estilos aplicados en pantallas más pequeñas, como dispositivos móviles */

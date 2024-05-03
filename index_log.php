@@ -4,6 +4,8 @@
         <?php include 'view/include/header_index_log.php'; ?>
     </head>
     <body>
+        
+        <div class="update-message" id="mensaje-error" style="display: none;"></div>
         <div class ="container-sesion" >
             <h2 class="text-center mt-5 mb-4">Iniciar Sesión</h2>
             <form action="controller/controllerSesion.php" method="post">
@@ -31,10 +33,9 @@
                         ?>
                     </select>
                 </div>
-                <div class="form-group" id="mensaje-error" style="display: none;"></div>
 
                 <div class="form-group">
-                    <a href="#">Registrarse</a> | <a href="#">¿Olvidó su contraseña?</a>
+                    <a href="#">Registrarse</a> <a href="#">¿Olvidó su contraseña?</a>
                 </div>
                 <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
             </form>
