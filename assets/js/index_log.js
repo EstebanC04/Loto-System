@@ -1,4 +1,4 @@
-// index.js
+// index_log.js
 
 //----------------
 //LOAD
@@ -10,8 +10,9 @@ document.addEventListener("DOMContentLoaded", function() {
         loader.style.display = "none";
     }, 400);
 });
+
 //----------------
-//INICIO DE SEIÓN
+//INICIO DE SESIÓN
 //----------------
 
 document.addEventListener("DOMContentLoaded", function() {
@@ -59,5 +60,115 @@ document.addEventListener("DOMContentLoaded", function() {
         const mensajeError = document.querySelector("#mensaje-error");
         mensajeError.textContent = mensaje;
         mensajeError.style.display = "block";
+    }
+});
+
+
+//----------------
+// REGISTRARSE
+//----------------
+
+function displayStep(stepNumber) {
+    document.getElementById('step1').style.display = 'none';
+    document.getElementById('step2').style.display = 'none';
+    document.getElementById('step3').style.display = 'none';
+    document.getElementById('step' + stepNumber).style.display = 'block';
+}
+
+function validateFields(fields) {
+    var isValid = true;
+    fields.forEach(function(field) {
+        if ($(field).val().trim() === '') {
+            isValid = false;
+            $(field).addClass('is-invalid');  // Agrega clase para indicar error
+        } else {
+            $(field).removeClass('is-invalid'); // Elimina clase de error
+        }
+    });
+    return isValid;
+}
+
+function isValidEmail(email) {
+    // Expresión regular para validar un correo electrónico
+    var regex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+    return regex.test(email);
+}
+
+function proceedToStep(step) {
+    var valid = true;
+    // Validaciones específicas para cada paso
+    switch (step - 1) {
+        case 1:
+            valid = validateFields(['#tipoDoc', '#numeroDocumento', '#nombre', '#apellido', '#genero', '#tipoPersona', '#email', '#celular']);
+            // Validación adicional para el correo electrónico
+            if (!isValidEmail($('#email').val())) {
+                valid = false;
+                $('#email').addClass('is-invalid');  // Agrega clase para indicar error
+            } else {
+                $('#email').removeClass('is-invalid'); // Elimina clase de error
+            }
+            break;
+        case 2:
+            valid = validateFields(['#tipoVia', '#numeroViaPrincipal', '#tipoViaSecundaria', '#numeroViaSecundaria', '#numeroCasa', '#complemento', '#ciudad', '#barrio']);
+            break;
+        case 3:
+            valid = validateFields(['#usuario', '#password', '#confirmPassword']);
+            // Validar que las contraseñas coincidan
+            if ($('#password').val() !== $('#confirmPassword').val()) {
+                valid = false;
+                $('#confirmPassword').addClass('is-invalid');  // Agrega clase para indicar error
+                alert('Las contraseñas no coinciden.');
+            } else {
+                $('#confirmPassword').removeClass('is-invalid'); // Elimina clase de error
+            }
+            break;
+    }
+    // Si el paso actual es válido, muestra el siguiente
+    if (valid) {
+        displayStep(step);
+    }
+}
+
+function goBackToStep(step) {
+    displayStep(step);
+}
+
+$(document).ready(function() {
+    if ($('#registroForm').length) {
+        displayStep(1);
+
+        $('#registroForm').submit(function(event) {
+            event.preventDefault();
+            // Validar todos los pasos antes de enviar el formulario
+            var validStep1 = validateFields(['#tipoDoc', '#numeroDocumento', '#nombre', '#apellido', '#genero', '#tipoPersona', '#email', '#celular']);
+            var validStep2 = validateFields(['#tipoVia', '#numeroViaPrincipal', '#tipoViaSecundaria', '#numeroViaSecundaria', '#numeroCasa', '#complemento', '#ciudad', '#barrio']);
+            var validStep3 = validateFields(['#usuario', '#password', '#confirmPassword']);
+
+            if (!isValidEmail($('#email').val())) {
+                validStep1 = false;
+                $('#email').addClass('is-invalid');
+            }
+
+            var password = $('#password').val();
+            var confirmPassword = $('#confirmPassword').val();
+
+            if (password !== confirmPassword) {
+                validStep3 = false;
+                $('#password, #confirmPassword').addClass('is-invalid');
+                alert('Las contraseñas no coinciden.');
+            }
+
+            if (validStep1 && validStep2 && validStep3) {
+                $.ajax({
+                    url: 'controller/controllerRegistroCliente.php',
+                    method: 'POST',
+                    data: $('#registroForm').serialize(),
+                    success: function(response) {
+                        // Insertamos la respuesta en el div #formMessage
+                        $('#formMessage').html(response);
+                    }
+                });
+            }
+        });
     }
 });

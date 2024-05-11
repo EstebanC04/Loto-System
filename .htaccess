@@ -1,9 +1,2 @@
 # Configuración de manejo de errores personalizados
 ErrorDocument 404 /loto/view/include/404.php
-
-# Regla de redirección desde el controlador de sesión
-RewriteCond %{REQUEST_URI} ^/loto/controller/controllerSesion.php [NC]
-RewriteCond %{QUERY_STRING} ^$
-RewriteRule ^(.*)$ /loto/view/admin/admin.php [L,R=302]
-
-# Otras reglas de redirección o configuración específica si es necesario

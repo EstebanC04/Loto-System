@@ -32,6 +32,7 @@
         transform: rotate(360deg);
     }
 }
+
 body {
     background-color: #f4f4f4;    
 }
@@ -137,7 +138,6 @@ nav ul {
     color: #57b572;
 }
 
-
 .update-message {
     margin-top: 30px;
     margin-bottom: 10px;
@@ -153,11 +153,70 @@ nav ul {
     border: 1px solid #ebccd1;
 }
 
+/* registrarse */    
+.modal-content{
+    width: 80%; /* Cambiado a un ancho más flexible */
+    max-width: 600px; /* Ancho máximo para evitar que se extienda demasiado en pantallas grandes */
+    margin: 0 auto;
+    margin-top: 20px;
+
+}
+.registration-container {
+    margin: 0 auto;
+    width: 95%;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+    -webkit-border-radius: 8px;
+    -moz-border-radius: 8px;
+    -ms-border-radius: 8px;
+    -o-border-radius: 8px;
+}
+.registration-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+    
+.update-message {
+    margin-top: 30px;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 4px;
+    text-align: center;
+    -webkit-border-radius: 4px;
+    -moz-border-radius: 4px;
+    -ms-border-radius: 4px;
+    -o-border-radius: 4px;
+}
+.update-message.success {
+    background-color: #dff0d8;
+    color: #3c763d;
+    border: 1px solid #d6e9c6;
+}
+.update-message.error {
+    background-color: #f2dede;
+    color: #a94442;
+    border: 1px solid #ebccd1;
+}
+
+
 /* Estilos adicionales para hacer el formulario más responsive */
 
 @media (max-width: 576px) { /* Estilos aplicados en pantallas más pequeñas, como dispositivos móviles */
     .container-sesion {
         width: 90%; /* Ajuste de ancho para pantallas pequeñas */
         max-width: none; /* Eliminar el ancho máximo */
+    }
+    .modal-content {
+        width: 95%; /* Cambia el ancho del modal en dispositivos aún más pequeños */
+    }
+
+}
+
+@media (max-width: 768px) { /* Estilos aplicados en dispositivos con ancho máximo de 768px, como tablets y teléfonos en orientación horizontal */
+    .modal-content {
+        width: 90%; /* Cambia el ancho del modal en dispositivos más pequeños */
     }
 }
