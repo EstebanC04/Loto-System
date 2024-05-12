@@ -45,15 +45,31 @@ class Persona {
         }
     }
     
-    function isDocumentoRegistrado($conn, $documento) {
-        $persona = Persona::getByIdentificacion($conn, $documento);
-        return ($persona !== false);
-    }
-    
-    function isCelularRegistrado($conn, $celular) {
-        $persona = Persona::getByCelular($conn, $celular);
-        return ($persona !== false);
+     public static function isDocumentoRegistrado($conn, $documento) {
+        try {
+            $sql = "SELECT * FROM persona WHERE docPersona = :docPersona";
+            $stmt = $conn->prepare($sql);
+            $stmt->bindParam(':docPersona', $documento);
+            $stmt->execute();
+            $result = $stmt->fetch(PDO::FETCH_ASSOC);
+            return $result !== false; // Retorna verdadero si encuentra una persona con ese documento
+        } catch (PDOException $e) {
+            echo "Error al verificar si el documento está registrado: " . $e->getMessage();
+            return false;
+        }
     }
 
-
+    public static function isCelularRegistrado($conn, $celular) {
+        try {
+            $sql = "SELECT * FROM persona WHERE celular = :celular";
+            $stmt = $conn->prepare($sql);
+            $stmt->bindParam(':celular', $celular);
+            $stmt->execute();
+            $result = $stmt->fetch(PDO::FETCH_ASSOC);
+            return $result !== false; // Retorna verdadero si encuentra una persona con ese celular
+        } catch (PDOException $e) {
+            echo "Error al verificar si el celular está registrado: " . $e->getMessage();
+            return false;
+        }
+    }
 }

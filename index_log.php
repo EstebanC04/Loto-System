@@ -14,8 +14,8 @@
                     include 'model/entities/TipoUsuario.php';
                     ?>
                 <div class="form-group">
-                    <label for="usuario">Usuario:</label>
-                    <input type="text" class="form-control" id="usuario" name="usuario" required>
+                    <label for="usuarioInicio">Usuario:</label>
+                    <input type="text" class="form-control" id="usuarioInicio" name="usuario" required>
                 </div>
                 <div class="form-group">
                     <label for="contrasena">Contraseña:</label>

@@ -1,10 +1,12 @@
 <?php
-// controllerRegistroCliente.php
-
+// incluir la conexión.php
+include_once '../model/conexion.php';
 // Incluir las clases necesarias
-require_once 'Persona.php';
-require_once 'Usuario.php';
-require_once 'Direccion.php';
+require_once '../model/entities/Persona.php';
+require_once '../model/entities/Usuario.php';
+require_once '../model/entities/Direccion.php';
+require_once '../model/entities/Cliente.php';
+
 
 // Verificar si se recibieron datos del formulario
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -61,9 +63,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Crear una instancia de Persona
     $persona = new Persona();
-    $persona->tipoDoc = $tipoDoc;
+    $persona->idTipoDoc = $tipoDoc;
     $persona->docPersona = $numeroDocumento;
-    $persona->tipoPersona = $tipoPersona;
+    $persona->idTipoPersona  = $tipoPersona;
     $persona->primNombre = $primerNombre;
     $persona->secNombre = $segundoNombre;
     $persona->primApellido = $primerApellido;
@@ -80,15 +82,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Obtener el ID de la persona recién insertada
     $idPersona = $conn->lastInsertId();
-
+    
+    $fechaActual = date('Y-m-d H:i:s');
+    
     // Crear una instancia de Usuario
     $usuario = new Usuario();
     $usuario->idPersona = $idPersona;
     $usuario->correo = $email;
     $usuario->usuario = $usuarioRegistro;
     $usuario->contrasena = password_hash($password, PASSWORD_DEFAULT);
-    $usuario->fechaCreacion = now();
-    $usuario->fechaModificacion = now();
+    $usuario->fechaCreacion = $fechaActual;
+    $usuario->fechaModificacion = $fechaActual; 
     $usuario->idRol = 4; // rol por defecto de cliente es 4
     $usuario->idEstado = 1; // Suponiendo que el estado por defecto es 1
     $usuario->idTipoUsuario = 2; // tipo de usuario de cliente por defecto es 2
@@ -117,7 +121,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         echo "Error al insertar la dirección.";
         exit();
     }
-    
+    // Insertar el cliente en la base de datos
+    $cliente = new Cliente();
+    $cliente->idPersona = $idPersona;
+    $clienteInsertado = Cliente::insertCliente($conn, $cliente);
+    if (!$clienteInsertado) {
+        echo "Error al insertar el cliente.";
+        exit();
+    }
+
+
     // Todo se insertó correctamente
     echo "¡Registro exitoso!";
 }

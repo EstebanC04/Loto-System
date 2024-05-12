@@ -11,7 +11,7 @@ $response = array(); // Inicializar el array de respuesta
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Verificar si los datos esperados están presentes en el POST
-    $usuario = isset($_POST['usuario']) ? $_POST['usuario'] : '';
+    $usuario = isset($_POST['usuarioInicio']) ? $_POST['usuarioInicio'] : ''; // Cambio aquí
     $contrasena = isset($_POST['contrasena']) ? $_POST['contrasena'] : '';
     $idTipoUsuario = isset($_POST['recordar']) ? $_POST['recordar'] : '';
 

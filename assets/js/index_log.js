@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", function() {
         event.preventDefault(); // Evitar que el formulario se envíe automáticamente
 
         // Obtener los valores del formulario
-        const usuario = formulario.querySelector("#usuario").value;
+        const usuario = formulario.querySelector("#usuarioInicio").value;
         const contrasena = formulario.querySelector("#contrasena").value;
         const recordar = formulario.querySelector("#recordar").value;
 
@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", function() {
         };
 
         // Enviar los datos del formulario al controlador PHP
-        const params = `usuario=${usuario}&contrasena=${contrasena}&recordar=${recordar}`;
+        const params = `usuarioInicio=${usuario}&contrasena=${contrasena}&recordar=${recordar}`;
         xhr.send(params);
     });
 
@@ -113,7 +113,7 @@ function proceedToStep(step) {
             }
             // Llamada AJAX para verificar número de documento
             $.ajax({
-                url: 'controllerRegistroCliente.php',
+                url: 'controller/controllerRegistroCliente.php',
                 method: 'POST',
                 data: { numeroDocumento: $('#numeroDocumento').val() },
                 success: function(response) {
@@ -211,7 +211,7 @@ $(document).ready(function() {
 
             if (validStep1 && validStep2 && validStep3) {
                 $.ajax({
-                    url: 'loto/controller/controllerRegistroCliente.php',
+                    url: 'controller/controllerRegistroCliente.php',
                     method: 'POST',
                     data: $('#registroForm').serialize(),
                     success: function(response) {

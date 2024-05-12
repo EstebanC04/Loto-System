@@ -71,10 +71,9 @@ class Usuario {
         }
     }
     
-    function isCorreoRegistrado($conn, $correo) {
-    $usuario = Usuario::getByCorreo($conn, $correo);
-    return ($usuario !== false);
-}
-
+    public static function isCorreoRegistrado($conn, $correo) {
+        $usuario = Usuario::getByUsuario($conn, $correo); // Reemplazar getByCorreo() por getByUsuario()
+        return ($usuario !== false);
+    }
 
 }
