@@ -204,10 +204,10 @@
 
                                 <!-- Información de inicio de sesión -->
                                 <div id="step3" style="display: none;">
-                                    <h4>Información de inicio de sesión</h4>
+                                     <h4>Información de inicio de sesión</h4>
                                     <div class="form-group">
-                                        <label for="usuario">Usuario:</label>
-                                        <input type="text" class="form-control" id="usuario" name="usuario" required>
+                                        <label for="usuarioRegistro">Usuario:</label>
+                                        <input type="text" class="form-control" id="usuarioRegistro" name="usuario" required>
                                     </div>
                                     <div class="form-group">
                                         <label for="password">Contraseña:</label>

@@ -1,7 +1,9 @@
 <?php
 class Persona {
     public $idPersona;
+    public $idTipoDoc;
     public $docPersona; // Cambiado de 'identificacion' a 'docPersona'
+    public $idTipoPersona;
     public $primNombre;
     public $secNombre;
     public $primApellido;
@@ -23,10 +25,12 @@ class Persona {
     }
         public static function insertPersona($conn, $persona) {
         try {
-            $sql = "INSERT INTO persona (docPersona, primNombre, secNombre, primApellido, secApellido, celular, idGenero)
-                    VALUES (:docPersona, :primNombre, :secNombre, :primApellido, :secApellido, :celular, :idGenero)";
+            $sql = "INSERT INTO persona (idTipoDoc, docPersona, idTipoPersona, primNombre, secNombre, primApellido, secApellido, celular, idGenero)
+                    VALUES (:idTipoDoc, :docPersona, :idTipoPersona, :primNombre, :secNombre, :primApellido, :secApellido, :celular, :idGenero)";
             $stmt = $conn->prepare($sql);
+            $stmt->bindParam(':idTipoDoc', $persona->idTipoDoc);
             $stmt->bindParam(':docPersona', $persona->docPersona);
+            $stmt->bindParam(':idTipoPersona', $persona->idTipoPersona);
             $stmt->bindParam(':primNombre', $persona->primNombre);
             $stmt->bindParam(':secNombre', $persona->secNombre);
             $stmt->bindParam(':primApellido', $persona->primApellido);
@@ -40,5 +44,16 @@ class Persona {
             return false;
         }
     }
+    
+    function isDocumentoRegistrado($conn, $documento) {
+        $persona = Persona::getByIdentificacion($conn, $documento);
+        return ($persona !== false);
+    }
+    
+    function isCelularRegistrado($conn, $celular) {
+        $persona = Persona::getByCelular($conn, $celular);
+        return ($persona !== false);
+    }
+
 
 }

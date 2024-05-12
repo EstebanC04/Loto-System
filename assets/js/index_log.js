@@ -62,8 +62,6 @@ document.addEventListener("DOMContentLoaded", function() {
         mensajeError.style.display = "block";
     }
 });
-
-
 //----------------
 // REGISTRARSE
 //----------------
@@ -94,6 +92,12 @@ function isValidEmail(email) {
     return regex.test(email);
 }
 
+function validarContrasena(contrasena) {
+    // Expresión regular para validar la contraseña
+    var regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,14}$/;
+    return regex.test(contrasena);
+}
+
 function proceedToStep(step) {
     var valid = true;
     // Validaciones específicas para cada paso
@@ -107,12 +111,46 @@ function proceedToStep(step) {
             } else {
                 $('#email').removeClass('is-invalid'); // Elimina clase de error
             }
+            // Llamada AJAX para verificar número de documento
+            $.ajax({
+                url: 'controllerRegistroCliente.php',
+                method: 'POST',
+                data: { numeroDocumento: $('#numeroDocumento').val() },
+                success: function(response) {
+                    if (response === 'registrado') {
+                        valid = false;
+                        $('#numeroDocumento').addClass('is-invalid');
+                        alert('El número de documento ya está registrado.');
+                    }
+                }
+            });
+            // Llamada AJAX para verificar número de celular
+            $.ajax({
+                url: 'controller/controllerRegistroCliente.php',
+                method: 'POST',
+                data: { celular: $('#celular').val() },
+                success: function(response) {
+                    if (response === 'registrado') {
+                        valid = false;
+                        $('#celular').addClass('is-invalid');
+                        alert('El número de celular ya está registrado.');
+                    }
+                }
+            });
             break;
         case 2:
             valid = validateFields(['#tipoVia', '#numeroViaPrincipal', '#tipoViaSecundaria', '#numeroViaSecundaria', '#numeroCasa', '#complemento', '#ciudad', '#barrio']);
             break;
         case 3:
             valid = validateFields(['#usuario', '#password', '#confirmPassword']);
+            // Validar la fortaleza de la contraseña
+            if (!validarContrasena($('#password').val())) {
+                valid = false;
+                $('#password').addClass('is-invalid');  // Agrega clase para indicar error
+                alert('La contraseña debe tener entre 8 y 14 caracteres, al menos una mayúscula, un número y un carácter especial.');
+            } else {
+                $('#password').removeClass('is-invalid'); // Elimina clase de error
+            }
             // Validar que las contraseñas coincidan
             if ($('#password').val() !== $('#confirmPassword').val()) {
                 valid = false;
@@ -121,6 +159,19 @@ function proceedToStep(step) {
             } else {
                 $('#confirmPassword').removeClass('is-invalid'); // Elimina clase de error
             }
+            // Llamada AJAX para verificar correo electrónico
+            $.ajax({
+                url: 'controller/controllerRegistroCliente.php',
+                method: 'POST',
+                data: { correo: $('#email').val() },
+                success: function(response) {
+                    if (response === 'registrado') {
+                        valid = false;
+                        $('#email').addClass('is-invalid');
+                        alert('El correo electrónico ya está registrado.');
+                    }
+                }
+            });
             break;
     }
     // Si el paso actual es válido, muestra el siguiente
@@ -142,7 +193,7 @@ $(document).ready(function() {
             // Validar todos los pasos antes de enviar el formulario
             var validStep1 = validateFields(['#tipoDoc', '#numeroDocumento', '#nombre', '#apellido', '#genero', '#tipoPersona', '#email', '#celular']);
             var validStep2 = validateFields(['#tipoVia', '#numeroViaPrincipal', '#tipoViaSecundaria', '#numeroViaSecundaria', '#numeroCasa', '#complemento', '#ciudad', '#barrio']);
-            var validStep3 = validateFields(['#usuario', '#password', '#confirmPassword']);
+            var validStep3 = validateFields(['#usuarioRegistro', '#password', '#confirmPassword']);
 
             if (!isValidEmail($('#email').val())) {
                 validStep1 = false;
@@ -160,7 +211,7 @@ $(document).ready(function() {
 
             if (validStep1 && validStep2 && validStep3) {
                 $.ajax({
-                    url: 'controller/controllerRegistroCliente.php',
+                    url: 'loto/controller/controllerRegistroCliente.php',
                     method: 'POST',
                     data: $('#registroForm').serialize(),
                     success: function(response) {
