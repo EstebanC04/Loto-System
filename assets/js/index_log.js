@@ -270,6 +270,14 @@ $(document).ready(function() {
                     success: function(response) {
                         // Insertamos la respuesta en el div #formMessage
                         $('#formMessage').html(response);
+                        // Removemos las clases de error y éxito
+                        $('#formMessage').removeClass('error-message success-message');
+                        // Agregamos la clase adecuada según el tipo de mensaje
+                        if ($('#formMessage').hasClass('error')) {
+                            $('#formMessage').addClass('error-message');
+                        } else if ($('#formMessage').hasClass('success')) {
+                            $('#formMessage').addClass('success-message');
+                        }
                     }
                 });
             }

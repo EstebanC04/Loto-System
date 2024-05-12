@@ -201,7 +201,6 @@
                                     <button type="button" onclick="goBackToStep(1)" class="btn btn-secondary">Anterior</button>
                                     <button type="button" onclick="proceedToStep(3)" class="btn btn-primary">Siguiente</button>
                                 </div>
-
                                 <!-- Información de inicio de sesión -->
                                 <div id="step3" style="display: none;">
                                      <h4>Información de inicio de sesión</h4>
@@ -219,7 +218,8 @@
                                     </div>
                                     <button type="button" onclick="goBackToStep(2)" class="btn btn-secondary">Anterior</button>
                                     <button type="submit" class="btn btn-primary">Registrarse</button>
-                                    <div id="formMessage" class="mt-2"></div>
+                                    <div id="formMessage" class="mt-2 error-message"></div>
+                                    <div id="formSuccessMessage" class="mt-2 success-message"></div>
                                 </div>
                             </div>
                         </form>
