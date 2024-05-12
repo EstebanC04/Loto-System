@@ -179,27 +179,7 @@ nav ul {
     margin-bottom: 20px;
 }
     
-.update-message {
-    margin-top: 30px;
-    margin-bottom: 10px;
-    padding: 10px;
-    border-radius: 4px;
-    text-align: center;
-    -webkit-border-radius: 4px;
-    -moz-border-radius: 4px;
-    -ms-border-radius: 4px;
-    -o-border-radius: 4px;
-}
-.update-message.success {
-    background-color: #dff0d8;
-    color: #3c763d;
-    border: 1px solid #d6e9c6;
-}
-.update-message.error {
-    background-color: #f2dede;
-    color: #a94442;
-    border: 1px solid #ebccd1;
-}
+
 
 
 /* Estilos adicionales para hacer el formulario más responsive */

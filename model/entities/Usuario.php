@@ -65,15 +65,15 @@ class Usuario {
             $stmt->bindParam(':idTipoUsuario', $usuario->idTipoUsuario);
             $stmt->execute();
             return true;
-            } catch (PDOException $e) {
+        } catch (PDOException $e) {
             echo "Error al insertar el usuario: " . $e->getMessage();
             return false;
         }
     }
-    
+
     public static function isCorreoRegistrado($conn, $correo) {
         try {
-            $sql = "SELECT * FROM usuario WHERE correo = :correo";
+            $sql = "SELECT * FROM usuario WHERE UPPER(correo) = :correo";
             $stmt = $conn->prepare($sql);
             $stmt->bindParam(':correo', $correo);
             $stmt->execute();
@@ -82,8 +82,22 @@ class Usuario {
         } catch (PDOException $e) {
             echo "Error al verificar si el correo está registrado: " . $e->getMessage();
             return false;
-        }
+        }  
     }
+    public static function isUsuarioRegistrado($conn, $usuario) {
+        try {
+            // Convertir el usuario a mayúsculas
+            $usuarioUpper = strtoupper($usuario);
 
-
+            $sql = "SELECT * FROM usuario WHERE UPPER(usuario) = :usuario";
+            $stmt = $conn->prepare($sql);
+            $stmt->bindParam(':usuario', $usuarioUpper);
+            $stmt->execute();
+            $result = $stmt->fetch(PDO::FETCH_ASSOC);
+            return ($result !== false); // Retorna verdadero si encuentra un usuario con ese nombre de usuario
+        } catch (PDOException $e) {
+            echo "Error al verificar si el usuario está registrado: " . $e->getMessage();
+            return false;
+        }  
+    }
 }

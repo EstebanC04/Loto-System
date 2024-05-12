@@ -147,6 +147,7 @@ function isValidEmail(email) {
 function validarContrasena(contrasena) {
     // Expresión regular para validar la contraseña
     var regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,14}$/;
+    console.log('Contraseña válida:', regex.test(contrasena));
     return regex.test(contrasena);
 }
 
@@ -165,7 +166,7 @@ function proceedToStep(step) {
             }
             // Llamada AJAX para verificar número de documento
             $.ajax({
-                url: 'controller/controllerRegistroCliente.php',
+                url: '/loto/controller/controllerRegistroCliente.php',
                 method: 'POST',
                 data: { numeroDocumento: $('#numeroDocumento').val() },
                 success: function(response) {
@@ -178,7 +179,7 @@ function proceedToStep(step) {
             });
             // Llamada AJAX para verificar número de celular
             $.ajax({
-                url: 'controller/controllerRegistroCliente.php',
+                url: '/loto/controller/controllerRegistroCliente.php',
                 method: 'POST',
                 data: { celular: $('#celular').val() },
                 success: function(response) {
@@ -213,7 +214,7 @@ function proceedToStep(step) {
             }
             // Llamada AJAX para verificar correo electrónico
             $.ajax({
-                url: 'controller/controllerRegistroCliente.php',
+                url: '/loto/controller/controllerRegistroCliente.php',
                 method: 'POST',
                 data: { correo: $('#email').val() },
                 success: function(response) {
@@ -263,7 +264,7 @@ $(document).ready(function() {
 
             if (validStep1 && validStep2 && validStep3) {
                 $.ajax({
-                    url: 'controller/controllerRegistroCliente.php',
+                    url: '/loto/controller/controllerRegistroCliente.php',
                     method: 'POST',
                     data: $('#registroForm').serialize(),
                     success: function(response) {

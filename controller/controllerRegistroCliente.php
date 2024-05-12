@@ -7,33 +7,61 @@ require_once '../model/entities/Usuario.php';
 require_once '../model/entities/Direccion.php';
 require_once '../model/entities/Cliente.php';
 
+// Función para validar la contraseña
+    function isValidPassword($password) {
+        // Expresión regular para validar la contraseña
+        $regex = '/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,14}$/';
+        return preg_match($regex, $password);
+    }
 
+// Función para limpiar los espacios en blanco al principio y al final de una cadena
+    function trimInputs($inputs) {
+        foreach ($inputs as $key => $value) {
+            if (is_string($value)) {
+                $inputs[$key] = trim($value); // Utiliza la función trim() para eliminar espacios en blanco al principio y al final
+            }
+        }
+        return $inputs;
+    }    
+    
 // Verificar si se recibieron datos del formulario
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Recibir los datos del formulario
-    $tipoDoc = $_POST['tipoDoc'];
-    $numeroDocumento = $_POST['numeroDocumento'];
-    $nombreCompleto = $_POST['nombre'];
-    $apellidoCompleto = $_POST['apellido'];
-    $genero = $_POST['genero'];
-    $tipoPersona = $_POST['tipoPersona'];
-    $email = $_POST['email'];
-    $celular = $_POST['celular'];
-    $tipoVia = $_POST['tipoVia'];
-    $numeroViaPrincipal = $_POST['numeroViaPrincipal'];
-    $tipoViaSecundaria = $_POST['tipoViaSecundaria'];
-    $numeroViaSecundaria = $_POST['numeroViaSecundaria'];
-    $numeroCasa = $_POST['numeroCasa'];
-    $complemento = $_POST['complemento'];
-    $ciudad = $_POST['ciudad'];
-    $barrio = $_POST['barrio'];
-    $usuarioRegistro = $_POST['usuario'];
-    $password = $_POST['password'];
+    $inputs = $_POST;
+    // Limpiar los espacios en blanco de los campos de texto
+    $inputs = trimInputs($inputs);
 
+    // Recibir los datos del formulario limpios
+    $tipoDoc = $inputs['tipoDoc'];
+    $numeroDocumento = $inputs['numeroDocumento'];
+    $nombreCompleto = $inputs['nombre'];
+    $apellidoCompleto = $inputs['apellido'];
+    $genero = $inputs['genero'];
+    $tipoPersona = $inputs['tipoPersona'];
+    $email = $inputs['email'];
+    $celular = $inputs['celular'];
+    $tipoVia = $inputs['tipoVia'];
+    $numeroViaPrincipal = $inputs['numeroViaPrincipal'];
+    $tipoViaSecundaria = $inputs['tipoViaSecundaria'];
+    $numeroViaSecundaria = $inputs['numeroViaSecundaria'];
+    $numeroCasa = $inputs['numeroCasa'];
+    $complemento = $inputs['complemento'];
+    $ciudad = $inputs['ciudad'];
+    $barrio = $inputs['barrio'];
+    $usuarioRegistro = $inputs['usuario'];
+    $password = $inputs['password'];
+    
     // Validar que el correo electrónico no esté registrado
     $correoRegistrado = Usuario::isCorreoRegistrado($conn, $email);
     if ($correoRegistrado) {
         echo "El correo electrónico ya está registrado.";
+        exit();
+    }
+    
+    // Verificar que el usuario no esté registrado
+    $usuarioRegistrado = Usuario::isUsuarioRegistrado($conn, $usuarioRegistro);
+    if ($usuarioRegistrado) {
+        echo "El usuario ya está registrado.";
         exit();
     }
 
@@ -60,7 +88,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $apellidos = explode(' ', $apellidoCompleto);
     $primerApellido = $apellidos[0];
     $segundoApellido = count($apellidos) > 1 ? end($apellidos) : '';
+    
+    // Validar la contraseña
+    $contrasena = $_POST['password'];
+    if (!isValidPassword($contrasena)) {
+        echo "La contraseña debe tener entre 8 y 14 caracteres, al menos una mayúscula, un número y un carácter especial.";
+        exit();
+    }
 
+    
+    
     // Crear una instancia de Persona
     $persona = new Persona();
     $persona->idTipoDoc = $tipoDoc;
@@ -129,8 +166,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         echo "Error al insertar el cliente.";
         exit();
     }
-
-
+    
     // Todo se insertó correctamente
-    echo "¡Registro exitoso!";
+    echo "¡Registro exitoso!";    
+    
 }
+
+
