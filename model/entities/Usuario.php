@@ -72,8 +72,18 @@ class Usuario {
     }
     
     public static function isCorreoRegistrado($conn, $correo) {
-        $usuario = Usuario::getByUsuario($conn, $correo); // Reemplazar getByCorreo() por getByUsuario()
-        return ($usuario !== false);
+        try {
+            $sql = "SELECT * FROM usuario WHERE correo = :correo";
+            $stmt = $conn->prepare($sql);
+            $stmt->bindParam(':correo', $correo);
+            $stmt->execute();
+            $result = $stmt->fetch(PDO::FETCH_ASSOC);
+            return ($result !== false); // Retorna verdadero si encuentra un usuario con ese correo
+        } catch (PDOException $e) {
+            echo "Error al verificar si el correo está registrado: " . $e->getMessage();
+            return false;
+        }
     }
+
 
 }

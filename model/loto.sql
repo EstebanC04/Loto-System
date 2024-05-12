@@ -29,10 +29,10 @@ UNLOCK TABLES;
 -- Table structure for table `estadoenvio`
 --
 
-DROP TABLE IF EXISTS `estadoenvio`;
+DROP TABLE IF EXISTS `estadoEnvio`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `estadoenvio` (
+CREATE TABLE `estadoEnvio` (
   `idEstadoEnvio` int NOT NULL AUTO_INCREMENT,
   `estadoEnvio` varchar(25) NOT NULL,
   PRIMARY KEY (`idEstadoEnvio`)
@@ -43,9 +43,9 @@ CREATE TABLE `estadoenvio` (
 -- Dumping data for table `estadoenvio`
 --
 
-LOCK TABLES `estadoenvio` WRITE;
+LOCK TABLES `estadoEnvio` WRITE;
 /*!40000 ALTER TABLE `estadoenvio` DISABLE KEYS */;
-INSERT INTO `estadoenvio` VALUES (1,'Cancelado'),(2,'Enviado'),(3,'Entregado'),(4,'Por enviar');
+INSERT INTO `estadoEnvio` VALUES (1,'Cancelado'),(2,'Enviado'),(3,'Entregado'),(4,'Por enviar');
 /*!40000 ALTER TABLE `estadoenvio` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -78,10 +78,10 @@ UNLOCK TABLES;
 -- Table structure for table `tipocompra`
 --
 
-DROP TABLE IF EXISTS `tipocompra`;
+DROP TABLE IF EXISTS `tipoCompra`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `tipocompra` (
+CREATE TABLE `tipoCompra` (
   `idTipoCompra` int NOT NULL AUTO_INCREMENT,
   `tipoCompra` varchar(10) NOT NULL,
   `abreviacion` char(1) NOT NULL,
@@ -93,9 +93,9 @@ CREATE TABLE `tipocompra` (
 -- Dumping data for table `tipocompra`
 --
 
-LOCK TABLES `tipocompra` WRITE;
+LOCK TABLES `tipoCompra` WRITE;
 /*!40000 ALTER TABLE `tipocompra` DISABLE KEYS */;
-INSERT INTO `tipocompra` VALUES (1,'Virtual','V'),(2,'Física','F');
+INSERT INTO `tipoCompra` VALUES (1,'Virtual','V'),(2,'Física','F');
 /*!40000 ALTER TABLE `tipocompra` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -103,10 +103,10 @@ UNLOCK TABLES;
 -- Table structure for table `tipodoc`
 --
 
-DROP TABLE IF EXISTS `tipodoc`;
+DROP TABLE IF EXISTS `tipoDoc`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `tipodoc` (
+CREATE TABLE `tipoDoc` (
   `idTipoDoc` int NOT NULL AUTO_INCREMENT,
   `tipoDoc` varchar(45) NOT NULL,
   PRIMARY KEY (`idTipoDoc`)
@@ -117,9 +117,9 @@ CREATE TABLE `tipodoc` (
 -- Dumping data for table `tipodoc`
 --
 
-LOCK TABLES `tipodoc` WRITE;
+LOCK TABLES `tipoDoc` WRITE;
 /*!40000 ALTER TABLE `tipodoc` DISABLE KEYS */;
-INSERT INTO `tipodoc` VALUES (1,'Cédula de Ciudadanía'),(2,'Cédula de Extranjería'),(3,'NIT'),(4,'Pasaporte'),(5,'Tarjeta de identidad');
+INSERT INTO `tipoDoc` VALUES (1,'Cédula de Ciudadanía'),(2,'Cédula de Extranjería'),(3,'NIT'),(4,'Pasaporte'),(5,'Tarjeta de identidad');
 /*!40000 ALTER TABLE `tipodoc` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -127,10 +127,10 @@ UNLOCK TABLES;
 -- Table structure for table `tipopersona`
 --
 
-DROP TABLE IF EXISTS `tipopersona`;
+DROP TABLE IF EXISTS `tipoPersona`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `tipopersona` (
+CREATE TABLE `tipoPersona` (
   `idTipoPersona` int NOT NULL AUTO_INCREMENT,
   `tipoPersona` varchar(15) NOT NULL,
   PRIMARY KEY (`idTipoPersona`)
@@ -141,9 +141,9 @@ CREATE TABLE `tipopersona` (
 -- Dumping data for table `tipopersona`
 --
 
-LOCK TABLES `tipopersona` WRITE;
+LOCK TABLES `tipoPersona` WRITE;
 /*!40000 ALTER TABLE `tipopersona` DISABLE KEYS */;
-INSERT INTO `tipopersona` VALUES (1,'Natural'),(2,'Juridica');
+INSERT INTO `tipoPersona` VALUES (1,'Natural'),(2,'Juridica');
 /*!40000 ALTER TABLE `tipopersona` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -151,10 +151,10 @@ UNLOCK TABLES;
 -- Table structure for table `tipousuario`
 --
 
-DROP TABLE IF EXISTS `tipousuario`;
+DROP TABLE IF EXISTS `tipoUsuario`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `tipousuario` (
+CREATE TABLE `tipoUsuario` (
   `idTipoUsuario` int NOT NULL AUTO_INCREMENT,
   `tipoUsuario` varchar(15) NOT NULL,
   PRIMARY KEY (`idTipoUsuario`)
@@ -165,9 +165,9 @@ CREATE TABLE `tipousuario` (
 -- Dumping data for table `tipousuario`
 --
 
-LOCK TABLES `tipousuario` WRITE;
+LOCK TABLES `tipoUsuario` WRITE;
 /*!40000 ALTER TABLE `tipousuario` DISABLE KEYS */;
-INSERT INTO `tipousuario` VALUES (1,'Corporativo'),(2,'Cliente');
+INSERT INTO `tipoUsuario` VALUES (1,'Corporativo'),(2,'Cliente');
 /*!40000 ALTER TABLE `tipousuario` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -175,10 +175,10 @@ UNLOCK TABLES;
 -- Table structure for table `tipovia`
 --
 
-DROP TABLE IF EXISTS `tipovia`;
+DROP TABLE IF EXISTS `tipoVia`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `tipovia` (
+CREATE TABLE `tipoVia` (
   `idTipoVia` int NOT NULL AUTO_INCREMENT,
   `tipoVia` varchar(25) NOT NULL,
   `abreviacion` varchar(5) NOT NULL,
@@ -190,9 +190,9 @@ CREATE TABLE `tipovia` (
 -- Dumping data for table `tipovia`
 --
 
-LOCK TABLES `tipovia` WRITE;
+LOCK TABLES `tipoVia` WRITE;
 /*!40000 ALTER TABLE `tipovia` DISABLE KEYS */;
-INSERT INTO `tipovia` VALUES (1,'Avenida','AV'),(2,'Autopista','Au'),(3,'Calle','Cl'),(4,'Carrera','Cr'),(5,'Diagonal','Dg'),(6,'Manzana','Mz'),(7,'Transversal','Tr'),(8,'Zapata Gay','ZG');
+INSERT INTO `tipoVia` VALUES (1,'Avenida','AV'),(2,'Autopista','Au'),(3,'Calle','Cl'),(4,'Carrera','Cr'),(5,'Diagonal','Dg'),(6,'Manzana','Mz'),(7,'Transversal','Tr'),(8,'Zapata Gay','ZG');
 /*!40000 ALTER TABLE `tipovia` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -230,10 +230,10 @@ DROP TABLE IF EXISTS `barrio`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `barrio` (
-  `idbarrio` int NOT NULL AUTO_INCREMENT,
+  `idBarrio` int NOT NULL AUTO_INCREMENT,
   `barrio` varchar(45) NOT NULL,
   `idCiudad` int NOT NULL,
-  PRIMARY KEY (`idbarrio`),
+  PRIMARY KEY (`idBarrio`),
   KEY `fk_barrio_ciudad1_idx` (`idCiudad`),
   CONSTRAINT `fk_barrio_ciudad1` FOREIGN KEY (`idCiudad`) REFERENCES `ciudad` (`idCiudad`)
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb3;
@@ -245,7 +245,7 @@ CREATE TABLE `barrio` (
 
 LOCK TABLES `barrio` WRITE;
 /*!40000 ALTER TABLE `barrio` DISABLE KEYS */;
-INSERT INTO `barrio` VALUES (1,'Chapinero',2),(2,'Usaquén',2),(3,'Suba',2),(4,'Teusaquillo',2),(5,'Fontibón',2);
+INSERT INTO `barrio` VALUES (1,'Chapinero',2),(2,'Fontibón',2),(3,'Suba',2),(4,'Teusaquillo',2),(5,'Usaquén',2);
 /*!40000 ALTER TABLE `barrio` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -349,8 +349,8 @@ CREATE TABLE `persona` (
   KEY `fk_persona_tipoPersona1_idx` (`idTipoPersona`),
   KEY `fk_persona_genero1_idx` (`idGenero`),
   CONSTRAINT `fk_persona_genero1` FOREIGN KEY (`idGenero`) REFERENCES `genero` (`idGenero`),
-  CONSTRAINT `fk_persona_tipoDoc1` FOREIGN KEY (`idTipoDoc`) REFERENCES `tipodoc` (`idTipoDoc`),
-  CONSTRAINT `fk_persona_tipoPersona1` FOREIGN KEY (`idTipoPersona`) REFERENCES `tipopersona` (`idTipoPersona`)
+  CONSTRAINT `fk_persona_tipoDoc1` FOREIGN KEY (`idTipoDoc`) REFERENCES `tipoDoc` (`idTipoDoc`),
+  CONSTRAINT `fk_persona_tipoPersona1` FOREIGN KEY (`idTipoPersona`) REFERENCES `tipoPersona` (`idTipoPersona`)
 ) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -388,11 +388,11 @@ CREATE TABLE `direccion` (
   KEY `fk_direccion_complemento1_idx` (`idComplemento`),
   KEY `fk_direccion_barrio1_idx` (`idBarrio`),
   KEY `fk_direccion_Persona1_idx` (`idPersona`),
-  CONSTRAINT `fk_direccion_barrio1` FOREIGN KEY (`idBarrio`) REFERENCES `barrio` (`idbarrio`),
+  CONSTRAINT `fk_direccion_barrio1` FOREIGN KEY (`idBarrio`) REFERENCES `barrio` (`idBarrio`),
   CONSTRAINT `fk_direccion_complemento1` FOREIGN KEY (`idComplemento`) REFERENCES `complemento` (`idComplemento`),
   CONSTRAINT `fk_direccion_Persona1` FOREIGN KEY (`idPersona`) REFERENCES `persona` (`idPersona`),
-  CONSTRAINT `fk_direccion_tipoVia1` FOREIGN KEY (`idTipoViaPcpal`) REFERENCES `tipovia` (`idTipoVia`),
-  CONSTRAINT `fk_direccion_tipoVia2` FOREIGN KEY (`idTipoViaSec`) REFERENCES `tipovia` (`idTipoVia`)
+  CONSTRAINT `fk_direccion_tipoVia1` FOREIGN KEY (`idTipoViaPcpal`) REFERENCES `tipoVia` (`idTipoVia`),
+  CONSTRAINT `fk_direccion_tipoVia2` FOREIGN KEY (`idTipoViaSec`) REFERENCES `tipoVia` (`idTipoVia`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -562,7 +562,7 @@ CREATE TABLE `envio` (
   KEY `fk_Envio_EstadoEnvio1_idx` (`idEstadoEnvio`),
   KEY `fk_Envio_Direccion1_idx` (`idDireccion`),
   CONSTRAINT `fk_Envio_Direccion1` FOREIGN KEY (`idDireccion`) REFERENCES `direccion` (`idDireccion`),
-  CONSTRAINT `fk_Envio_EstadoEnvio1` FOREIGN KEY (`idEstadoEnvio`) REFERENCES `estadoenvio` (`idEstadoEnvio`)
+  CONSTRAINT `fk_Envio_EstadoEnvio1` FOREIGN KEY (`idEstadoEnvio`) REFERENCES `estadoEnvio` (`idEstadoEnvio`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -630,7 +630,7 @@ CREATE TABLE `compra` (
   CONSTRAINT `fk_Compra_Factura1` FOREIGN KEY (`idFactura`) REFERENCES `factura` (`idFactura`),
   CONSTRAINT `fk_Compras_Empleado1` FOREIGN KEY (`idEmpleado`) REFERENCES `empleado` (`idEmpleado`),
   CONSTRAINT `fk_Compras_Producto1` FOREIGN KEY (`idProducto`) REFERENCES `producto` (`idProducto`),
-  CONSTRAINT `fk_Compras_TipoCompra1` FOREIGN KEY (`idTipoCompra`) REFERENCES `tipocompra` (`idTipoCompra`)
+  CONSTRAINT `fk_Compras_TipoCompra1` FOREIGN KEY (`idTipoCompra`) REFERENCES `tipoCompra` (`idTipoCompra`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -656,7 +656,7 @@ CREATE TABLE `rol` (
   `idTipoUsuario` int NOT NULL,
   PRIMARY KEY (`idRol`),
   KEY `fk_rol_tipoUsuario1_idx` (`idTipoUsuario`),
-  CONSTRAINT `fk_rol_tipoUsuario1` FOREIGN KEY (`idTipoUsuario`) REFERENCES `tipousuario` (`idTipoUsuario`)
+  CONSTRAINT `fk_rol_tipoUsuario1` FOREIGN KEY (`idTipoUsuario`) REFERENCES `tipoUsuario` (`idTipoUsuario`)
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -697,7 +697,7 @@ CREATE TABLE `usuario` (
   CONSTRAINT `fk_Usuario_Estado1` FOREIGN KEY (`idEstado`) REFERENCES `estado` (`idEstado`),
   CONSTRAINT `fk_Usuario_Persona1` FOREIGN KEY (`idPersona`) REFERENCES `persona` (`idPersona`),
   CONSTRAINT `fk_Usuario_Rol1` FOREIGN KEY (`idRol`) REFERENCES `rol` (`idRol`),
-  CONSTRAINT `fk_usuario_tipoUsuario1` FOREIGN KEY (`idTipoUsuario`) REFERENCES `tipousuario` (`idTipoUsuario`)
+  CONSTRAINT `fk_usuario_tipoUsuario1` FOREIGN KEY (`idTipoUsuario`) REFERENCES `tipoUsuario` (`idTipoUsuario`)
 ) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -707,7 +707,7 @@ CREATE TABLE `usuario` (
 
 LOCK TABLES `usuario` WRITE;
 /*!40000 ALTER TABLE `usuario` DISABLE KEYS */;
-INSERT INTO `usuario` VALUES (1,1,'admin@sotosystem.com','loto','$2a$10$ESU4SZNQ2l62VANhF0tOMeXQ5ekB3DvPS7oZV3lrrG1Jc8qQRAom.','2024-04-06 23:48:00','2024-04-06 23:48:00',1,1,1),(2,2,'jnpipe0@gmail.com','Juan1603','$2a$10$g7LxCsNEzklwwCwkXkhdW.aGS6.3ZwOYTI1J5HJHeJ4FLbT26HXP2','2024-04-06 23:48:00','2024-04-06 23:48:00',1,1,1),(3,3,'estebanC2109@gmail.com','estebanSML','$2a$10$GYmpQuDru/q7IkY.xeteZuKNzrzLe0Yd12VCzQkCvzjBI83l8w.mC','2024-04-06 23:48:00','2024-04-06 23:48:00',2,1,1),(4,5,'edwin.tejada1031@gmail.com','edwinAN/AL','$2a$10$mtu/MBXQASChVRtnPMuFB.G66z1Bv/B7Jbz1Q7ZPDQx7DpLDUqd/.','2024-04-06 23:48:00','2024-04-06 23:48:00',2,1,1),(5,6,'moralesantiago23@gmail.com','santiagotombo','$2a$10$K5IFUOVFOnILEkYu8QGs5eEMz2JZRDtzNzCI0jJ6DHfZ7OouDDLOS','2024-04-06 23:48:00','2024-04-06 23:48:00',3,1,1),(6,6,'kristianmorenog98@gmail.com','crissexmex','$2a$10$LdhV0dn3h5Kg59./Af8owOpYvyiEfquouIv1SeE2.XFKBb5nmUtDK','2024-04-06 23:48:00','2024-04-06 23:48:00',4,1,2);
+INSERT INTO `usuario` VALUES (1,1,'admin@sotosystem.com','loto','$2a$10$ESU4SZNQ2l62VANhF0tOMeXQ5ekB3DvPS7oZV3lrrG1Jc8qQRAom.','2024-04-06 23:48:00','2024-04-06 23:48:00',1,1,1),(2,2,'jnpipe0@gmail.com','Juan1603','$2a$10$g7LxCsNEzklwwCwkXkhdW.aGS6.3ZwOYTI1J5HJHeJ4FLbT26HXP2','2024-04-06 23:48:00','2024-04-06 23:48:00',1,1,1),(3,3,'estebanC2109@gmail.com','estebanSML','$2a$10$GYmpQuDru/q7IkY.xeteZuKNzrzLe0Yd12VCzQkCvzjBI83l8w.mC','2024-04-06 23:48:00','2024-04-06 23:48:00',2,1,1),(4,5,'edwin.tejada1031@gmail.com','EdwinTS','$2a$10$mtu/MBXQASChVRtnPMuFB.G66z1Bv/B7Jbz1Q7ZPDQx7DpLDUqd/.','2024-04-06 23:48:00','2024-04-06 23:48:00',2,1,1),(5,6,'moralesantiago23@gmail.com','SantiagoM','$2a$10$K5IFUOVFOnILEkYu8QGs5eEMz2JZRDtzNzCI0jJ6DHfZ7OouDDLOS','2024-04-06 23:48:00','2024-04-06 23:48:00',3,1,1),(6,6,'kristianmorenog98@gmail.com','CristianMoreno','$2a$10$LdhV0dn3h5Kg59./Af8owOpYvyiEfquouIv1SeE2.XFKBb5nmUtDK','2024-04-06 23:48:00','2024-04-06 23:48:00',4,1,2);
 /*!40000 ALTER TABLE `usuario` ENABLE KEYS */;
 UNLOCK TABLES;
 

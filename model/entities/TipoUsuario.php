@@ -6,7 +6,7 @@ class TipoUsuario {
     
     public static function getAllTiposUsuario($conn) {
         try {
-            $sql = "SELECT * FROM tipousuario";
+            $sql = "SELECT * FROM tipoUsuario";
             $stmt = $conn->prepare($sql);
             $stmt->execute();
             $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
