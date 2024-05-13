@@ -52,11 +52,31 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $response['message'] = 'El tipo de usuario seleccionado no corresponde.';
         echo json_encode($response);
         exit();
-    }
-
+        }
     // Si todo está correcto, configurar la respuesta para redirigir
     $response['status'] = 'success';
-    $response['redirectUrl'] = '/loto/view/admin/admin.php';
+    switch ($usuarioData['idRol']) {
+        case 1: // Administrador
+            $response['redirectUrl'] = '/loto/view/admin/admin.php';
+            break;
+        case 2: // Cajero
+            $response['redirectUrl'] = '/loto/view/ventas/cajero/cajero.php';
+            break;                    
+        case 3: // Operador
+            $response['redirectUrl'] = '/loto/view/logistica/logistica.php';
+            break;
+        case 4: // Cliente
+            $response['redirectUrl'] = '/loto/view/ventas/cliente/cliente.php';
+            break;
+        default:
+            // En caso de un tipo de usuario desconocido, redirigir a una página de error o a una página por defecto
+            $response['redirectUrl'] = '/loto/view/error.php';
+            break;
+    }
     echo json_encode($response);
     exit();
+
+    
+    
+    
 }

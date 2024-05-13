@@ -50,20 +50,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $barrio = $inputs['barrio'];
     $usuarioRegistro = $inputs['usuario'];
     $password = $inputs['password'];
-    
-    // Validar que el correo electrónico no esté registrado
-    $correoRegistrado = Usuario::isCorreoRegistrado($conn, $email);
-    if ($correoRegistrado) {
-        echo "El correo electrónico ya está registrado.";
-        exit();
-    }
-    
-    // Verificar que el usuario no esté registrado
-    $usuarioRegistrado = Usuario::isUsuarioRegistrado($conn, $usuarioRegistro);
-    if ($usuarioRegistrado) {
-        echo "El usuario ya está registrado.";
-        exit();
-    }
 
     // Validar que el número de documento no esté registrado
     $documentoRegistrado = Persona::isDocumentoRegistrado($conn, $numeroDocumento);
@@ -72,10 +58,25 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         exit();
     }
 
+    // Validar que el correo electrónico no esté registrado
+    $correoRegistrado = Usuario::isCorreoRegistrado($conn, $email);
+    if ($correoRegistrado) {
+        echo "El correo electrónico ya está registrado.";
+        exit();
+    }
+
+    
     // Validar que el número de celular no esté registrado
     $celularRegistrado = Persona::isCelularRegistrado($conn, $celular);
     if ($celularRegistrado) {
         echo "El número de celular ya está registrado.";
+        exit();
+    }
+    
+    // Verificar que el usuario no esté registrado
+    $usuarioRegistrado = Usuario::isUsuarioRegistrado($conn, $usuarioRegistro);
+    if ($usuarioRegistrado) {
+        echo "El usuario ya está registrado.";
         exit();
     }
 
@@ -170,6 +171,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Todo se insertó correctamente
     echo "¡Registro exitoso!";    
     
+    function enviarCorreoRegistro($email, $primerNombre, $segundoNombre, $primerApellido, $segundoApellido, $usuarioRegistro)
+    {
+        require '/loto/controller/enviarCorreo.php'; 
+
+        // Configurar el correo electrónico
+        $mensaje = 'Hola ' . $primerNombre . ' ' . $segundoNombre . ' ' . $primerApellido . ' ' . $segundoApellido . ',<br><br>';
+        $mensaje .= '¡Bienvenido a Loto! Gracias por registrarte en nuestra plataforma.<br>';
+        $mensaje .= 'A continuación, te proporcionamos la información de tu cuenta:<br>';
+        $mensaje .= 'Usuario: ' . $usuarioRegistro . '<br>';
+        $mensaje .= 'Correo electrónico: ' . $email . '<br>';
+
+        // Llamar a la función enviarCorreo
+        return enviarCorreo($email, 'Bienvenido a Loto', $mensaje);
+    }
+
 }
 
 

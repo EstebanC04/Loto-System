@@ -277,6 +277,36 @@ $(document).ready(function() {
                             $('#formMessage').addClass('error-message');
                         } else if ($('#formMessage').hasClass('success')) {
                             $('#formMessage').addClass('success-message');
+                            // Envío del correo electrónico de registro si el registro fue exitoso
+                            // Aquí asumimos que la respuesta 'success' indica un registro exitoso
+                            if (response.trim() === '¡Registro exitoso!') {
+                                // Obtener los datos del formulario
+                                var datosFormulario = $('#registroForm').serializeArray();
+                                var email = '';
+                                var primerNombre = '';
+                                var segundoNombre = '';
+                                var primerApellido = '';
+                                var segundoApellido = '';
+                                var usuarioRegistro = '';
+                                // Buscar y asignar los valores correspondientes
+                                datosFormulario.forEach(function(item) {
+                                    if (item.name === 'email') {
+                                        email = item.value;
+                                    } else if (item.name === 'nombre') {
+                                        primerNombre = item.value;
+                                    } else if (item.name === 'segundoNombre') {
+                                        segundoNombre = item.value;
+                                    } else if (item.name === 'apellido') {
+                                        primerApellido = item.value;
+                                    } else if (item.name === 'segundoApellido') {
+                                        segundoApellido = item.value;
+                                    } else if (item.name === 'usuario') {
+                                        usuarioRegistro = item.value;
+                                    }
+                                });
+                                // Llamar a la función para enviar el correo electrónico de registro
+                                enviarCorreoRegistro(email, primerNombre, segundoNombre, primerApellido, segundoApellido, usuarioRegistro);
+                            }
                         }
                     }
                 });
