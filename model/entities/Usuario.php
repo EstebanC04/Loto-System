@@ -10,9 +10,7 @@ class Usuario {
     public $idRol; // Relación con Rol
     public $idEstado; // Relación con Estado
     public $idTipoUsuario; // Relación con TipoUsuario
-    
-    
-    
+       
     // Método para obtener un usuario por su nombre de usuario
     public static function getByUsuario($conn, $usuario) {
         try {
@@ -21,12 +19,25 @@ class Usuario {
             $stmt->bindParam(':usuario', $usuario);
             $stmt->execute();
             $result = $stmt->fetch(PDO::FETCH_ASSOC);
-            return $result; // Retorna el resultado de la consulta
+
+            if (!$result) {
+                return false; // El usuario no existe
+            }
+
+            // Obtener los datos de la persona asociada al usuario
+            $personaData = Persona::getById($conn, $result['idPersona']);
+
+            // Combinar los datos del usuario y la persona en un solo array
+            $userData = array_merge($result, $personaData);
+
+            return $userData;
         } catch (PDOException $e) {
             echo "Error al obtener el usuario por nombre de usuario: " . $e->getMessage();
             return false;
         }
-    }    
+    }
+    
+   
     // Método para verificar las credenciales del usuario
     public static function verificarCredenciales($conn, $usuario, $contrasena) {
         try {
@@ -100,4 +111,5 @@ class Usuario {
             return false;
         }  
     }
+
 }

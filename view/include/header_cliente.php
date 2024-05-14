@@ -7,8 +7,50 @@
     <link rel="icon" href="/loto/assets/images/logo/lotoicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="/loto/assets/css/cliente.css">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    
 </head>
 <body>
+    <?php
+    session_start();
+
+    // Verificar si el usuario ha iniciado sesión antes de acceder a los datos del cliente
+    if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
+        header("Location: /loto/index_log.php");
+        exit;
+    }
+
+    include_once '../../../model/conexion.php';
+    include_once '../../../model/entities/Persona.php'; 
+    include_once '../../../model/entities/Direccion.php';
+    include_once '../../../model/entities/Usuario.php';
+
+    // Llamar a la función para obtener los datos del cliente después de verificar la sesión
+    $datosCliente = obtenerDatosClienteHeader($conn);
+    $nombreCompleto = $datosCliente['nombre'];
+    $direccionCompleta = $datosCliente['direccion'];    
+
+    function obtenerDatosClienteHeader($conn) {
+        $nombreCompleto = "Invitado";
+        $direccionCompleta = "Dirección no disponible";
+
+        if(isset($_SESSION['idPersona'])) {
+            $idPersona = $_SESSION['idPersona'];
+
+            // Consultar la información del cliente utilizando la entidad Persona
+            $cliente = Persona::getById($conn, $idPersona);
+            if ($cliente) {
+                $nombreCompleto = $cliente['primNombre'] . ' ' . $cliente['secNombre'] . ' ' . $cliente['primApellido'] . ' ' . $cliente['secApellido'];
+            }
+
+            // Obtener la dirección completa utilizando la entidad Direccion
+            $direccionCompleta = Direccion::getDireccionCompleta($conn, $idPersona);
+        }
+
+        return array('nombre' => $nombreCompleto, 'direccion' => $direccionCompleta);
+    }
+    ?>
     <header>
         <nav class="navbar navbar-expand-lg navbar-light bg-light">
             <div class="container">
@@ -19,51 +61,49 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav ml-auto">
+                    <ul class="navbar-nav mr-auto">
                         <li class="nav-item">
                             <a class="nav-link" href="/loto/">Catálogo</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="/loto/#quienes-somos">Mis Compras</a>
+                            <a class="nav-link" href="/loto/miscompras.php">Mis Compras</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="/loto/#contacto">Perfil</a>
-                        </li>            
-                    </ul>                    
+                    </ul>
                 </div>
-                <div id="iconos_derecha">
-                <a href="#" id="cart-icon" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span id="cart-count">0</span> <!-- Aquí se mostrará el número de productos -->
-                </a>
-                <div class="dropdown-menu" aria-labelledby="cart-icon">
-                    <div id="cart-items">
-                        <!-- Los productos del carrito se agregarán aquí de forma dinámica -->
-                    </div>
-                    <a href="#" id="cart-icon" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        <div class="cart-footer">
-                        <span id="cart-total-price">Total: $0</span>
-                        <button id="btnOpenModal" class="btn btn-primary">Finalizar Compra</button> 
-                    </div>
-                </div>
-                <div class="dropdown">
-                    <a href="#" id="user-icon" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        <i class="fas fa-user"></i>  <!-- Este es el ícono del usuario que estaba faltando -->
+                <div class="navbar-nav ml-auto">
+                    <div class="dropdown">
+                        <a href="#" id="user-icon" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <i class="fas fa-user"></i> <?php echo $nombreCompleto; ?>
+                        </a>
+                         <div class="dropdown-menu" aria-labelledby="user-icon">                           
+                            <span class="dropdown-item"><?php echo $direccionCompleta; ?></span>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="#">Mi Perfil
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="/loto/controller/controllerCloseSesion.php">Cerrar Sesión</a>
+                        </div>
+                    </div>  
+                    <a href="#" id="cart-icon" class="nav-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cart-count">0</span>
                     </a>
-                    <div class="dropdown-menu" aria-labelledby="user-icon">
-                        <a class="dropdown-item" href="#">Nombre: <?php echo $nombreCompleto; ?></a>
-                        <a class="dropdown-item" href="#">Dirección: <?php echo $direccionCompleta; ?></a>
-                        <div class="dropdown-divider"></div>
-                        <a class="dropdown-item" href="../../models/db_logout.php">Cerrar Sesión</a>
-                    </div>
-                </div>  
+                </div>
             </div>
         </nav>
     </header>
     <div id="loader-wrapper">
         <div id="loader"></div>
     </div>
+    <!--Modal Carrito-->
+    <div id="carritoModal" class="modal">
+        <div class="carrito-content">
+            <span class="close">&times;</span>
+            <div id="carritoModalBody"></div>
+        </div>
+    </div>
     
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js"></script>

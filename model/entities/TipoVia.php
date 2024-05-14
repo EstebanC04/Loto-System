@@ -16,4 +16,20 @@ class TipoVia {
             return false;
         }
     }
+    
+     // Método para obtener la abreviación dado un ID de tipo de vía
+    public static function getAbreviacionById($conn, $idTipoVia) {
+        try {
+            $sql = "SELECT abreviacion FROM tipoVia WHERE idTipoVia = :idTipoVia";
+            $stmt = $conn->prepare($sql);
+            $stmt->bindParam(':idTipoVia', $idTipoVia);
+            $stmt->execute();
+            $abreviacion = $stmt->fetchColumn();
+            return $abreviacion;
+        } catch (PDOException $e) {
+            echo "Error al obtener la abreviación del tipo de vía: " . $e->getMessage();
+            return false;
+        }
+    }
 }
+

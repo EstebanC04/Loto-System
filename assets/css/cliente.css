@@ -1,5 +1,6 @@
-/* Estilo load*/
+/* cliente.css*/
 
+/* Estilo load*/
 #loader-wrapper {
     position: fixed;
     top: 0;
@@ -32,6 +33,7 @@
         transform: rotate(360deg);
     }
 }
+
 body {
     background-color: #f4f4f4;    
 }
@@ -49,27 +51,45 @@ header {
 }
 
 /* Estilos para el menú principal */
-
-#navbarNav li {
+.navbar-nav .nav-item {
     margin-right: 10px;
 }
 
-#navbarNav li a {
+.navbar-nav .nav-item a {
     text-decoration: none;
     color: black;
     font-weight: bold;
     transition: all 0.3s ease;
 }
 
-#navbarNav li a:hover {
+.navbar-nav .nav-item a:hover {
     background-color: #57b572;
     color: white;
     padding: 15px 20px;
 }   
 
-nav ul {
+#iconos_derecha {
     display: flex;
-    justify-content: center;
     align-items: center;
-    height: 100%;
+}
+
+#iconos_derecha .dropdown {
+    margin-right: 15px;
+}
+
+#iconos_derecha i {
+    color: #57b572; 
+    font-size: 24px; 
+    margin-left: 15px;
+}
+
+#iconos_derecha a:hover i {
+    background-color: #57b572;
+    color: white;
+    padding: 5px 5px;
+}
+
+.dropdown-menu {
+    right: 0;
+    left: auto;
 }

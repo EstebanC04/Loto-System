@@ -1,4 +1,4 @@
-// index_log.js
+// cliente.js
 
 //----------------
 //LOAD

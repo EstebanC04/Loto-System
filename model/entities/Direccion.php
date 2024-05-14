@@ -1,4 +1,5 @@
 <?php
+
 class Direccion {
     public $idDireccion;
     public $idPersona; // Relación con Persona
@@ -28,6 +29,34 @@ class Direccion {
             return true;
         } catch (PDOException $e) {
             echo "Error al insertar la dirección: " . $e->getMessage();
+            return false;
+        }
+    }
+    
+      // Método para obtener la dirección completa del cliente
+    public static function getDireccionCompleta($conn, $idPersona) {
+        try {
+            $sql = "SELECT tvp.abreviacion AS abreviacion_pcpal,
+                           dv.numViaPcpal,
+                           tvs.abreviacion AS abreviacion_sec,
+                           dv.numViaSec,
+                           dv.numCasa
+                    FROM direccion AS dv
+                    INNER JOIN tipoVia AS tvp ON dv.idTipoViaPcpal = tvp.idTipoVia
+                    INNER JOIN tipoVia AS tvs ON dv.idTipoViaSec = tvs.idTipoVia
+                    WHERE dv.idPersona = :idPersona";
+
+            $stmt = $conn->prepare($sql);
+            $stmt->bindParam(':idPersona', $idPersona);
+            $stmt->execute();
+            $direccion = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            // Construir la dirección completa
+            $direccionCompleta = $direccion['abreviacion_pcpal'] . ' ' . $direccion['numViaPcpal'] . ' # ' .$direccion['abreviacion_sec'] . ' ' . $direccion['numViaSec'] . '-' . $direccion['numCasa'];
+
+            return $direccionCompleta;
+        } catch (PDOException $e) {
+            echo "Error al obtener la dirección completa del cliente: " . $e->getMessage();
             return false;
         }
     }
