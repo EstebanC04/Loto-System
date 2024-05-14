@@ -55,7 +55,7 @@
         <nav class="navbar navbar-expand-lg navbar-light bg-light">
             <div class="container">
                 <a class="navbar-brand" href="#">
-                    <img src="/loto/assets/images/logo/logo-loto.png" alt="Logo" style="max-height: 40px;" href="/loto/index.php" >
+                    <img src="/loto/assets/images/logo/logo-loto.png" alt="Logo" style="max-height: 40px;" href="/loto/view/ventas/cliente/cliente.php" >
                 </a>
                 <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -63,10 +63,10 @@
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav mr-auto">
                         <li class="nav-item">
-                            <a class="nav-link" href="/loto/">Catálogo</a>
+                            <a class="nav-link" href="/loto/view/ventas/cliente/cliente.php">Catálogo</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="/loto/miscompras.php">Mis Compras</a>
+                            <a class="nav-link" href="/loto/view/ventas/cliente/cliente_compras.php">Mis Compras</a>
                         </li>
                     </ul>
                 </div>
