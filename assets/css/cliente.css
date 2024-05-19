@@ -1,6 +1,6 @@
-/* cliente.css*/
+/* cliente.css */
 
-/* Estilo load*/
+/* Estilo load */
 #loader-wrapper {
     position: fixed;
     top: 0;
@@ -44,10 +44,21 @@ header {
     align-items: center;
     justify-content: space-between;
     position: relative; /* Para alinear correctamente el menú hamburguesa */
+    background-color: #f8f9fa;
+    padding: 0.5rem 1rem;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    transition: margin-left 0.5s;
 }
 
 .navbar-brand img {
-    max-height: 40px; /* Ajusta el tamaño del logo */
+    margin-left: 50px;
+    max-height: 40px; 
+    height: 40px;
+    width: auto;
 }
 
 /* Estilos para el menú principal */
@@ -90,6 +101,150 @@ header {
 }
 
 .dropdown-menu {
+    position: absolute;
+    top: 100%;
     right: 0;
     left: auto;
+    display: none;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 0.25rem;
+    z-index: 1000;
+    padding: 0.5rem 0;
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu .dropdown-item {
+    color: #333;
+    padding: 0.5rem 1rem;
+    font-weight: bold;
+    text-decoration: none;
+    display: block;
+    white-space: nowrap;
+}
+
+.dropdown-menu .dropdown-item:hover {
+    background-color: #57b572;
+    color: #fff;
+}
+
+/* Estilo del menú lateral */
+.sidebar {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    background-color: #f8f9fa;
+    overflow-x: hidden;
+    transition: 0.5s;
+    padding-top: 60px;
+}
+
+.sidebar a {
+    padding: 10px 15px;
+    text-decoration: none;
+    font-size: 1.25rem;
+    color: #333;
+    display: block;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    color: #fff;
+    background-color: #57b572;
+}
+
+.sidebar .closebtn {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    font-size: 2rem;
+    margin-left: 50px;
+}
+
+/* Barra de búsqueda */
+#search-bar {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #57b572;
+    border-radius: 5px;
+}
+
+/* Botones de filtro */
+.filter-btn {
+    margin-left: 10px;
+    padding: 10px 20px;
+    background-color: #57b572;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.filter-btn:hover {
+    background-color: #45a163;
+}
+
+/* Opciones de orden */
+#sort-options {
+    padding: 10px;
+    border: 2px solid #57b572;
+    border-radius: 5px;
+}
+
+/* Contenedor de productos */
+#product-catalog {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* Tarjetas de productos */
+.card-product {
+    position: relative;
+    overflow: hidden;
+    width: calc(33.333% - 15px); /* Tres columnas con espacio de 15px entre ellas */
+    margin-bottom: 15px;
+}
+
+.card-product .card-img-top {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    object-position: center;
+    border: 3px solid #57b572;
+}
+
+.card-product .card-body {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(107, 107, 107, 0.6);
+    color: white;
+    padding: 15px;
+}
+
+.card-product .btn-primary {
+    margin-top: 10px;
+}
+
+.card-product .ver-productos-btn {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #57b572;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
 }

@@ -75,7 +75,10 @@ class Persona {
     
     public static function getById($conn, $idPersona) {
         try {
-            $sql = "SELECT * FROM persona WHERE idPersona = :idPersona";
+            $sql = "SELECT p.*, u.usuario 
+                FROM persona p
+                INNER JOIN usuario u ON p.idPersona = u.idPersona
+                WHERE p.idPersona = :idPersona";
             $stmt = $conn->prepare($sql);
             $stmt->bindParam(':idPersona', $idPersona);
             $stmt->execute();
