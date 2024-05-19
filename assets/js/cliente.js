@@ -28,24 +28,28 @@ function closeNav() {
 
 $(document).ready(function() {
     // Función para cargar productos según los filtros
-    function loadProducts() {
-        var search = $('#search-bar').val(); // Corregido: uso de #search-bar en lugar de #search
-        var category = $('#filter-category').val(); // Corregido: uso de #filter-category en lugar de #category
-        var price = $('#filter-price').val(); // Corregido: uso de #filter-price en lugar de #price
+function loadProducts() {
+    var search = $('#search-bar').val();
+    var category = $('#filter-category').val();
+    var price = $('#filter-price').val();
+    var sortOption = $('#sort-options').val(); // Obtener la opción de orden
 
-        $.ajax({
-            url: '/loto/controller/controllerProductos.php',
-            type: 'GET',
-            data: { 
-                action: 'getFilteredProducts',
-                search: search,
-                category: category,
-                price: price
-            },
-            dataType: 'json',
-            success: function(response) {
+    $.ajax({
+        url: '/loto/controller/controllerCliente.php', // Cambiar la URL para que apunte al archivo cliente.php
+        type: 'GET',
+        data: { 
+            action: 'getFilteredProducts',
+            search: search,
+            category: category,
+            price: price,
+            sortOption: sortOption // Incluir la opción de orden en los datos enviados
+        },
+        dataType: 'json',
+        success: function(response) {
+            // Verificar si la respuesta es un array
+            if (Array.isArray(response)) {
                 // Limpiar el contenedor de productos
-                $('#product-catalog').empty(); // Corregido: uso de #product-catalog en lugar de #productos-container
+                $('#product-catalog').empty();
                 if (response.length > 0) {
                     // Si hay productos, agregarlos al contenedor
                     $.each(response, function(index, producto) {
@@ -58,19 +62,22 @@ $(document).ready(function() {
                         card += '<p class="card-text">Cantidad: ' + producto.cantProducto + '</p>';
                         card += '<a href="/loto/index_log.php" class="btn btn-primary">Comprar</a>';
                         card += '</div></div></div>';
-                        $('#product-catalog').append(card); // Corregido: uso de #product-catalog en lugar de #productos-container
+                        $('#product-catalog').append(card);
                     });
                 } else {
                     // Si no hay productos, mostrar un mensaje
-                    $('#product-catalog').html('<p class="text-center">No se encontraron productos.</p>'); // Corregido: uso de #product-catalog en lugar de #productos-container
+                    $('#product-catalog').html('<p class="text-center">No se encontraron productos.</p>');
                 }
-            },
-            error: function(xhr, status, error) {
-                // Manejar errores de la solicitud
-                console.error(xhr.responseText);
+            } else {
+                console.error('La respuesta no es un array válido:', response);
             }
-        });
-    }
+        },
+        error: function(xhr, status, error) {
+            // Manejar errores de la solicitud
+            console.error(xhr.responseText);
+        }
+    });
+}
 
     // Cargar productos al iniciar la página
     loadProducts();
