@@ -41,9 +41,12 @@ header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    position: relative; /* Para alinear correctamente el menú hamburguesa */
+    position: fixed; /* Cambiado a fixed para que siempre sea visible */
+    top: 0;
+    width: 100%;
     background-color: #f8f9fa;
     padding: 0.5rem 1rem;
+    z-index: 1000; /* Asegura que esté por encima del contenido */
 }
 
 .nav-left {
@@ -131,6 +134,7 @@ header {
 
 /* Estilo del menú lateral */
 .sidebar {
+    margin-top: 70px;
     height: 100%;
     width: 0;
     position: fixed;
@@ -167,7 +171,7 @@ header {
 
 /* Barra de búsqueda */
 #search-bar {
-    margin-top: 20px;
+    margin-top: 120px;
     width: 100%;
     padding: 10px;
     border: 2px solid #57b572;
@@ -203,8 +207,7 @@ header {
 
 /* Contenedor de productos */
 #product-catalog {
-    
-    margin-top:30px;
+    margin-top: 30px;
     display: flex;
     flex-wrap: wrap;
     gap: 15px;
@@ -253,56 +256,50 @@ header {
     color: #57b572; /* Letras verdes */
 }
 
-
-/* Estilos para el modal del carrito */
-#carritoModal {
-    display: none;
-    position: fixed;
-    z-index: 9999;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background-color: rgba(0, 0, 0, 0.5);
-    padding: 20px;
-    border-radius: 5px;
-    box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.5);
-    max-width: 80%;
-}
-
-.carrito-content {
+/* Estilos para el dropdown del carrito */
+#carritoDropdown {
+    position: absolute;
+    top: 100%;
+    width: 400px;
+    right: 90;
+    left: auto;
     background-color: #fff;
-    padding: 20px;
-    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 0.25rem;
+    z-index: 1000;  
+    padding: 0.9rem 0;
 }
 
-/* Estilos para los elementos del carrito */
-#cart-items {
-    margin-top: 20px;
+#carritoDropdown .dropdown-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-.producto-carrito {
+#carritoDropdown .producto-carrito {
     display: flex;
     align-items: center;
-    margin-bottom: 10px;
+    border-bottom: 1px solid #e1e1e1;
+    padding: 10px 0;
 }
 
-.producto-carrito img {
-    width: 80px;
-    height: 80px;
+#carritoDropdown .producto-carrito img {
+    width: 30%;
+    height: auto;
     margin-right: 10px;
 }
 
-.info-producto {
+#carritoDropdown .info-producto {
     flex-grow: 1;
 }
 
-.controles-cantidad {
+#carritoDropdown .controles-cantidad {
     display: flex;
     align-items: center;
 }
 
-.controles-cantidad button {
-    background-color: #007bff;
+#carritoDropdown .controles-cantidad button {
+    background-color: #57b572;
     color: #fff;
     border: none;
     border-radius: 50%;
@@ -312,7 +309,7 @@ header {
     cursor: pointer;
 }
 
-.btn-eliminar {
+#carritoDropdown .btn-eliminar {
     background-color: #dc3545;
     color: #fff;
     border: none;
@@ -321,4 +318,10 @@ header {
     height: 30px;
     margin-left: auto;
     cursor: pointer;
+}
+
+#carrito-count{
+    background-color: #57b572;
+    
+    
 }

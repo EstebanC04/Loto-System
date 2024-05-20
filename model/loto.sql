@@ -458,7 +458,8 @@ CREATE TABLE `producto` (
 
 LOCK TABLES `producto` WRITE;
 /*!40000 ALTER TABLE `producto` DISABLE KEYS */;
-INSERT INTO `producto` VALUES (1,'Almohada De Cuello',25000,NULL,20,1,2),(2,'Difusor para aceites esenciales',80000,NULL,18,1,3),(3,'Espuma de baño',80000,NULL,40,1,4),(5,'Jabón Artesanal Romero Menta',18000,NULL,45,1,4);
+INSERT INTO `producto` VALUES (1,'Almohada De Cuello',25000,'/loto/assets/images/productos/Almohada de cuello.jpg',20,1,2),(2,'Difusor ultrasónico',110000,'/loto/assets/images/productos/Difusor ultrasónico.jpg',18,1,3),(3,'Espuma de baño',40000,'/loto/assets/images/productos/Espuma de baño.jpg',40,1,4),(5,'Jabón Artesanal Romero Menta',18000,NULL,45,1,4),(6,'Aceite esencial de naranja',10000,'/loto/assets/images/productos/Aceite escencial de naranja.jpg',15,1,1);
+
 /*!40000 ALTER TABLE `producto` ENABLE KEYS */;
 UNLOCK TABLES;
 

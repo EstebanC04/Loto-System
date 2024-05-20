@@ -61,10 +61,15 @@
                     </a>
                 </div>
                 <div class="nav-right" id="iconos_derecha">
-                    <a href="#" id="cart-icon" class="nav-link">
-                        <i class="fas fa-shopping-cart"></i>
-                        <span id="cart-count">0</span>
-                    </a>
+                    <div class="dropdown">
+                        <a href="#" class="carrito-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="badge badge-pill badge-primary" id="carrito-count">0</span>
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton" id="carritoDropdown">
+                            <p class="text-center">No hay productos seleccionados</p>
+                        </div>
+                    </div>
                     <div class="dropdown">
                         <a href="#" id="user-icon" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             <i class="fas fa-user"></i> <span class="nav-text"></span>                          
@@ -92,25 +97,12 @@
         <div id="loader-wrapper">
             <div id="loader"></div>
         </div>
-            <!--Modal Carrito-->
-        <div id="carritoModal" class="modal">
-            <div class="carrito-content">
-                <span class="close">&times;</span>
-                <div id="carritoModalBody"></div>
-            </div>
-        </div>
 
-        <!-- Contenedor del carrito -->
-        <div id="cart-items">
-            <!-- Aquí se mostrarán los elementos del carrito -->
-        </div>
-
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
-        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js"></script>
-        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-        <script src="/loto/assets/js/cliente.js"></script>
-
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="/loto/assets/js/cliente.js"></script>
     </body>
 </html>
