@@ -204,7 +204,7 @@ header {
 /* Contenedor de productos */
 #product-catalog {
     
-    margin-top:10px;
+    margin-top:30px;
     display: flex;
     flex-wrap: wrap;
     gap: 15px;
@@ -214,8 +214,7 @@ header {
 /* Tarjetas de productos */
 .card-product {
     position: relative;
-    overflow: hidden;
-    width: calc(33.333% - 15px); /* Tres columnas con espacio de 15px entre ellas */
+    overflow: hidden; /* Tres columnas con espacio de 15px entre ellas */
     margin-bottom: 15px;
     max-width: 300px; /* Ancho máximo para evitar que las tarjetas se estiren demasiado */
 }
@@ -240,18 +239,86 @@ header {
 
 .card-product .btn-primary {
     margin-top: 10px;
-}
-
-.card-product .ver-productos-btn {
-    position: absolute;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    background-color: #57b572;
+    background-color: #57b572; /* Color verde */
     color: white;
     border: none;
     padding: 8px 16px;
     border-radius: 5px;
     cursor: pointer;
     transition: background-color 0.3s, color 0.3s;
+}
+
+.card-product .btn-primary:hover {
+    background-color: white; /* Fondo blanco */
+    color: #57b572; /* Letras verdes */
+}
+
+
+/* Estilos para el modal del carrito */
+#carritoModal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.5);
+    max-width: 80%;
+}
+
+.carrito-content {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 5px;
+}
+
+/* Estilos para los elementos del carrito */
+#cart-items {
+    margin-top: 20px;
+}
+
+.producto-carrito {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.producto-carrito img {
+    width: 80px;
+    height: 80px;
+    margin-right: 10px;
+}
+
+.info-producto {
+    flex-grow: 1;
+}
+
+.controles-cantidad {
+    display: flex;
+    align-items: center;
+}
+
+.controles-cantidad button {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    margin: 0 5px;
+    cursor: pointer;
+}
+
+.btn-eliminar {
+    background-color: #dc3545;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    margin-left: auto;
+    cursor: pointer;
 }

@@ -3,8 +3,6 @@ include __DIR__ . '/../model/conexion.php';
 include __DIR__ . '/../model/entities/Producto.php';
 include __DIR__ . '/../model/entities/Categoria.php';
 
-
-
 $request_method = filter_input(INPUT_SERVER, 'REQUEST_METHOD', FILTER_SANITIZE_STRING);
 
 // Lógica para manejar la solicitud de obtener productos filtrados
