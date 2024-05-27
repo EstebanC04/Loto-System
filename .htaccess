@@ -1,3 +1,2 @@
 # Configuración de manejo de errores personalizados
 ErrorDocument 404 /loto/view/include/404.php
-

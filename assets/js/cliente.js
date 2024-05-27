@@ -12,15 +12,25 @@ document.addEventListener("DOMContentLoaded", function() {
 //----------------
 //SIDEBAR
 //----------------
-function openNav() {
-    $("#mySidenav").css("width", "250px");
-    $(".nav-left").css("margin-left", "250px");
+// SIDEBAR
+function toggleNav() {
+    var sidenav = document.getElementById("mySidenav");
+    var overlay = document.getElementById("overlay");
+    if (sidenav.style.width === "250px") {
+        sidenav.style.width = "0";
+        overlay.style.display = "none";
+    } else {
+        sidenav.style.width = "250px";
+        overlay.style.display = "block";
+    }
 }
 
-function closeNav() {
-    $("#mySidenav").css("width", "0");
-    $(".nav-left").css("margin-left", "0");
-}
+document.getElementById("overlay").addEventListener("click", function() {
+    var sidenav = document.getElementById("mySidenav");
+    var overlay = document.getElementById("overlay");
+    sidenav.style.width = "0";
+    overlay.style.display = "none";
+});
 
 //----------------
 //funciones de búsqueda

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loto Bienestar & Vida</title>
+    <title>Cliente - Catálogo</title>
     <link rel="icon" href="/loto/assets/images/logo/lotoicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="/loto/assets/css/cliente.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
@@ -35,6 +35,10 @@
             function obtenerDatosClienteHeader($conn) {
                 $nombreCompleto = "Invitado";
                 $direccionCompleta = "Dirección no disponible";
+                $docPerfil = "";
+                $usuarioPerfil = "";
+                $correoPerfil = "";
+                $celularPerfil = "";
 
                 if(isset($_SESSION['idPersona'])) {
                     $idPersona = $_SESSION['idPersona'];
@@ -43,19 +47,24 @@
                     $cliente = Persona::getById($conn, $idPersona);
                     if ($cliente) {
                         $nombreCompleto = $cliente['primNombre'] . ' ' . $cliente['secNombre'] . ' ' . $cliente['primApellido'] . ' ' . $cliente['secApellido'];
+                        $correoPerfil = $cliente['correo'];
+                        $celularPerfil = $cliente['celular'];
+                        $docPerfil = $cliente['docPersona'];
+                        $usuarioPerfil = $cliente['usuario'];
                     }
 
                     // Obtener la dirección completa utilizando la entidad Direccion
                     $direccionCompleta = Direccion::getDireccionCompleta($conn, $idPersona);          
-
                 }                
-                return array('nombre' => $nombreCompleto, 'direccion' => $direccionCompleta );
+                return array('nombre' => $nombreCompleto, 'direccion' => $direccionCompleta, 'correo' => $correoPerfil, 'celular' => $celularPerfil);
             }
+
+
         ?>
         <header>
             <nav class="navbar">
                 <div class="nav-left">
-                    <span class="menu-icon" onclick="openNav()">&#9776;</span>
+                    <span class="menu-icon" onclick="toggleNav()">&#9776;</span>
                     <a href="/loto/view/ventas/cliente/cliente.php" class="navbar-brand">
                         <img src="/loto/assets/images/logo/logo-loto.png" alt="Logo" class="logo">
                     </a>
@@ -79,7 +88,7 @@
                             <div class="dropdown-divider"></div>
                             <span class="dropdown-item"><?php echo $direccionCompleta; ?></span>
                             <div class="dropdown-divider"></div>
-                            <a class="dropdown-item" href="/loto/view/ventas/cliente/cliente_compras.php">Mi Perfil</a>
+                            <a class="dropdown-item" href="/loto/view/ventas/cliente/cliente_perfil.php">Mi Perfil</a>
                             <div class="dropdown-divider"></div>
                             <a class="dropdown-item" href="/loto/controller/controllerCloseSesion.php">Cerrar Sesión</a>
                         </div>
@@ -87,13 +96,11 @@
                 </div>
             </nav>
         </header>
-
         <div id="mySidenav" class="sidebar">
-            <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
             <a href="/loto/view/ventas/cliente/cliente.php">Catálogo</a>
             <a href="/loto/view/ventas/cliente/cliente_compras.php">Mis Compras</a>
         </div>
-
+        <div id="overlay"></div>
         <div id="loader-wrapper">
             <div id="loader"></div>
         </div>

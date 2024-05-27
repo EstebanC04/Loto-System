@@ -37,7 +37,6 @@ class Usuario {
         }
     }
     
-   
     // Método para verificar las credenciales del usuario
     public static function verificarCredenciales($conn, $usuario, $contrasena) {
         try {
@@ -95,6 +94,7 @@ class Usuario {
             return false;
         }  
     }
+
     public static function isUsuarioRegistrado($conn, $usuario) {
         try {
             // Convertir el usuario a mayúsculas
@@ -112,4 +112,22 @@ class Usuario {
         }  
     }
  
-}
+    public static function getById($conn, $idPersona) {
+        try {
+            $sql = "SELECT p.*, u.usuario 
+                    FROM persona p
+                    INNER JOIN usuario u ON p.idPersona = u.idPersona
+                    WHERE p.idPersona = :idPersona";
+            $stmt = $conn->prepare($sql);
+            $stmt->bindParam(':idPersona', $idPersona);
+            $stmt->execute();
+            $result = $stmt->fetch(PDO::FETCH_ASSOC);
+            return $result;
+        } catch (PDOException $e) {
+            error_log("Error al obtener la persona por ID: " . $e->getMessage());
+            return false;
+        }
+    }
+
+ }
+

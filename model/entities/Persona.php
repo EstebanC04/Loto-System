@@ -75,7 +75,7 @@ class Persona {
     
     public static function getById($conn, $idPersona) {
         try {
-            $sql = "SELECT p.*, u.usuario 
+            $sql = "SELECT p.*, u.* 
                 FROM persona p
                 INNER JOIN usuario u ON p.idPersona = u.idPersona
                 WHERE p.idPersona = :idPersona";
