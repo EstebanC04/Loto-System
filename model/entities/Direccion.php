@@ -60,4 +60,30 @@ class Direccion {
             return false;
         }
     }
+    
+     public static function updateDireccion($conn, $direccion) {
+        try {
+            $sql = "UPDATE direccion 
+                    SET idTipoViaPcpal = :idTipoViaPcpal, numViaPcpal = :numViaPcpal, 
+                        idTipoViaSec = :idTipoViaSec, numViaSec = :numViaSec, 
+                        numCasa = :numCasa, idComplemento = :idComplemento, 
+                        idBarrio = :idBarrio
+                    WHERE idDireccion = :idDireccion";
+            $stmt = $conn->prepare($sql);
+            $stmt->bindParam(':idTipoViaPcpal', $direccion->idTipoViaPcpal);
+            $stmt->bindParam(':numViaPcpal', $direccion->numViaPcpal);
+            $stmt->bindParam(':idTipoViaSec', $direccion->idTipoViaSec);
+            $stmt->bindParam(':numViaSec', $direccion->numViaSec);
+            $stmt->bindParam(':numCasa', $direccion->numCasa);
+            $stmt->bindParam(':idComplemento', $direccion->idComplemento);
+            $stmt->bindParam(':idBarrio', $direccion->idBarrio);
+            $stmt->bindParam(':idDireccion', $direccion->idDireccion);
+            $stmt->execute();
+            return true;
+        } catch (PDOException $e) {
+            echo "Error al actualizar la dirección: " . $e->getMessage();
+            return false;
+        }
+    }
+    
 }

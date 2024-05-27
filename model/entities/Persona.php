@@ -88,4 +88,32 @@ class Persona {
             echo "Error al obtener la persona por ID: " . $e->getMessage();
         }
     }
+    
+     public static function updatePersona($conn, $persona) {
+        try {
+            $sql = "UPDATE persona 
+                    SET idTipoDoc = :idTipoDoc, docPersona = :docPersona, 
+                        idTipoPersona = :idTipoPersona, primNombre = :primNombre, 
+                        secNombre = :secNombre, primApellido = :primApellido, 
+                        secApellido = :secApellido, celular = :celular, 
+                        idGenero = :idGenero
+                    WHERE idPersona = :idPersona";
+            $stmt = $conn->prepare($sql);
+            $stmt->bindParam(':idTipoDoc', $persona->idTipoDoc);
+            $stmt->bindParam(':docPersona', $persona->docPersona);
+            $stmt->bindParam(':idTipoPersona', $persona->idTipoPersona);
+            $stmt->bindParam(':primNombre', $persona->primNombre);
+            $stmt->bindParam(':secNombre', $persona->secNombre);
+            $stmt->bindParam(':primApellido', $persona->primApellido);
+            $stmt->bindParam(':secApellido', $persona->secApellido);
+            $stmt->bindParam(':celular', $persona->celular);
+            $stmt->bindParam(':idGenero', $persona->idGenero);
+            $stmt->bindParam(':idPersona', $persona->idPersona);
+            $stmt->execute();
+            return true;
+        } catch (PDOException $e) {
+            echo "Error al actualizar la persona: " . $e->getMessage();
+            return false;
+        }
+    }
 }

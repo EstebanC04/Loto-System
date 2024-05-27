@@ -128,6 +128,25 @@ class Usuario {
             return false;
         }
     }
+    
+     public static function updateUsuario($conn, $usuario) {
+        try {
+            $sql = "UPDATE usuario 
+                    SET correo = :correo, usuario = :usuario, contrasena = :contrasena, fechaModificacion = :fechaModificacion
+                    WHERE idUsuario = :idUsuario";
+            $stmt = $conn->prepare($sql);
+            $stmt->bindParam(':correo', $usuario->correo);
+            $stmt->bindParam(':usuario', $usuario->usuario);
+            $stmt->bindParam(':contrasena', $usuario->contrasena);
+            $stmt->bindParam(':fechaModificacion', $usuario->fechaModificacion);
+            $stmt->bindParam(':idUsuario', $usuario->idUsuario);
+            $stmt->execute();
+            return true;
+        } catch (PDOException $e) {
+            echo "Error al actualizar el usuario: " . $e->getMessage();
+            return false;
+        }
+    }
 
  }
 

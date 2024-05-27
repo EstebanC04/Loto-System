@@ -10,8 +10,6 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 
 //----------------
-//SIDEBAR
-//----------------
 // SIDEBAR
 function toggleNav() {
     var sidenav = document.getElementById("mySidenav");
@@ -234,5 +232,82 @@ $(document).ready(function() {
     }).on('mouseleave', function() {
         $('#carritoDropdown').removeClass('show');
         $('#carritoDropdown').attr('aria-expanded', 'false');
+    });
+});
+
+//----------------
+//Funciones de actualziar pefril
+//----------------
+
+$(document).ready(function() {
+    // Función para mostrar el modal de edición de dirección
+    $('.edit-icon').click(function() {
+        $('#direccionModal').modal('show');
+    });
+
+    // Manejo del envío del formulario
+    $('#perfilForm').submit(function(event) {
+        event.preventDefault(); // Evitar el envío del formulario por defecto
+
+        // Obtener los datos del formulario
+        var formData = $(this).serialize();
+
+        // Realizar la petición AJAX para actualizar el perfil del cliente
+        $.ajax({
+            type: 'POST',
+            url: '/loto/controller/controllerClientePerfil.php',
+            data: formData,
+            success: function(response) {
+                // Manejar la respuesta del servidor (puede ser un mensaje de éxito o error)
+                console.log(response);
+            },
+            error: function(xhr, status, error) {
+                console.error(xhr.responseText);
+            }
+        });
+    });
+
+    // Manejo del envío del formulario de cambio de contraseña
+    $('#contrasenaForm').submit(function(event) {
+        event.preventDefault(); // Evitar el envío del formulario por defecto
+
+        // Obtener los datos del formulario
+        var formData = $(this).serialize();
+
+        // Realizar la petición AJAX para cambiar la contraseña
+        $.ajax({
+            type: 'POST',
+            url: '/loto/controller/controllerClientePerfil.php',
+            data: formData,
+            success: function(response) {
+                // Manejar la respuesta del servidor (puede ser un mensaje de éxito o error)
+                console.log(response);
+            },
+            error: function(xhr, status, error) {
+                console.error(xhr.responseText);
+            }
+        });
+    });
+
+    // Manejo del envío del formulario de edición de dirección
+    $('#direccionForm').submit(function(event) {
+        event.preventDefault(); // Evitar el envío del formulario por defecto
+
+        // Obtener los datos del formulario
+        var formData = $(this).serialize();
+
+        // Realizar la petición AJAX para actualizar la dirección del cliente
+        $.ajax({
+            type: 'POST',
+            url: '/loto/controller/controllerClientePerfil.php',
+            data: formData,
+            success: function(response) {
+                // Manejar la respuesta del servidor (puede ser un mensaje de éxito o error)
+                console.log(response);
+            },
+            error: function(xhr, status, error) {
+                console.error(xhr.responseText);
+            }
+        });
     });
 });

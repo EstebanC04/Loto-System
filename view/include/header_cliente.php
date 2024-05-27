@@ -56,7 +56,7 @@
                     // Obtener la dirección completa utilizando la entidad Direccion
                     $direccionCompleta = Direccion::getDireccionCompleta($conn, $idPersona);          
                 }                
-                return array('nombre' => $nombreCompleto, 'direccion' => $direccionCompleta, 'correo' => $correoPerfil, 'celular' => $celularPerfil);
+                return array('nombre' => $nombreCompleto, 'direccion' => $direccionCompleta, 'correo' => $correoPerfil, 'celular' => $celularPerfil, 'usuario' => $usuarioPerfil, 'docPersona' => $docPerfil );
             }
 
 
@@ -81,9 +81,10 @@
                     </div>
                     <div class="dropdown">
                         <a href="#" id="user-icon" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <i class="fas fa-user"></i> <span class="nav-text"></span>                          
+                            <i class="fas fa-user"></i> <span class="nav-text">Bienvenid@ a Loto <?php echo $datosCliente['usuario'];?></span>                          
                         </a>
-                        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="user-icon">                           
+                        
+                        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="user-icon">                            
                             <span class="dropdown-item"><?php echo $nombreCompleto; ?></span>
                             <div class="dropdown-divider"></div>
                             <span class="dropdown-item"><?php echo $direccionCompleta; ?></span>
