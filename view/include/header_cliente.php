@@ -81,7 +81,7 @@
                     </div>
                     <div class="dropdown">
                         <a href="#" id="user-icon" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <i class="fas fa-user"></i> <span class="nav-text">Bienvenid@ a Loto <?php echo $datosCliente['usuario'];?></span>                          
+                            <i class="fas fa-user"></i> <span class="nav-text"><?php echo $datosCliente['usuario'];?></span>                          
                         </a>
                         
                         <div class="dropdown-menu dropdown-menu-right" aria-labelledby="user-icon">                            

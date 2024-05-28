@@ -95,12 +95,6 @@ header {
     margin-left: 15px;
 }
 
-#iconos_derecha a:hover i {
-    background-color: #57b572;
-    color: white;
-    padding: 5px 5px;
-}
-
 .dropdown-menu {
     position: absolute;
     top: 100%;

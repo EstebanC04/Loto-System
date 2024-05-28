@@ -130,23 +130,39 @@ class Usuario {
     }
     
      public static function updateUsuario($conn, $usuario) {
+        $sql = "UPDATE usuario SET correo = :correo, usuario = :usuario, fechaModificacion = :fechaModificacion WHERE idPersona = :idPersona";
+        $stmt = $conn->prepare($sql);
+        $stmt->bindParam(':correo', $usuario->correo);
+        $stmt->bindParam(':usuario', $usuario->usuario);
+        $stmt->bindParam(':fechaModificacion', $usuario->fechaModificacion);
+        $stmt->bindParam(':idPersona', $usuario->idPersona);
+        $stmt->execute();
+    }
+
+    // Añade el método updateContrasena si es necesario
+    public static function updateContrasena($conn, $usuario) {
+        $sql = "UPDATE usuario SET contrasena = :contrasena, fechaModificacion = :fechaModificacion WHERE idPersona = :idPersona";
+        $stmt = $conn->prepare($sql);
+        $stmt->bindParam(':contrasena', $usuario->contrasena);
+        $stmt->bindParam(':fechaModificacion', $usuario->fechaModificacion);
+        $stmt->bindParam(':idPersona', $usuario->idPersona);
+        $stmt->execute();
+    }
+    
+     public static function getUsuarioById($conn, $idPersona) {
         try {
-            $sql = "UPDATE usuario 
-                    SET correo = :correo, usuario = :usuario, contrasena = :contrasena, fechaModificacion = :fechaModificacion
-                    WHERE idUsuario = :idUsuario";
+            $sql = "SELECT * FROM usuario WHERE idPersona = :idPersona";
             $stmt = $conn->prepare($sql);
-            $stmt->bindParam(':correo', $usuario->correo);
-            $stmt->bindParam(':usuario', $usuario->usuario);
-            $stmt->bindParam(':contrasena', $usuario->contrasena);
-            $stmt->bindParam(':fechaModificacion', $usuario->fechaModificacion);
-            $stmt->bindParam(':idUsuario', $usuario->idUsuario);
+            $stmt->bindParam(':idPersona', $idPersona);
             $stmt->execute();
-            return true;
+            $result = $stmt->fetch(PDO::FETCH_ASSOC);
+            return $result;
         } catch (PDOException $e) {
-            echo "Error al actualizar el usuario: " . $e->getMessage();
+            echo "Error al obtener el usuario por ID de persona: " . $e->getMessage();
             return false;
         }
     }
 
- }
+}
+
 
