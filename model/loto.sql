@@ -360,7 +360,7 @@ CREATE TABLE `persona` (
 
 LOCK TABLES `persona` WRITE;
 /*!40000 ALTER TABLE `persona` DISABLE KEYS */;
-INSERT INTO `persona` VALUES (1,3,123456789,2,'Loto','','','','3010006060',3),(2,1,1007399685,1,'Juan','Felipe','Moreno','Figueroa','3023325657',2),(3,1,1234567890,1,'Esteban','Leonardo','Cárdenas','','123456789',2),(5,1,2345678901,1,'Edwin','Asmed','Tejada','','123456789',2),(6,1,3456789012,1,'Ronal','Santiago','Morales','','123456789',2),(7,1,4567890123,1,'Cristian','Andres','Moreno','','123456789',2);
+INSERT INTO `persona` VALUES (1,3,123456789,2,'Loto','','','','3010006060',3),(2,1,1007399685,1,'Juan','Felipe','Moreno','Figueroa','3023325657',2),(3,1,1234567890,1,'Esteban','Leonardo','Cárdenas','','123456789',2),(5,1,2345678901,1,'Edwin','Asmed','Tejada','','123456789',2),(6,1,3456789012,1,'Ronal','Santiago','Morales','','123456789',2),(7,1,4567890123,1,'Cristian','Andres','Moreno','','123456789',2),(8,1,1004233933,1,'Esteban','','Moreno','Figueroa','3017280669',2);
 /*!40000 ALTER TABLE `persona` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -402,7 +402,7 @@ CREATE TABLE `direccion` (
 
 LOCK TABLES `direccion` WRITE;
 /*!40000 ALTER TABLE `direccion` DISABLE KEYS */;
-INSERT INTO `direccion` VALUES (1,1,4,'13',3,'65','10',4,1);
+INSERT INTO `direccion` VALUES (1,1,4,'13',3,'65','10',4,1),(2,8,3,'53B',4,'134F','13',1,3),(3,7,2,'34',3,'33','45',1,3);
 /*!40000 ALTER TABLE `direccion` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -573,6 +573,7 @@ CREATE TABLE `envio` (
 
 LOCK TABLES `envio` WRITE;
 /*!40000 ALTER TABLE `envio` DISABLE KEYS */;
+INSERT INTO `envio` VALUES (1,4,'2024-05-30 08:00:00','2024-05-30 08:00:00','2024-06-01 08:00:00',2),(2,4,'2024-05-30 08:00:00','2024-05-30 08:00:00','2024-06-01 08:00:00',3);
 /*!40000 ALTER TABLE `envio` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -601,6 +602,7 @@ CREATE TABLE `factura` (
 
 LOCK TABLES `factura` WRITE;
 /*!40000 ALTER TABLE `factura` DISABLE KEYS */;
+INSERT INTO `factura` VALUES (1,10,40000,'2024-05-29 20:40:00',1),(2,1,110000,'2024-05-29 20:50:00',2);
 /*!40000 ALTER TABLE `factura` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -635,12 +637,14 @@ CREATE TABLE `compra` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
+
 --
 -- Dumping data for table `compra`
 --
 
 LOCK TABLES `compra` WRITE;
 /*!40000 ALTER TABLE `compra` DISABLE KEYS */;
+INSERT INTO `compra` VALUES (6,'2024-05-29 20:40:00',6,6,1,1,1,1),(7,'2024-05-29 20:40:00',3,1,1,1,1,1),(8,'2024-05-29 20:50:00',2,1,1,2,1,2);
 /*!40000 ALTER TABLE `compra` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -708,7 +712,7 @@ CREATE TABLE `usuario` (
 
 LOCK TABLES `usuario` WRITE;
 /*!40000 ALTER TABLE `usuario` DISABLE KEYS */;
-INSERT INTO `usuario` VALUES (1,1,'admin@sotosystem.com','loto','$2a$10$ESU4SZNQ2l62VANhF0tOMeXQ5ekB3DvPS7oZV3lrrG1Jc8qQRAom.','2024-04-06 23:48:00','2024-04-06 23:48:00',1,1,1),(2,2,'jnpipe0@gmail.com','Juan1603','$2a$12$wNx0NXppAk5AvkrnWCPAKOLj3O6cITqfjtY.gAmtOcWGYTwYolKJa','2024-04-06 23:48:00','2024-04-06 23:48:00',1,1,1),(3,3,'estebanC2109@gmail.com','estebanSML','$2a$10$GYmpQuDru/q7IkY.xeteZuKNzrzLe0Yd12VCzQkCvzjBI83l8w.mC','2024-04-06 23:48:00','2024-04-06 23:48:00',2,1,1),(4,5,'edwin.tejada1031@gmail.com','EdwinTS','$2a$10$mtu/MBXQASChVRtnPMuFB.G66z1Bv/B7Jbz1Q7ZPDQx7DpLDUqd/.','2024-04-06 23:48:00','2024-04-06 23:48:00',2,1,1),(5,6,'moralesantiago23@gmail.com','SantiagoM','$2a$10$K5IFUOVFOnILEkYu8QGs5eEMz2JZRDtzNzCI0jJ6DHfZ7OouDDLOS','2024-04-06 23:48:00','2024-04-06 23:48:00',3,1,1),(6,6,'kristianmorenog98@gmail.com','CristianMoreno','$2a$10$LdhV0dn3h5Kg59./Af8owOpYvyiEfquouIv1SeE2.XFKBb5nmUtDK','2024-04-06 23:48:00','2024-04-06 23:48:00',4,1,2);
+INSERT INTO `usuario` VALUES (1,1,'admin@sotosystem.com','loto','$2a$10$ESU4SZNQ2l62VANhF0tOMeXQ5ekB3DvPS7oZV3lrrG1Jc8qQRAom.','2024-04-06 23:48:00','2024-04-06 23:48:00',1,1,1),(2,2,'jnpipe0@gmail.com','Juan1603','$2a$12$wNx0NXppAk5AvkrnWCPAKOLj3O6cITqfjtY.gAmtOcWGYTwYolKJa','2024-04-06 23:48:00','2024-04-06 23:48:00',1,1,1),(3,3,'estebanC2109@gmail.com','estebanSML','$2a$10$GYmpQuDru/q7IkY.xeteZuKNzrzLe0Yd12VCzQkCvzjBI83l8w.mC','2024-04-06 23:48:00','2024-04-06 23:48:00',2,1,1),(4,5,'edwin.tejada1031@gmail.com','EdwinTS','$2a$10$mtu/MBXQASChVRtnPMuFB.G66z1Bv/B7Jbz1Q7ZPDQx7DpLDUqd/.','2024-04-06 23:48:00','2024-04-06 23:48:00',2,1,1),(5,6,'moralesantiago23@gmail.com','SantiagoM','$2a$10$K5IFUOVFOnILEkYu8QGs5eEMz2JZRDtzNzCI0jJ6DHfZ7OouDDLOS','2024-04-06 23:48:00','2024-04-06 23:48:00',3,1,1),(6,7,'kristianmorenog98@gmail.com','CristianMoreno','$2a$10$LdhV0dn3h5Kg59./Af8owOpYvyiEfquouIv1SeE2.XFKBb5nmUtDK','2024-04-06 23:48:00','2024-04-06 23:48:00',4,1,2),(7,8,'estebm711@gmail.com','Esteb716','$2y$10$THHcckoqeidvJDCKj4NLeue0fNt1qkG3W6Hx1sPcm4lq4z4xqPumO','2024-05-19 19:16:23','2024-05-29 01:08:39',4,1,2);
 /*!40000 ALTER TABLE `usuario` ENABLE KEYS */;
 UNLOCK TABLES;
 

@@ -5,12 +5,13 @@ require_once __DIR__ . '/../model/entities/Compra.php';
 $idFactura = isset($_GET['idFactura']) ? $_GET['idFactura'] : 0;
 
 try {
-    $sql = "
+$sql = "
         SELECT  c.idCompra, c.idProducto, c.cantProducto, c.idTipoCompra,
-                p.producto, p.imagen, p.valorProducto
+                p.producto, p.imagen, p.valorProducto, SUM(p.valorProducto * c.cantProducto) AS totalCompra
         FROM compra c
-        LEFT JOIN producto p on c.idProducto = p.idProducto
+        LEFT JOIN producto p ON c.idProducto = p.idProducto
         WHERE idFactura = :idFactura
+        GROUP BY c.idCompra, c.idProducto, c.cantProducto, c.idTipoCompra, p.producto, p.imagen, p.valorProducto
     ";
     $stmt = $conn->prepare($sql);
     $stmt->bindParam(':idFactura', $idFactura);
