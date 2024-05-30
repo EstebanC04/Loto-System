@@ -6,7 +6,7 @@ class Categoria {
     public $imagen;
     public $idEstado; // Relación con Estado
     
-
+  
     // Método para obtener todas las categorías
     public static function getAllCategorias($conn) {
         // Arreglo para almacenar las categorías

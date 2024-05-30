@@ -85,5 +85,19 @@ class Direccion {
             return false;
         }
     }
+    public static function getDireccionByPersona($conn, $idPersona) {
+        try {
+            $sql = "SELECT * FROM direccion WHERE idPersona = :idPersona";
+            $stmt = $conn->prepare($sql);
+            $stmt->bindParam(':idPersona', $idPersona);
+            $stmt->execute();
+            $result = $stmt->fetch(PDO::FETCH_ASSOC);
+            return $result;
+        } catch (PDOException $e) {
+            echo "Error al obtener la dirección por ID de persona: " . $e->getMessage();
+        }
+    }
+
+    
     
 }

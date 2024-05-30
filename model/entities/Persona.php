@@ -96,4 +96,23 @@ class Persona {
             $stmt->bindParam(':idPersona', $persona->idPersona);
             $stmt->execute();
         }
+        
+    public static function getDatosPersona($conn, $idPersona) {
+        try {
+            $sql = "SELECT p.primNombre, p.secNombre, p.primApellido, p.secApellido,
+                           td.nombre AS tipoDoc, p.docPersona, p.celular, u.correo
+                    FROM persona p
+                    INNER JOIN tipoDoc td ON p.idTipoDoc = td.idTipoDoc
+                    INNER JOIN usuario u ON p.idPersona = u.idPersona
+                    WHERE p.idPersona = :idPersona";
+            $stmt = $conn->prepare($sql);
+            $stmt->bindParam(':idPersona', $idPersona);
+            $stmt->execute();
+            $result = $stmt->fetch(PDO::FETCH_ASSOC);
+            return $result;
+        } catch (PDOException $e) {
+            echo "Error al obtener los datos de la persona por ID: " . $e->getMessage();
+        }
+    }
+
 }
