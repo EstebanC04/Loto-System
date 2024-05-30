@@ -15,7 +15,7 @@ $idPersona = $_SESSION['idPersona'];
 
 try {
     $sql = "
-        SELECT f.idFactura, f.fechaFactura, f.totalFactura ,e.fechaEnvio, es.estadoEnvio
+        SELECT f.idFactura, f.fechaFactura, f.totalFactura, e.fechaEnvio, es.estadoEnvio
         FROM factura f
         JOIN envio e ON f.idEnvio = e.idEnvio
         JOIN estadoenvio es ON e.idEstadoEnvio = es.idEstadoEnvio
@@ -29,6 +29,13 @@ try {
     $stmt->bindParam(':idPersona', $idPersona);
     $stmt->execute();
     $facturas = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    
+    // Formatear el valor de totalFactura como moneda
+    foreach ($facturas as &$factura) {
+        $factura['totalFactura'] = number_format($factura['totalFactura'], 2, '.', ',');
+    }
+    unset($factura); // Esto es importante para evitar errores en futuras iteraciones
+    
     echo json_encode($facturas);
 } catch (PDOException $e) {
     echo "Error: " . $e->getMessage();

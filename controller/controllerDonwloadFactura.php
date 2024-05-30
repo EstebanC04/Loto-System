@@ -1,10 +1,12 @@
 <?php
-require_once('../../../tcpdf/tcpdf.php'); 
+require_once __DIR__ . '/../vendor/tcpdf/src/Tcpdf.php'; 
 require_once __DIR__ . '/../model/conexion.php';
 require_once __DIR__ . '/../model/entities/Factura.php';
 require_once __DIR__ . '/../model/entities/Compra.php';
 require_once __DIR__ . '/../model/entities/Envio.php';
 require_once __DIR__ . '/../model/entities/EstadoEnvio.php';
+
+use Com\Tecnick\Pdf\Tcpdf;
 
 $idFactura = isset($_GET['idFactura']) ? $_GET['idFactura'] : 0;
 
@@ -23,7 +25,7 @@ try {
     $facturaData = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     if ($facturaData) {
-        $pdf = new TCPDF();
+        $pdf = new Tcpdf();
         $pdf->AddPage();
 
         // Encabezado
