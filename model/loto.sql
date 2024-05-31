@@ -5,9 +5,6 @@ USE `loto_system`;
 -- Table structure for table `estado`
 --
 
-DROP TABLE IF EXISTS `estado`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `estado` (
   `idEstado` int NOT NULL AUTO_INCREMENT,
   `estado` varchar(45) NOT NULL,
@@ -29,9 +26,6 @@ UNLOCK TABLES;
 -- Table structure for table `estadoenvio`
 --
 
-DROP TABLE IF EXISTS `estadoEnvio`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `estadoEnvio` (
   `idEstadoEnvio` int NOT NULL AUTO_INCREMENT,
   `estadoEnvio` varchar(25) NOT NULL,
@@ -53,9 +47,6 @@ UNLOCK TABLES;
 -- Table structure for table `genero`
 --
 
-DROP TABLE IF EXISTS `genero`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `genero` (
   `idGenero` int NOT NULL AUTO_INCREMENT,
   `genero` varchar(45) NOT NULL,
@@ -78,9 +69,6 @@ UNLOCK TABLES;
 -- Table structure for table `tipocompra`
 --
 
-DROP TABLE IF EXISTS `tipoCompra`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `tipoCompra` (
   `idTipoCompra` int NOT NULL AUTO_INCREMENT,
   `tipoCompra` varchar(10) NOT NULL,
@@ -151,9 +139,6 @@ UNLOCK TABLES;
 -- Table structure for table `tipousuario`
 --
 
-DROP TABLE IF EXISTS `tipoUsuario`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `tipoUsuario` (
   `idTipoUsuario` int NOT NULL AUTO_INCREMENT,
   `tipoUsuario` varchar(15) NOT NULL,
@@ -175,9 +160,6 @@ UNLOCK TABLES;
 -- Table structure for table `tipovia`
 --
 
-DROP TABLE IF EXISTS `tipoVia`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `tipoVia` (
   `idTipoVia` int NOT NULL AUTO_INCREMENT,
   `tipoVia` varchar(25) NOT NULL,
@@ -192,7 +174,7 @@ CREATE TABLE `tipoVia` (
 
 LOCK TABLES `tipoVia` WRITE;
 /*!40000 ALTER TABLE `tipovia` DISABLE KEYS */;
-INSERT INTO `tipoVia` VALUES (1,'Avenida','AV'),(2,'Autopista','Au'),(3,'Calle','Cl'),(4,'Carrera','Cr'),(5,'Diagonal','Dg'),(6,'Manzana','Mz'),(7,'Transversal','Tr'),(8,'Zapata Gay','ZG');
+INSERT INTO `tipoVia` VALUES (1,'Avenida','AV'),(2,'Autopista','Au'),(3,'Calle','Cl'),(4,'Carrera','Cr'),(5,'Diagonal','Dg'),(6,'Manzana','Mz'),(7,'Transversal','Tr');
 /*!40000 ALTER TABLE `tipovia` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -201,9 +183,6 @@ UNLOCK TABLES;
 -- Table structure for table `ciudad`
 --
 
-DROP TABLE IF EXISTS `ciudad`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `ciudad` (
   `idCiudad` int NOT NULL AUTO_INCREMENT,
   `ciudad` varchar(15) NOT NULL,
@@ -226,9 +205,6 @@ UNLOCK TABLES;
 -- Table structure for table `barrio`
 --
 
-DROP TABLE IF EXISTS `barrio`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `barrio` (
   `idBarrio` int NOT NULL AUTO_INCREMENT,
   `barrio` varchar(45) NOT NULL,
@@ -253,9 +229,6 @@ UNLOCK TABLES;
 -- Table structure for table `cargo`
 --
 
-DROP TABLE IF EXISTS `cargo`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `cargo` (
   `idCargo` int NOT NULL AUTO_INCREMENT,
   `cargo` varchar(25) NOT NULL,
@@ -277,9 +250,6 @@ UNLOCK TABLES;
 -- Table structure for table `complemento`
 --
 
-DROP TABLE IF EXISTS `complemento`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `complemento` (
   `idComplemento` int NOT NULL AUTO_INCREMENT,
   `complemento` varchar(25) NOT NULL,
@@ -301,9 +271,6 @@ UNLOCK TABLES;
 -- Table structure for table `categoria`
 --
 
-DROP TABLE IF EXISTS `categoria`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `categoria` (
   `idCategoria` int NOT NULL AUTO_INCREMENT,
   `categoria` varchar(45) NOT NULL,
@@ -329,9 +296,6 @@ UNLOCK TABLES;
 -- Table structure for table `persona`
 --
 
-DROP TABLE IF EXISTS `persona`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `persona` (
   `idPersona` int NOT NULL AUTO_INCREMENT,
   `idTipoDoc` int NOT NULL,
@@ -369,9 +333,6 @@ UNLOCK TABLES;
 -- Table structure for table `direccion`
 --
 
-DROP TABLE IF EXISTS `direccion`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `direccion` (
   `idDireccion` int NOT NULL AUTO_INCREMENT,
   `idPersona` int NOT NULL,
@@ -410,9 +371,6 @@ UNLOCK TABLES;
 -- Table structure for table `almacen`
 --
 
-DROP TABLE IF EXISTS `almacen`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `almacen` (
   `idAlmacen` int NOT NULL AUTO_INCREMENT,
   `almacen` varchar(25) NOT NULL,
@@ -433,9 +391,6 @@ UNLOCK TABLES;
 -- Table structure for table `producto`
 --
 
-DROP TABLE IF EXISTS `producto`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `producto` (
   `idProducto` int NOT NULL AUTO_INCREMENT,
   `producto` varchar(45) NOT NULL,
@@ -467,9 +422,7 @@ UNLOCK TABLES;
 -- Table structure for table `cliente`
 --
 
-DROP TABLE IF EXISTS `cliente`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+
 CREATE TABLE `cliente` (
   `idCliente` int NOT NULL AUTO_INCREMENT,
   `idPersona` int NOT NULL,
@@ -495,9 +448,7 @@ UNLOCK TABLES;
 -- Table structure for table `carrito`
 --
 
-DROP TABLE IF EXISTS `carrito`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+
 CREATE TABLE `carrito` (
   `idCliente` int NOT NULL,
   `idProducto` int NOT NULL,
@@ -522,9 +473,6 @@ UNLOCK TABLES;
 -- Table structure for table `empleado`
 --
 
-DROP TABLE IF EXISTS `empleado`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `empleado` (
   `idEmpleado` int NOT NULL AUTO_INCREMENT,
   `idPersona` int NOT NULL,
@@ -551,9 +499,7 @@ UNLOCK TABLES;
 -- Table structure for table `envio`
 --
 
-DROP TABLE IF EXISTS `envio`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+
 CREATE TABLE `envio` (
   `idEnvio` int NOT NULL AUTO_INCREMENT,
   `idEstadoEnvio` int NOT NULL,
@@ -583,9 +529,7 @@ UNLOCK TABLES;
 -- Table structure for table `factura`
 --
 
-DROP TABLE IF EXISTS `factura`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+
 CREATE TABLE `factura` (
   `idFactura` int NOT NULL AUTO_INCREMENT,
   `totalProductos` int NOT NULL,
@@ -613,9 +557,7 @@ UNLOCK TABLES;
 -- Table structure for table `compra`
 --
 
-DROP TABLE IF EXISTS `compra`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+
 CREATE TABLE `compra` (
   `idCompra` int NOT NULL AUTO_INCREMENT,
   `fechaCompra` datetime NOT NULL,
@@ -654,9 +596,6 @@ UNLOCK TABLES;
 -- Table structure for table `rol`
 --
 
-DROP TABLE IF EXISTS `rol`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `rol` (
   `idRol` int NOT NULL AUTO_INCREMENT,
   `rol` varchar(25) NOT NULL,
@@ -682,9 +621,6 @@ UNLOCK TABLES;
 -- Table structure for table `usuario`
 --
 
-DROP TABLE IF EXISTS `usuario`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `usuario` (
   `idUsuario` int NOT NULL AUTO_INCREMENT,
   `idPersona` int NOT NULL,
