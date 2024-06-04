@@ -13,7 +13,6 @@
         <?php
             session_start();
 
-            // Verificar si el usuario ha iniciado sesión antes de acceder a los datos del cliente
             if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
                 header("Location: /loto/index_log.php");
                 exit;
@@ -23,7 +22,6 @@
             include_once '../../model/entities/Persona.php';
             include_once '../../model/entities/Usuario.php';
 
-            // Llamar a la función para obtener los datos del usuario después de verificar la sesión
             $datosUsuario = obtenerDatosUsuarioHeader($conn);
             $nombreCompleto = $datosUsuario['nombre'];
             $rol = $datosUsuario['rol'];
@@ -32,14 +30,12 @@
                 $nombreCompleto = "Invitado";
                 $rolPerfil = "";
 
-                if(isset($_SESSION['idPersona'])) {
+                if (isset($_SESSION['idPersona'])) {
                     $idPersona = $_SESSION['idPersona'];
-
-                    // Consultar la información del usuario utilizando la entidad Persona
                     $usuario = Persona::getById($conn, $idPersona);
                     if ($usuario) {
                         $nombreCompleto = $usuario['primNombre'] . ' ' . $usuario['primApellido'];
-                        $rolPerfil = $usuario['rol'];
+                        $rolPerfil = $usuario['rol'] ?? '';
                     }
                 }
 
@@ -72,9 +68,7 @@
         </header>
         <div id="mySidenav" class="sidebar">
             <a href="/loto/view/admin/admin.php">Ventas</a>
-            <a href="/loto/view/admin/admin_categorias.php">Categorías</a>
-            <a href="/loto/view/admin/admin_productos.php">Productos</a>
-            <a href="/loto/view/admin/admin_logistica.php">Logística</a>
+            <a href="/loto/view/admin/admin_logistica_envios.php">Logística</a>
             <a href="/loto/view/admin/admin_usuarios.php">Usuarios</a>
         </div>
         <div id="overlay"></div>

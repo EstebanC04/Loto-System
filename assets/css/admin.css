@@ -55,30 +55,19 @@ header {
     transition: margin-left 0.5s;
 }
 
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
 .navbar-brand img {
     margin-left: 50px;
     max-height: 40px; 
     height: 40px;
     width: auto;
 }
-
-/* Estilos para el menú principal */
-.navbar-nav .nav-item {
-    margin-right: 10px;
-}
-
-.navbar-nav .nav-item a {
-    text-decoration: none;
-    color: black;
-    font-weight: bold;
-    transition: all 0.3s ease;
-}
-
-.navbar-nav .nav-item a:hover {
-    background-color: #57b572;
-    color: white;
-    padding: 15px 20px;
-}   
 
 #iconos_derecha {
     display: flex;
@@ -154,7 +143,6 @@ header {
     padding-top: 60px;
 }
 
-
 #overlay {
     position: fixed;
     width: 100%;
@@ -165,6 +153,7 @@ header {
     z-index: 999;
     display: none;
 }
+
 .sidebar a {
     padding: 10px 15px;
     text-decoration: none;
@@ -185,4 +174,76 @@ header {
     right: 25px;
     font-size: 2rem;
     margin-left: 50px;
+}
+
+/* Estilo de las pestañas de navegación */
+.tabs {
+    margin-top: 500px; /* Añadir margen superior para separarlo del header */
+}
+
+.nav-tabs .nav-link {
+    color: #333;
+}
+
+.nav-tabs .nav-link.active {
+    background-color: #57b572;
+    color: #fff;
+}
+
+.nav-tabs .nav-item {
+    margin-bottom: -1px;
+}
+
+/* Estilos para DataTable */
+table.dataTable {
+    margin: 10px auto;
+    border-collapse: collapse;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e0e0e0;
+    width: 100%;
+}
+
+table.dataTable th, table.dataTable td {
+    border: 1px solid #e0e0e0;
+    padding: 8px 12px;
+    text-align: center;
+}
+
+table.dataTable th {
+    background-color: #f9f9f9;
+    color: #57b572;
+}
+
+table.dataTable tr:nth-child(even) {
+    background-color: #f5f5f5;
+}
+
+table.dataTable a {
+    color: white;
+    text-decoration: none;
+}
+
+table.dataTable a:hover {
+    text-decoration: underline;
+}
+
+/* Botón para DataTable */
+.button-container {
+    position: relative;
+    width: 90%;
+    margin: 0 auto;
+    height: 50px;
+    margin-bottom: 20px;
+}
+
+.button-container button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: #57b572;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
 }
