@@ -178,7 +178,7 @@ header {
 
 /* Estilo de las pestañas de navegación */
 .tabs {
-    margin-top: 500px; /* Añadir margen superior para separarlo del header */
+    margin-top: 20px; /* Añadir margen superior para separarlo del header */
 }
 
 .nav-tabs .nav-link {
