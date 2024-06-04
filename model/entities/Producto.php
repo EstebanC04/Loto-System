@@ -18,58 +18,53 @@ class Producto {
         return self::fetchProductos($stmt->fetchAll(PDO::FETCH_ASSOC));
     }
 
-    // Método para filtrar productos por texto de búsqueda
-    private static function filterBySearch(&$sql, $searchQuery) {
-        if ($searchQuery) {
-            $sql .= " AND LOWER(producto) LIKE :searchQuery";
-        }
-    }
-
-    // Método para filtrar productos por categoría
-    private static function filterByCategory(&$sql, $category) {
-        if ($category) {
-            $sql .= " AND idCategoria = :category";
-        }
-    }
-
-    // Método para filtrar productos por rango de precio
-    private static function filterByPrice(&$sql, $priceRange, $priceParts) {
-        if ($priceRange && count($priceParts) == 2) {
-            $sql .= " AND valorProducto BETWEEN :priceMin AND :priceMax";
-        }
-    }
-
-    // Método para ordenar productos
-    private static function sortProducts(&$sql, $sortOption) {
-        if ($sortOption) {
-            if ($sortOption == 'az') {
-                $sql .= " ORDER BY producto ASC";
-            } elseif ($sortOption == 'za') {
-                $sql .= " ORDER BY producto DESC";
-            } elseif ($sortOption == 'low-high') {
-                $sql .= " ORDER BY valorProducto ASC";
-            } elseif ($sortOption == 'high-low') {
-                $sql .= " ORDER BY valorProducto DESC";
-            }
-        }
+    // Método para obtener un solo producto
+    public static function getProducto($conn, $idProducto) {
+        $sql = "SELECT * FROM producto WHERE idProducto = :idProducto";
+        $stmt = $conn->prepare($sql);
+        $stmt->bindParam(':idProducto', $idProducto);
+        $stmt->execute();
+        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
     // Método para obtener productos filtrados y ordenados
     public static function getFilteredProducts($conn, $searchQuery, $category, $priceRange, $sortOption) {
-        $sql = "SELECT * FROM producto WHERE 1=1";
+        $sql = "SELECT p.*, a.almacen, c.categoria 
+                FROM producto p 
+                LEFT JOIN almacen a ON p.idAlmacen = a.idAlmacen 
+                LEFT JOIN categoria c ON p.idCategoria = c.idCategoria 
+                WHERE 1=1";
 
         // Aplicar filtros
-        self::filterBySearch($sql, $searchQuery);
-        self::filterByCategory($sql, $category);
-        self::filterByPrice($sql, $priceRange, explode('-', $priceRange));
+        if ($searchQuery) {
+            $sql .= " AND LOWER(p.producto) LIKE :searchQuery";
+        }
+
+        if ($category) {
+            $sql .= " AND p.idCategoria = :category";
+        }
+
+        if ($priceRange && count(explode('-', $priceRange)) == 2) {
+            $sql .= " AND p.valorProducto BETWEEN :priceMin AND :priceMax";
+        }
 
         // Aplicar ordenamiento
-        self::sortProducts($sql, $sortOption);
+        if ($sortOption) {
+            if ($sortOption == 'az') {
+                $sql .= " ORDER BY p.producto ASC";
+            } elseif ($sortOption == 'za') {
+                $sql .= " ORDER BY p.producto DESC";
+            } elseif ($sortOption == 'low-high') {
+                $sql .= " ORDER BY p.valorProducto ASC";
+            } elseif ($sortOption == 'high-low') {
+                $sql .= " ORDER BY p.valorProducto DESC";
+            }
+        }
 
         $stmt = $conn->prepare($sql);
 
         if ($searchQuery) {
-            $stmt->bindValue(':searchQuery', '%' . $searchQuery . '%');
+            $stmt->bindValue(':searchQuery', '%' . strtolower($searchQuery) . '%');
         }
 
         if ($category) {
@@ -84,6 +79,23 @@ class Producto {
 
         $stmt->execute();
         return self::fetchProductos($stmt->fetchAll(PDO::FETCH_ASSOC));
+    }
+
+    // Método para actualizar un producto
+    public function updateProducto($conn) {
+        $sql = "UPDATE producto 
+                SET producto = :producto, valorProducto = :valorProducto, imagen = :imagen, 
+                    cantProducto = :cantProducto, idAlmacen = :idAlmacen, idCategoria = :idCategoria 
+                WHERE idProducto = :idProducto";
+        $stmt = $conn->prepare($sql);
+        $stmt->bindParam(':producto', $this->producto);
+        $stmt->bindParam(':valorProducto', $this->valorProducto);
+        $stmt->bindParam(':imagen', $this->imagen);
+        $stmt->bindParam(':cantProducto', $this->cantProducto);
+        $stmt->bindParam(':idAlmacen', $this->idAlmacen);
+        $stmt->bindParam(':idCategoria', $this->idCategoria);
+        $stmt->bindParam(':idProducto', $this->idProducto);
+        return $stmt->execute();
     }
 
     // Método para convertir resultados de consulta en objetos Producto
@@ -102,5 +114,4 @@ class Producto {
         }
         return $productos;
     }
-    
 }
