@@ -10,7 +10,42 @@
             .modal-footer .btn {
                 margin-left: 10px;
             }
+            
+        /* Estilos generales de botones */
+        .btn-primary, .btn-info, .btn-success, .btn-danger {
+            background-color: #57b572;
+            color: white;
+            border: 1px solid #57b572;
+            transition: background-color 0.3s, color 0.3s, border 0.3s;
+        }
 
+        .btn-primary:hover, .btn-info:hover, .btn-success:hover, .btn-danger:hover {
+            background-color: white;
+            color: #57b572;
+            border: 1px solid #57b572;
+        }
+
+        /* Botón para DataTable */
+        .button-container {
+            position: relative;
+            width: 90%;
+            margin: 0 auto;
+            height: 50px;
+            margin-bottom: 20px;
+        }
+
+        .button-container button {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: #57b572;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+        }
+            
         </style>
     </head>
     <body>

@@ -20,7 +20,11 @@ class Producto {
 
     // Método para obtener un solo producto
     public static function getProducto($conn, $idProducto) {
-        $sql = "SELECT * FROM producto WHERE idProducto = :idProducto";
+        $sql = "SELECT p.*, a.almacen AS nombreAlmacen, c.categoria AS nombreCategoria 
+                FROM producto p
+                LEFT JOIN almacen a ON p.idAlmacen = a.idAlmacen 
+                LEFT JOIN categoria c ON p.idCategoria = c.idCategoria
+                WHERE p.idProducto = :idProducto";
         $stmt = $conn->prepare($sql);
         $stmt->bindParam(':idProducto', $idProducto);
         $stmt->execute();
@@ -110,8 +114,11 @@ class Producto {
             $producto->cantProducto = $row['cantProducto'];
             $producto->idAlmacen = $row['idAlmacen'];
             $producto->idCategoria = $row['idCategoria'];
+            $producto->nombreAlmacen = $row['nombreAlmacen'] ?? null;
+            $producto->nombreCategoria = $row['nombreCategoria'] ?? null;
             $productos[] = $producto;
         }
         return $productos;
     }
+
 }

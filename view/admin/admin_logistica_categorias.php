@@ -3,13 +3,51 @@
     <head>
         <?php include '../include/header_admin_logistica.php'; ?>
         <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.25/css/jquery.dataTables.css">
+        <style>
+           
+        /* Estilos generales de botones */
+        .btn-primary, .btn-info, .btn-success, .btn-danger {
+            background-color: #57b572;
+            color: white;
+            border: 1px solid #57b572;
+            transition: background-color 0.3s, color 0.3s, border 0.3s;
+        }
+
+        .btn-primary:hover, .btn-info:hover, .btn-success:hover, .btn-danger:hover {
+            background-color: white;
+            color: #57b572;
+            border: 1px solid #57b572;
+        }
+
+        /* Botón para DataTable */
+        .button-container {
+            position: relative;
+            width: 90%;
+            margin: 0 auto;
+            height: 50px;
+            margin-bottom: 20px;
+        }
+
+        .button-container button {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: #57b572;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+        }
+            
+        </style>
     </head>
     <body>
         <div class="container">
            <div class="row">
                <div class="col-md-12">
                    <h2>Categorías</h2>
-                   <button type="button" class="btn btn-primary mb-3" data-toggle="modal" data-target="#modalInsertCategoria">Crear Nueva Categoría</button>
+                   <button type="button" class="btn btn-primary mb-3" data-toggle="modal" data-target="#modalInsertCategoria">Registrar Categoría</button>
                    <table id="tablaCategorias" class="table">
                        <thead>
                            <tr>
@@ -87,7 +125,7 @@
                 </div>
             </div>
         </div>
-
+       
        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
        <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>            

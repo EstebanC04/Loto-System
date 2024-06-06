@@ -3,13 +3,52 @@
 <head>
     <?php include '../include/header_admin_logistica.php'; ?>
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.25/css/jquery.dataTables.css">
+    <style>
+           
+        /* Estilos generales de botones */
+        .btn-primary, .btn-info, .btn-success, .btn-danger {
+            background-color: #57b572;
+            color: white;
+            border: 1px solid #57b572;
+            transition: background-color 0.3s, color 0.3s, border 0.3s;
+        }
+
+        .btn-primary:hover, .btn-info:hover, .btn-success:hover, .btn-danger:hover {
+            background-color: white;
+            color: #57b572;
+            border: 1px solid #57b572;
+        }
+
+        /* Botón para DataTable */
+        .button-container {
+            position: relative;
+            width: 90%;
+            margin: 0 auto;
+            height: 50px;
+            margin-bottom: 20px;
+        }
+
+        .button-container button {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: #57b572;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+        }
+            
+        </style>
 </head>
 <body>
     <div class="container">
         <div class="row">
             <div class="col-md-12">
                 <h2>Productos</h2>
-                <button type="button" class="btn btn-primary mb-3" data-toggle="modal" data-target="#modalInsertProducto">Crear Nuevo Producto</button>
+                <button type="button" class="btn btn-primary mb-3" data-toggle="modal" data-target="#modalInsertProducto">Registrar Producto</button>
+                <button class="btn btn-info mb-3" data-toggle="modal" data-target="#indicadoresModal">Indicadores</button>
                 <table id="tablaProductos" class="table">
                     <thead>
                         <tr>
@@ -109,14 +148,14 @@
                             <input type="number" class="form-control" id="edit_cantProducto" name="cantProducto" required>
                         </div>
                         <div class="form-group">
-                            <label for="edit_idAlmacen">Almacén</label>
-                            <select class="form-control" id="edit_idAlmacen" name="idAlmacen" required>
+                            <label for="idAlmacen">Almacén</label>
+                            <select class="form-control" id="idAlmacen" name="idAlmacen" required>
                                 <!-- Opciones de almacén se cargarán aquí -->
                             </select>
                         </div>
                         <div class="form-group">
-                            <label for="edit_idCategoria">Categoría</label>
-                            <select class="form-control" id="edit_idCategoria" name="idCategoria" required>
+                            <label for="idCategoria">Categoría</label>
+                            <select class="form-control" id="idCategoria" name="idCategoria" required>
                                 <!-- Opciones de categoría se cargarán aquí -->
                             </select>
                         </div>
@@ -126,6 +165,28 @@
             </div>
         </div>
     </div>
+    
+     <!-- Modal para mostrar indicadores -->
+        <div class="modal fade" id="indicadoresModal" tabindex="-1" role="dialog" aria-labelledby="indicadoresModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="indicadoresModalLabel">Indicadores</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <!-- Aquí puedes añadir el contenido de tus indicadores -->
+                        <p>Próximamente...</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
@@ -150,8 +211,8 @@
                         }
                     },
                     { "data": "cantProducto" },
-                    { "data": "almacen" },
-                    { "data": "categoria" },
+                    { "data": "nombreAlmacen" },
+                    { "data": "nombreCategoria" },
                     {
                         "data": null,
                         "render": function(data, type, row) {
@@ -185,23 +246,6 @@
             });
 
             // Función para cargar almacenes en el modal de edición
-            function cargarAlmacenes(selectedAlmacen) {
-                $.ajax({
-                    type: 'GET',
-                    url: '/loto/controller/controllerProductos.php?action=getAlmacenes',
-                    success: function(response) {
-                        var almacenes = JSON.parse(response);
-                        var options = '';
-                        for (var i = 0; i < almacenes.length; i++) {
-                            var selected = almacenes[i].idAlmacen == selectedAlmacen ? 'selected' : '';
-                            options += '<option value="' + almacenes[i].idAlmacen + '" ' + selected + '>' + almacenes[i].almacen + '</option>';
-                        }
-                        $('#edit_idAlmacen').html(options);
-                    }
-                });
-            }
-
-            // Función para cargar categorías en el modal de edición
             function cargarCategorias(selectedCategoria) {
                 $.ajax({
                     type: 'GET',
@@ -213,10 +257,29 @@
                             var selected = categorias[i].idCategoria == selectedCategoria ? 'selected' : '';
                             options += '<option value="' + categorias[i].idCategoria + '" ' + selected + '>' + categorias[i].categoria + '</option>';
                         }
+                        $('#idCategoria').html(options);
                         $('#edit_idCategoria').html(options);
                     }
                 });
             }
+
+            function cargarAlmacenes(selectedAlmacen) {
+                $.ajax({
+                    type: 'GET',
+                    url: '/loto/controller/controllerProductos.php?action=getAlmacenes',
+                    success: function(response) {
+                        var almacenes = JSON.parse(response);
+                        var options = '';
+                        for (var i = 0; i < almacenes.length; i++) {
+                            var selected = almacenes[i].idAlmacen == selectedAlmacen ? 'selected' : '';
+                            options += '<option value="' + almacenes[i].idAlmacen + '" ' + selected + '>' + almacenes[i].almacen + '</option>';
+                        }
+                        $('#idAlmacen').html(options);
+                        $('#edit_idAlmacen').html(options);
+                    }
+                });
+            }
+
 
             // Capturar el evento submit del formulario de edición de producto
             $('#formEditProducto').on('submit', function(event) {
