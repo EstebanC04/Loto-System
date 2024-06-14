@@ -1,0 +1,258 @@
+/*index_log.css */
+
+/* Estilo load*/
+
+#loader-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1200; 
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+#loader {
+    display: block;
+    position: relative;
+    left: 50%;
+    top: 50%;
+    width: 50px;
+    height: 50px;
+    margin: -25px 0 0 -25px; /* ajusta para centrar el spinner */
+    border-radius: 50%;
+    border: 4px solid transparent;
+    border-top-color: #333; /* color del spinner */
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+body {
+    background-color: #f4f4f4;    
+}
+
+/* Header */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative; /* Para alinear correctamente el menú hamburguesa */
+}
+
+.navbar-brand img {
+    max-height: 40px; /* Ajusta el tamaño del logo */
+}
+
+/* Estilos para el menú principal */
+
+#navbarNav li {
+    margin-right: 10px;
+}
+
+#navbarNav li a {
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+#navbarNav li a:hover {
+    background-color: #57b572;
+    color: white;
+    padding: 15px 20px;
+}   
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.container-sesion {
+    width: 80%; /* Cambiado a un ancho más flexible */
+    max-width: 400px; /* Ancho máximo para evitar que se extienda demasiado en pantallas grandes */
+    margin: 0 auto;
+    margin-top: 20px;
+    background-color: white;    
+    padding-bottom: 0px ;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.2);
+}
+
+.container-sesion h2 {
+    color: #57b572;
+        
+}
+
+.container-sesion .form-group {
+    margin-bottom: 10px;
+}
+
+.container-sesion a {
+    color: #57b572;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.container-sesion a:hover {
+    color: #57b572;
+}
+
+.container-sesion button[type="submit"] {
+    background-color: #57b572;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 100%; /* Hacer que el botón ocupe todo el ancho del contenedor */
+}
+
+.container-sesion button[type="submit"]:hover {
+    border: 2px solid #57b572; /* Añadir borde sólido de 2px de ancho y color verde */
+    background-color: white; /* Fondo blanco */
+    color: #57b572; /* Letras verdes */
+}
+
+.container-sesion .form-group a{
+    font-size: smaller; /* Tamaño de fuente más pequeño */
+    justify-content: space-between; /* Alinear elementos uno al extremo del contenedor y otro al otro extremo */
+}
+
+.container-sesion a {
+    color: #57b572;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.container-sesion a:hover {
+    color: #57b572;
+}
+
+.update-message {
+    margin-top: 30px;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 4px;
+    text-align: center;
+    -webkit-border-radius: 4px;
+    -moz-border-radius: 4px;
+    -ms-border-radius: 4px;
+    -o-border-radius: 4px;
+    background-color: #f2dede;
+    color: #a94442;
+    border: 1px solid #ebccd1;
+}
+
+/* registrarse */    
+.modal-content{
+    width: 80%; /* Cambiado a un ancho más flexible */
+    max-width: 600px; /* Ancho máximo para evitar que se extienda demasiado en pantallas grandes */
+    margin: 0 auto;
+    margin-top: 20px;
+
+}
+.registration-container {
+    margin: 0 auto;
+    width: 95%;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+    -webkit-border-radius: 8px;
+    -moz-border-radius: 8px;
+    -ms-border-radius: 8px;
+    -o-border-radius: 8px;
+}
+.registration-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+    
+.registration-container .btn {
+    background-color: #57b572;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: 16px 
+        
+}
+
+.registration-container .btn-primary {
+    background-color: #57b572;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: 16px 
+}
+
+.registration-container .btn-secondary {
+    background-color: #57b572;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: 16px !important;
+}
+
+.registration-container .btn:hover, .btn-primary:hover,
+.btn-secondary:hover {
+    border: 2px solid #57b572; /* Añadir borde sólido de 2px de ancho y color verde */
+    background-color: white; /* Fondo blanco */
+    color: #57b572; /* Letras verdes */
+}
+
+.registration-container .mt-2 error-message {
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    background-color: #f8d7da;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.registration-container .mt-2 success-message {
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    background-color: #d4edda;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+/* Estilos adicionales para hacer el formulario más responsive */
+
+@media (max-width: 576px) { /* Estilos aplicados en pantallas más pequeñas, como dispositivos móviles */
+    .container-sesion {
+        width: 90%; /* Ajuste de ancho para pantallas pequeñas */
+        max-width: none; /* Eliminar el ancho máximo */
+    }
+    .modal-content {
+        width: 95%; /* Cambia el ancho del modal en dispositivos aún más pequeños */
+    }
+
+}
+
+@media (max-width: 768px) { /* Estilos aplicados en dispositivos con ancho máximo de 768px, como tablets y teléfonos en orientación horizontal */
+    .modal-content {
+        width: 90%; /* Cambia el ancho del modal en dispositivos más pequeños */
+    }
+}

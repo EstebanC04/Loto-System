@@ -1,3 +1,5 @@
+/*inde..css */
+
 /* Estilo load*/
 
 #loader-wrapper {
@@ -49,33 +51,24 @@ header {
 }
 
 /* Estilos para el menú principal */
-#menu_principal {
-    list-style-type: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    align-items: center; /* Alinea los elementos verticalmente */
+
+#navbarNav li {
+    margin-right: 10px;
 }
 
-#menu_principal li {
-    margin-right: 20px;
-}
-
-#menu_principal li a {
+#navbarNav li a {
     text-decoration: none;
     color: black;
     font-weight: bold;
     transition: all 0.3s ease;
 }
 
-/* Cambiar el color de fondo y el texto al pasar el mouse sobre el menú */
-#menu_principal li a:hover {
+#navbarNav li a:hover {
     background-color: #57b572;
     color: white;
     padding: 15px 20px;
 }   
 
-/* Alinea el menú al centro */
 nav ul {
     display: flex;
     justify-content: center;
@@ -83,37 +76,203 @@ nav ul {
     height: 100%;
 }
 
-/* Estilos para el menú desplegable */
-#menu-desplegable {
-    display: none; /* Oculta el menú desplegable por defecto */
-    position: absolute; /* Posición absoluta para superponerlo */
-    top: calc(100% + 10px); /* Alinea el menú desplegable debajo del icono de hamburguesa */
-    right: 0; /* Alinea el menú desplegable al extremo derecho */
+/* Estilo carrusel categorias*/
+.items{
+  width:90%;
+  margin:0px auto;
+  margin-top: 10px;
+}
+.slick-slide{
+  margin:10px;
+}
+.slick-slide img{
+  width:100%;
+  border: 0px solid #fff;
+}
+
+.card-product {
+    position: relative; 
+    overflow: hidden;
+}
+
+.card-product .card-img-top {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    object-position: center;
+    border: 3px solid #57b572;
+}
+
+.card-product .card-body {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(107, 107, 107, 0.6);
+    color: white; 
+}
+
+.card-product .btn-primary {
+    margin-top: 10px;
+}
+
+.card-product .ver-productos-btn {
+    margin-left: 50px;
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #57b572; /* Color verde */
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Estilo para el botón "Ver productos" en hover */
+.card-product .ver-productos-btn:hover {
     background-color: white; /* Fondo blanco */
-    border: 1px solid #ccc; /* Borde gris */
+    color: #57b572; /* Letras verdes */
+}
+
+@media (max-width: 576px) { /* Estilos aplicados en pantallas más pequeñas, como dispositivos móviles */
+    .slick-slide.items {
+        width: 90%; /* Ajuste de ancho para pantallas pequeñas */
+        max-width: none; /* Eliminar el ancho máximo */
+    }
+}
+
+
+/* Botón subir */
+#btnSubir {
+    display: none; 
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 999; 
+    background-color: #57b572;
+    border: none;
     padding: 10px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Sombra ligera */
-    z-index: 999; /* Asegura que esté sobre el contenido */
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    color: white;
 }
 
-/* Estilo para el menú desplegable al hacer clic */
-#menu-toggle:checked + #menu-desplegable {
-    display: block; /* Muestra el menú desplegable cuando el checkbox está seleccionado */
+#btnSubir:hover {
+    background-color: #45a462;
 }
 
-/* Estilo para las opciones del menú desplegable */
-#menu-desplegable li {
-    margin-bottom: 10px; /* Espacio entre elementos */
+
+/* Estilos para el modal */
+.modal {
+    display: none; /* Ocultar el modal por defecto */
+    position: fixed; /* Posición fija */
+    z-index: 1000; /* Z-index alto para que esté por encima del resto del contenido */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; /* Añadir desplazamiento si el contenido es más grande que la ventana */
+    background-color: rgba(0,0,0,0.4); /* Fondo semitransparente */
 }
 
-#menu-desplegable a {
-    display: block;
+/* Contenedor del contenido del modal */
+.modal-content {
+    background-color: #fefefe; /* Fondo blanco */
+    margin: 10% auto; /* Margen superior e inferior auto para centrarlo verticalmente, y margen izquierdo y derecho 10% */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%; /* Ancho del 80% */
+}
+
+.modal-content .btn-primary{
+    margin-left: 50px;
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #57b572; /* Color verde */
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.modal-content .btn-primary:hover {
+    background-color: white; /* Fondo blanco */
+    color: #57b572; /* Letras verdes */
+}
+
+/* Estilo para el botón de cerrar */
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
     color: black;
     text-decoration: none;
-    padding: 8px 16px;
-    transition: background-color 0.3s;
+    cursor: pointer;
 }
 
-#menu-desplegable a:hover {
-    background-color: #f2f2f2; /* Color de fondo al pasar el mouse */
+
+/* Imágenes baner*/
+.image-section {
+    position: relative;
+    text-align: center;
+    height: 400px; 
+    overflow: hidden; 
 }
+
+.image-section img {
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+}
+
+.image-section h2  {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #57b572;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.overlay-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(124, 124, 124, 0.5);
+}
+
+.overlay-text h2, .overlay-text h2 a {
+    color: white;
+    z-index: 1;
+}
+
+
+.card-profile img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%; /* Esto hará que la imagen tenga forma circular */
+    object-fit: cover; /* Asegura que la imagen cubra el espacio sin estirarse */
+    
+}
+
