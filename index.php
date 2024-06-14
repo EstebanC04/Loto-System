@@ -164,6 +164,9 @@
             <div class="overlay-text">
                 <h2><a href="#top">Inicio</a> / Contacto</h2>
         </div>
-
+            <div>
+                
+                <p>Hola mundo</p>
+            </div>
     </body>
 </html>
