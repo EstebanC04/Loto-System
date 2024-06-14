@@ -35,7 +35,10 @@
                     $usuario = Persona::getById($conn, $idPersona);
                     if ($usuario) {
                         $nombreCompleto = $usuario['primNombre'] . ' ' . $usuario['primApellido'];
-                        $rolPerfil = $usuario['rol'] ?? '';
+                        
+                        // Obtener el rol del usuario
+                        $rolData = Usuario::getRolById($conn, $usuario['idUsuario']);
+                        $rolPerfil = $rolData['nombreRol'] ?? '';
                     }
                 }
 

@@ -31,20 +31,6 @@ class Almacen {
         return $almacenes;
     }
 
-    // Método para insertar un nuevo almacén
-    public function insertAlmacen($conn) {
-        try {
-            $sql = "INSERT INTO almacen (almacen, idDireccion) VALUES (:almacen, :idDireccion)";
-            $stmt = $conn->prepare($sql);
-            $stmt->bindParam(':almacen', $this->almacen, PDO::PARAM_STR);
-            $stmt->bindParam(':idDireccion', $this->idDireccion, PDO::PARAM_INT);
-            return $stmt->execute();
-        } catch (PDOException $e) {
-            echo "Error al insertar el almacén: " . $e->getMessage();
-            return false;
-        }
-    }
-
     // Método para obtener un solo almacén
     public static function getAlmacenById($conn, $idAlmacen) {
         try {
@@ -59,18 +45,5 @@ class Almacen {
         }
     }
 
-    // Método para actualizar un almacén existente
-    public function updateAlmacen($conn) {
-        try {
-            $sql = "UPDATE almacen SET almacen = :almacen, idDireccion = :idDireccion WHERE idAlmacen = :idAlmacen";
-            $stmt = $conn->prepare($sql);
-            $stmt->bindParam(':almacen', $this->almacen, PDO::PARAM_STR);
-            $stmt->bindParam(':idDireccion', $this->idDireccion, PDO::PARAM_INT);
-            $stmt->bindParam(':idAlmacen', $this->idAlmacen, PDO::PARAM_INT);
-            return $stmt->execute();
-        } catch (PDOException $e) {
-            echo "Error al actualizar el almacén: " . $e->getMessage();
-            return false;
-        }
-    }
+   
 }

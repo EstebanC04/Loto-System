@@ -162,6 +162,23 @@ class Usuario {
             return false;
         }
     }
+    
+    public static function getRolById($conn, $idUsuario) {
+        try {
+            $sql = "SELECT r.rol AS nombreRol
+                    FROM usuario u
+                    INNER JOIN rol r ON u.idRol = r.idRol
+                    WHERE u.idUsuario = :idUsuario";
+            $stmt = $conn->prepare($sql);
+            $stmt->bindParam(':idUsuario', $idUsuario);
+            $stmt->execute();
+            $result = $stmt->fetch(PDO::FETCH_ASSOC);
+            return $result;
+        } catch (PDOException $e) {
+            echo "Error al obtener el rol del usuario: " . $e->getMessage();
+            return false;
+        }
+    }
 
 }
 

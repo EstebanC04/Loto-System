@@ -9,50 +9,56 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <style>
+        
         .container {
-            margin-top: 40px;
+            padding-top: 70px;
+            
         }
+        
     </style>        
 </head>
 <body>
     <?php
-        session_start();
+    session_start();
 
-        // Verificar si el usuario ha iniciado sesión antes de acceder a los datos del cliente
-        if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
-            header("Location: /loto/index_log.php");
-            exit;
-        }
+    // Incluir dependencias después de iniciar la sesión
+    include_once '../../model/conexion.php';
+    include_once '../../model/entities/Persona.php';
+    include_once '../../model/entities/Usuario.php';
 
-        include_once '../../model/conexion.php';
-        include_once '../../model/entities/Persona.php';
-        include_once '../../model/entities/Usuario.php';
+    // Verificar si el usuario ha iniciado sesión
+    if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
+        header("Location: /loto/index_log.php");
+        exit;
+    }
 
-        // Llamar a la función para obtener los datos del usuario después de verificar la sesión
-        $datosUsuario = obtenerDatosUsuarioHeader($conn);
-        $nombreCompleto = $datosUsuario['nombre'];
-        $rol = $datosUsuario['rol'];
+    // Obtener datos del usuario
+    $datosUsuario = obtenerDatosUsuarioHeader($conn);
+    $nombreCompleto = $datosUsuario['nombre'];
+    $rol = $datosUsuario['rol'];
 
-        function obtenerDatosUsuarioHeader($conn) {
-            $nombreCompleto = "Invitado";
-            $rolPerfil = "";
+    // Función para obtener datos del usuario
+    function obtenerDatosUsuarioHeader($conn) {
+        $nombreCompleto = "Invitado";
+        $rolPerfil = "";
 
-            if(isset($_SESSION['idPersona'])) {
-                $idPersona = $_SESSION['idPersona'];
-
-                // Consultar la información del usuario utilizando la entidad Persona
-                $usuario = Persona::getById($conn, $idPersona);
-                if ($usuario) {
-                    $nombreCompleto = $usuario['primNombre'] . ' ' . $usuario['primApellido'];
-                    $rolPerfil = $usuario['rol'];
-                }
+        if (isset($_SESSION['idPersona'])) {
+            $idPersona = $_SESSION['idPersona'];
+            $usuario = Persona::getById($conn, $idPersona);
+            if ($usuario) {
+                $nombreCompleto = $usuario['primNombre'] . ' ' . $usuario['primApellido'];
+                
+                // Obtener el rol del usuario
+                $rolData = Usuario::getRolById($conn, $usuario['idUsuario']);
+                $rolPerfil = $rolData['nombreRol'] ?? '';
             }
-
-            return array('nombre' => $nombreCompleto, 'rol' => $rolPerfil);
         }
 
-        // Determinar la pestaña activa
-        $current_page = basename($_SERVER['REQUEST_URI'], ".php");
+        return array('nombre' => $nombreCompleto, 'rol' => $rolPerfil);
+    }
+
+    // Determinar la pestaña activa
+    $current_page = basename($_SERVER['REQUEST_URI'], ".php");
     ?>
     <header>
         <nav class="navbar">

@@ -114,11 +114,24 @@ class Producto {
             $producto->cantProducto = $row['cantProducto'];
             $producto->idAlmacen = $row['idAlmacen'];
             $producto->idCategoria = $row['idCategoria'];
-            $producto->nombreAlmacen = $row['nombreAlmacen'] ?? null;
-            $producto->nombreCategoria = $row['nombreCategoria'] ?? null;
+            $producto->nombreAlmacen = $row['almacen'] ?? null;
+            $producto->nombreCategoria = $row['categoria'] ?? null;
             $productos[] = $producto;
         }
         return $productos;
     }
+    public function insert($conn) {
+        $sql = "INSERT INTO producto (producto, valorProducto, imagen, cantProducto, idAlmacen, idCategoria) 
+                VALUES (:producto, :valorProducto, :imagen, :cantProducto, :idAlmacen, :idCategoria)";
+        $stmt = $conn->prepare($sql);
+        $stmt->bindParam(':producto', $this->producto);
+        $stmt->bindParam(':valorProducto', $this->valorProducto);
+        $stmt->bindParam(':imagen', $this->imagen);
+        $stmt->bindParam(':cantProducto', $this->cantProducto);
+        $stmt->bindParam(':idAlmacen', $this->idAlmacen);
+        $stmt->bindParam(':idCategoria', $this->idCategoria);
+        return $stmt->execute();
+    }
+
 
 }
