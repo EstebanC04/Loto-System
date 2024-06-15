@@ -10,7 +10,8 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Scripting/EmptyPHPWebPage.php to 
     </head>
     <body>
         <?php
-        prueba// put your code here
+        pruebaSSS
+dfcfewcefSSSS// put your code here
         ?>
     </body>
 </html>
