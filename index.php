@@ -164,10 +164,13 @@
             <div class="overlay-text">
                 <h2><a href="#top">Inicio</a> / Contacto</h2>
         </div>
-            <div>
+            <p>Hola mundo</p>
+                algo lindo
+                hola
+            </div>  <div>
                 
                 <p>Hola mundo</p>
-                algo lindo
+                algo feo
                 hola
             </div>
     </body>
