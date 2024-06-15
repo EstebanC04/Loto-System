@@ -9,7 +9,5 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Scripting/EmptyPHPWebPage.php to 
         <title></title>
     </head>
     <body>
-     sd<<<<<<<<<a ---cds<<xsax
-        
     </body>
 </html>
