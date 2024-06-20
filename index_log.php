@@ -36,7 +36,6 @@
                 <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
                 <div class="form-group">
                     <a href="#" data-toggle="modal" data-target="#registerModal">Registrarse</a>
-                    <a href="#">¿Olvidó su contraseña?</a>
                 </div>
             </form>
         </div>      
