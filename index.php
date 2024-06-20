@@ -163,15 +163,92 @@
             <img src="/loto/assets/images/banners/baner2.jpg" alt="Imagen Contacto">
             <div class="overlay-text">
                 <h2><a href="#top">Inicio</a> / Contacto</h2>
-        </div>
-            <p>Hola mundo</p>
-                algo lindo
-                hola
-            </div>  <div>
-                
-                <p>Hola mundo</p>
-                algo feo
-                hola
             </div>
+        </div>
+        <section class="section section-md section-first bg-default">
+    <div class="container">
+      <div class="row row-30 justify-content-center">
+        <div class="col-sm-8 col-md-6 col-lg-4">
+          <article class="box-contacts">
+            <div class="box-contacts-body">
+              <div class="box-contacts-icon fl-bigmug-line-cellphone55"></div>
+              <div class="box-contacts-decor"></div>
+              <p class="box-contacts-link"><a href="tel:#">+57 3234393755</a></p>
+              <p class="box-contacts-link"><a href="tel:#">+57 3023325657</a></p>
+            </div>
+          </article>
+        </div>
+        <div class="col-sm-8 col-md-6 col-lg-4">
+          <article class="box-contacts">
+            <div class="box-contacts-body">
+              <div class="box-contacts-icon fl-bigmug-line-up104"></div>
+              <div class="box-contacts-decor"></div>
+              <p class="box-contacts-link"><a href="#">Bogota D.C</a></p>
+            </div>
+          </article>
+        </div>
+        <div class="col-sm-8 col-md-6 col-lg-4">
+          <article class="box-contacts">
+            <div class="box-contacts-body">
+              <div class="box-contacts-icon fl-bigmug-line-chat55"></div>
+              <div class="box-contacts-decor"></div>
+              <p class="box-contacts-link"><a href="mailto:#">Lotobienestar&vida@gmail.com</a></p>
+              <p class="box-contacts-link"><a href="mailto:#">Lotosystem@gmail.com</a></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+          <footer class="section footer-variant-2 footer-modern context-dark section-top-image section-top-image-dark">
+        <div class="footer-variant-2-content">
+          <div class="container">
+            <div class="row row-40 justify-content-between">
+              <div class="col-sm-6 col-lg-4 col-xl-3">
+                <div class="oh-desktop">
+                  <div class="wow slideInRight" data-wow-delay="0s">
+                    <div class="footer-brand"><a href="index.html"><img src="images/Logo/logo-loto.png" alt="" width="196" height="42"/></a></div>
+                    <p>Loto Bienestar & Vida es una empresa de aromaterapia ubicada en Bogotá D.C. Ofrecemos kits y productos saludables a nuestros clientes.</p>
+                    <ul class="footer-contacts d-inline-block d-md-block">
+                      <li>
+                        <div class="unit unit-spacing-xs">
+                          <div class="unit-left"><span class="icon fa fa-phone"></span></div>
+                          <div class="unit-body"><a class="link-phone" href="tel:#">+57 3125604219</a></div>
+                        </div>
+                      </li>
+                      <li>
+                        <div class="unit unit-spacing-xs">
+                          <div class="unit-left"><span class="icon fa fa-clock-o"></span></div>
+                          <div class="unit-body">
+                            <p>Lunes-Domingo: 07:00AM - 05:00PM</p>
+                          </div>
+                        </div>
+                      </li>
+                      <li>
+                        <div class="unit unit-spacing-xs">
+                          <div class="unit-left"><span class="icon fa fa-location-arrow"></span></div>
+                          <div class="unit-body"><a class="link-location" href="#">Bogota D.C</a></div>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footer-variant-2-bottom-panel">
+          <div class="container">
+            <!-- Rights-->
+            <div class="group-sm group-sm-justify">
+              <p class="rights"><span>&copy;&nbsp;</span><span class="copyright-year"></span> <span>Herber</span>. All rights reserved
+              </p>
+              <p class="rights">Design&nbsp;by&nbsp;Loto Developers</a></p>
+              <p class="rights">Personalizado&nbsp;por&nbsp; Gaes 04</p>
+            </div>
+          </div>
+        </div>
+      </footer>
+          <div class="snackbars" id="form-output-global"></div>
     </body>
 </html>
