@@ -83,81 +83,74 @@
             </div>
         </div>
         <!-- Nuestro equipo-->
-        <div class="container mt-4">
-            <div class="row">
-                <div class="col-md-12 text-center">
-                    <h2>Nuestro Equipo</h2>
-                </div>
-            </div>
-            <div class="row">
-                <!-- Perfil 1 -->
-                <div class="col-md-4 mb-4">
-                    <div class="card card-profile">
-                        <img src="/loto/assets/images/users/Cardenas.jpg" alt="Esteban Cárdenas" class="card-img-top">
-                        <div class="card-body">
-                            <h5 class="card-title">Esteban Cárdenas</h5>
-                            <p class="card-text">Desarrolador Web.
-                                Mi trabajo consiste en crear y mantener sitios web,
-                                utilizando lenguajes de programación y
-                                tecnologías web para asegurar su funcionamiento y
-                                apariencia en internet.</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Perfil 2 -->
-                <div class="col-md-4 mb-4">
-                <div class="card card-profile">
-                        <img src="/loto/assets/images/users/user.png" alt="Juan Moreno" class="card-img-top">
-                        <div class="card-body">
-                            <h5 class="card-title">Juan Moreno</h5>
-                            <p class="card-text">Administrador Base de Datos.
-                                Mi trabajo principal implica recolectar,
-                                procesar y analizar conjuntos de datos
-                                para obtener información.</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Perfil 3 -->
-                <div class="col-md-4 mb-4">
-                <div class="card card-profile">
-                        <img src="/loto/assets/images/users/Tejada.jpg" alt="Edwin Tejada" class="card-img-top">
-                        <div class="card-body">
-                            <h5 class="card-title">Edwin Tejada</h5>
-                            <p class="card-text">diseñador web.
-                                Mi trabajo consiste en crear sitios web visualmente atractivos y
-                                funcionales para ofrecer una buena experiencia al usuario.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row justify-content-center"> <!-- Esta clase centrará las columnas en la fila -->
-                <!-- Perfil 4 -->
-                <div class="col-md-4 mb-4">
-                <div class="card card-profile">
-                        <img src="/loto/assets/images/users/user.png" alt="Cristian Moreno" class="card-img-top">
-                        <div class="card-body">
-                            <h5 class="card-title">Cristian Moreno</h5>
-                            <p class="card-text">Desarrolador Web.
-                                Mi trabajo es crear elementos visuales,
-                                como logotipos, gráficos y diseños,
-                                para transmitir.</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Perfil 5 -->
-                <div class="col-md-4 mb-4">
-                <div class="card card-profile">
-                        <img src="/loto/assets/images/users/user.png" alt="Santiago Morales" class="card-img-top">
-                        <div class="card-body">
-                            <h5 class="card-title">Santiago Morales</h5>
-                            <p class="card-text">Analista de Procesos.
-                                Me dedico a examinar y mejorar los flujos de trabajo y
-                                operaciones de una organización.</p>
-                        </div>
-                    </div>
+        <<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12 text-center">
+            <h2>Nuestro Equipo</h2>
+        </div>
+    </div>
+    <div class="row">
+        <!-- Perfil 1 -->
+        <div class="col-md-6 mb-4">
+            <div class="card card-profile">
+                <img src="/loto/assets/images/users/productowner.jpg" alt="Esteban Cárdenas" class="card-img-top">
+                <div class="card-body">
+                    <h5 class="card-title">Esteban Cárdenas</h5>
+                    <p class="card-text">Product Owner.
+                        Maximizar el valor del equipo es su responsabilidad.
+                        Gran conocedor del negocio, jestiona el product backlog.
+                        Conoce metricas cuantitativas y cualitativas del negocio
+                        para medir y validar el impacto o el valor, incluyendo el rol.</p>
                 </div>
             </div>
         </div>
+        <!-- Perfil 2 -->
+        <div class="col-md-6 mb-4">
+            <div class="card card-profile">
+                <img src="/loto/assets/images/users/user.png" alt="Juan Moreno" class="card-img-top">
+                <div class="card-body">
+                    <h5 class="card-title">Juan Moreno</h5>
+                    <p class="card-text">Scrum Master.
+                        Lidera y sirve a los equipos en la gestion agil.
+                        Promueve la autoorganizacion y responsabilidad.
+                        Soluciona o ayuda a solucionar impedimentos.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <!-- Perfil 3 -->
+        <div class="col-md-6 mb-4">
+            <div class="card card-profile">
+                <img src="/loto/assets/images/users/Developer_1.jpg" alt="Edwin Tejada" class="card-img-top">
+                <div class="card-body">
+                    <h5 class="card-title">Edwin Tejada</h5>
+                    <p class="card-text">Development Team 1.
+                        Incluye todas las habilidades para crear
+                        funcionalidades incrementables de software
+                        acabado y entregable.
+                        Los miembros son autoorganizados y responsables.
+                        No existen roles ni subequipos.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Perfil 4 -->
+        <div class="col-md-6 mb-4">
+            <div class="card card-profile">
+                <img src="/loto/assets/images/users/Developer_2.jpeg" alt="Cristian Moreno" class="card-img-top">
+                <div class="card-body">
+                    <h5 class="card-title">Cristian Moreno</h5>
+                    <p class="card-text">Development Team 2.
+                        Incluye todas las habilidades para crear
+                        funcionalidades incrementables de software
+                        acabado y entregable.
+                        Los miembros son autoorganizados y responsables.
+                        No existen roles ni subequipos.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
           <!-- Contacto -->
         <div class="container mt-4 image-section" id="contacto">
             <img src="/loto/assets/images/banners/baner2.jpg" alt="Imagen Contacto">
@@ -256,7 +249,7 @@
     <div class="container">
       <div class="group-sm group-sm-justify">
         <p class="rights">
-          <span>&copy;&nbsp;</span><span class="copyright-year"></span> <span>Herber</span>. All rights reserved
+          <span>&copy;&nbsp;</span><span class="copyright-year"></span> <span>Loto System</span>. All rights reserved
         </p>
         <p class="rights">Design&nbsp;by&nbsp;Scrum Team 02</p>
       </div>
