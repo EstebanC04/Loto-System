@@ -1,19 +1,17 @@
-$2a$12$AsfL4/Ro0YFJo0UlM5woWuHM6TTbOjRPp5ZfXNc3VnCXFeWJ5M5wK 
-Cristian/Developer-2 dice:$2a$12$AsfL4/Ro0YFJo0UlM5woWuHM6TTbOjRPp5ZfXNc3VnCXFeWJ5M5wK
+Usuario: compras sistema
+contraseña: Compras1234* 
 
-Compras1234* 
-Cristian/Developer-2 dice:$2a$12$yQwQLHcwJrmroJUZIC52puD6yYpLXaXwGloQW003vJmqM4EfaB6He
+Usuario: Cliente sistema
+contraseña: ClienteLocal1234* 
 
-ClienteLocal1234* 
-Cristian/Developer-2 dice:$2a$12$YlAaCqNYo7QTdU4J3Lpky.ZyaK5HHS5KiKIPQ2v4JTzWYN6YJ9ip.
+Usuario: Admin
+contraseña: Admin1234* 
 
-Admin1234* 
-Cristian/Developer-2 dice:$2a$12$EjUOR9MUNp4sePeJhe.cxOkkdZ7ADGgkpCFL4tAut2L0cdwM6u2x2
+Usuario: Cajero
+contraseña: Cajero1234* 
 
-Cajero1234* 
-Cristian/Developer-2 dice:$2a$12$K27Y0yJHEOiKxqmabDJaZuEeeWH6FadEiao5ciqGRJauOG9Zaa2C.
+Usuario: Operador 
+contraseña: OperadorLog1234* 
 
-OperadorLog1234* 
-Cristian/Developer-2 dice:$2a$12$ENo0oRnNhGuZuQBVrMr.GuY56iFigsFLz23emFycJgvc67NQLQWqm
-
-Cliente1234* 
+Usuario: Cliente
+contraseña: Cliente1234* 
