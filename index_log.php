@@ -187,7 +187,7 @@
                                         </select>
                                     </div>
                                     <div class="form-group">
-                                        <label for="barrio">Barrio:</label>
+                                        <label for="barrio">Localidad:</label>
                                         <select class="form-control" id="barrio" name="barrio">
                                             <option value="">Seleccione...</option>
                                             <?php 

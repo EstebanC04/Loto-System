@@ -275,3 +275,144 @@ html {
     object-fit: cover; /* Asegura que la imagen cubra el espacio sin estirarse */
     
 }
+
+/* Estilos para la sección de contactos */
+.section-md {
+  padding: 60px 0; /* Espaciado interior */
+  background-color: #f8f9fa; /* Color de fondo */
+}
+
+.row-30 {
+  margin-top: 30px; /* Espaciado superior entre filas */
+}
+
+.box-contacts {
+  background-color: #ffffff; /* Fondo del cuadro de contacto */
+  border: 1px solid #e3e9ed; /* Borde del cuadro de contacto */
+  padding: 20px; /* Espaciado interior del cuadro de contacto */
+  text-align: center; /* Centrar contenido */
+  margin-bottom: 30px; /* Espaciado inferior entre cajas de contacto */
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Sombra suave */
+}
+
+.box-contacts-body {
+  display: flex; /* Mostrar en flexbox para alinear elementos verticalmente */
+  align-items: center; /* Alinear elementos verticalmente */
+  justify-content: center; /* Centrar horizontalmente */
+  flex-direction: column; /* Dirección de la disposición flexbox */
+}
+
+.box-contacts-icon {
+  font-size: 36px; /* Tamaño del icono */
+  color: #007bff; /* Color del icono */
+  margin-bottom: 10px; /* Espaciado inferior del icono */
+}
+
+.box-contacts-link {
+  margin-bottom: 10px; /* Espaciado inferior entre enlaces */
+}
+
+.box-contacts-link a {
+  color: #333333; /* Color del texto del enlace */
+  text-decoration: none; /* Sin subrayado */
+  transition: color 0.3s ease; /* Transición de color al pasar el mouse */
+}
+
+.box-contacts-link a:hover {
+  color: #007bff; /* Cambio de color al pasar el mouse */
+}
+
+/* Estilos generales para el footer */
+.footer-variant-2 {
+  background-color: #343a40; /* Fondo oscuro */
+  color: #f8f9fa; /* Texto claro */
+  padding: 40px 0;
+}
+
+.footer-variant-2 .footer-brand img {
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 20px;
+}
+
+.footer-variant-2 p {
+  margin: 10px 0;
+}
+
+.footer-variant-2 .footer-content-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.footer-variant-2 .footer-info {
+  flex: 1;
+  min-width: 200px;
+}
+
+.footer-variant-2 .footer-contacts-column {
+  flex: 1;
+  min-width: 200px;
+  margin-left: 450px; /* Añadir margen a la izquierda para correr la columna a la derecha */
+  margin-top: 80px;
+}
+
+.footer-variant-2 .footer-contacts {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-variant-2 .footer-contacts li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px; /* Espacio entre los elementos */
+}
+
+.footer-variant-2 .footer-contacts .unit {
+  display: flex;
+  align-items: center;
+}
+
+.footer-variant-2 .footer-contacts .unit .unit-left {
+  margin-right: 10px;
+}
+
+.footer-variant-2 .footer-contacts .unit .unit-left .icon {
+  font-size: 18px;
+  color: #17a2b8; /* Color del icono */
+}
+
+.footer-variant-2 .footer-contacts .unit .unit-body a,
+.footer-variant-2 .footer-contacts .unit .unit-body p {
+  color: #f8f9fa;
+  text-decoration: none;
+  margin: 0; /* Remover margen para alinear mejor los elementos */
+}
+
+.footer-variant-2 .footer-contacts .unit .unit-body a:hover {
+  text-decoration: underline;
+}
+
+.footer-variant-2-bottom-panel {
+  background-color: #212529; /* Fondo aún más oscuro */
+  padding: 20px 0;
+  text-align: center;
+}
+
+.footer-variant-2-bottom-panel .rights {
+  margin: 0;
+  font-size: 14px;
+  color: #adb5bd; /* Texto más claro */
+}
+
+.footer-variant-2-bottom-panel .rights a {
+  color: #17a2b8;
+  text-decoration: none;
+}
+
+.footer-variant-2-bottom-panel .rights a:hover {
+  text-decoration: underline;
+}
