@@ -98,7 +98,7 @@
                     <h5 class="card-title">Esteban Cárdenas</h5>
                     <p class="card-text">Product Owner.
                         Maximizar el valor del equipo es su responsabilidad.
-                        Gran conocedor del negocio, jestiona el product backlog.
+                        Gran conocedor del negocio, gestiona el product backlog.
                         Conoce metricas cuantitativas y cualitativas del negocio
                         para medir y validar el impacto o el valor, incluyendo el rol.</p>
                 </div>
