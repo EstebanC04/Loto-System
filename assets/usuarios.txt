@@ -1,0 +1,19 @@
+$2a$12$AsfL4/Ro0YFJo0UlM5woWuHM6TTbOjRPp5ZfXNc3VnCXFeWJ5M5wK 
+Cristian/Developer-2 dice:$2a$12$AsfL4/Ro0YFJo0UlM5woWuHM6TTbOjRPp5ZfXNc3VnCXFeWJ5M5wK
+
+Compras1234* 
+Cristian/Developer-2 dice:$2a$12$yQwQLHcwJrmroJUZIC52puD6yYpLXaXwGloQW003vJmqM4EfaB6He
+
+ClienteLocal1234* 
+Cristian/Developer-2 dice:$2a$12$YlAaCqNYo7QTdU4J3Lpky.ZyaK5HHS5KiKIPQ2v4JTzWYN6YJ9ip.
+
+Admin1234* 
+Cristian/Developer-2 dice:$2a$12$EjUOR9MUNp4sePeJhe.cxOkkdZ7ADGgkpCFL4tAut2L0cdwM6u2x2
+
+Cajero1234* 
+Cristian/Developer-2 dice:$2a$12$K27Y0yJHEOiKxqmabDJaZuEeeWH6FadEiao5ciqGRJauOG9Zaa2C.
+
+OperadorLog1234* 
+Cristian/Developer-2 dice:$2a$12$ENo0oRnNhGuZuQBVrMr.GuY56iFigsFLz23emFycJgvc67NQLQWqm
+
+Cliente1234* 
