@@ -21,24 +21,197 @@ SET time_zone = "+00:00";
 -- Base de datos: `loto_system`
 --
 
+CREATE DATABASE  IF NOT EXISTS `loto_system` ;
+USE `loto_system`;
+
+
 -- --------------------------------------------------------
 
 --
--- Estructura de tabla para la tabla `almacen`
+-- Estructura de tabla para la tabla `estado`
 --
 
-CREATE TABLE `almacen` (
-  `idAlmacen` int(11) NOT NULL,
-  `almacen` varchar(25) NOT NULL,
-  `idDireccion` int(11) NOT NULL
+CREATE TABLE `estado` (
+  `idEstado` int(11) NOT NULL,
+  `estado` varchar(45) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
--- Volcado de datos para la tabla `almacen`
+-- Volcado de datos para la tabla `estado`
 --
 
-INSERT INTO `almacen` (`idAlmacen`, `almacen`, `idDireccion`) VALUES
-(1, 'Almacen Principal', 1);
+INSERT INTO `estado` (`idEstado`, `estado`) VALUES
+(1, 'Activo'),
+(2, 'Inactivo');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `estadoEnvio`
+--
+
+CREATE TABLE `estadoEnvio` (
+  `idEstadoEnvio` int(11) NOT NULL,
+  `estadoEnvio` varchar(25) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+--
+-- Volcado de datos para la tabla `estadoEnvio`
+--
+
+INSERT INTO `estadoEnvio` (`idEstadoEnvio`, `estadoEnvio`) VALUES
+(1, 'Cancelado'),
+(2, 'Enviado'),
+(3, 'Entregado'),
+(4, 'Por enviar');
+
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `genero`
+--
+
+CREATE TABLE `genero` (
+  `idGenero` int(11) NOT NULL,
+  `genero` varchar(45) NOT NULL,
+  `abreviacion` char(1) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+--
+-- Volcado de datos para la tabla `genero`
+--
+
+INSERT INTO `genero` (`idGenero`, `genero`, `abreviacion`) VALUES
+(1, 'Femenino', 'F'),
+(2, 'Masculino', 'M'),
+(3, 'Otro', 'O');
+
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `tipoCompra`
+--
+
+CREATE TABLE `tipoCompra` (
+  `idTipoCompra` int(11) NOT NULL,
+  `tipoCompra` varchar(10) NOT NULL,
+  `abreviacion` char(1) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+--
+-- Volcado de datos para la tabla `tipoCompra`
+--
+
+INSERT INTO `tipoCompra` (`idTipoCompra`, `tipoCompra`, `abreviacion`) VALUES
+(1, 'Virtual', 'V'),
+(2, 'Física', 'F');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `tipoDoc`
+--
+
+CREATE TABLE `tipoDoc` (
+  `idTipoDoc` int(11) NOT NULL,
+  `tipoDoc` varchar(45) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+--
+-- Volcado de datos para la tabla `tipoDoc`
+--
+
+INSERT INTO `tipoDoc` (`idTipoDoc`, `tipoDoc`) VALUES
+(1, 'Cédula de Ciudadanía'),
+(2, 'Cédula de Extranjería'),
+(3, 'NIT'),
+(4, 'Pasaporte'),
+(5, 'Tarjeta de identidad');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `tipoPersona`
+--
+
+CREATE TABLE `tipoPersona` (
+  `idTipoPersona` int(11) NOT NULL,
+  `tipoPersona` varchar(15) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+--
+-- Volcado de datos para la tabla `tipoPersona`
+--
+
+INSERT INTO `tipoPersona` (`idTipoPersona`, `tipoPersona`) VALUES
+(1, 'Natural'),
+(2, 'Juridica');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `tipoUsuario`
+--
+
+CREATE TABLE `tipoUsuario` (
+  `idTipoUsuario` int(11) NOT NULL,
+  `tipoUsuario` varchar(15) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+--
+-- Volcado de datos para la tabla `tipoUsuario`
+--
+
+INSERT INTO `tipoUsuario` (`idTipoUsuario`, `tipoUsuario`) VALUES
+(1, 'Corporativo'),
+(2, 'Cliente');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `tipoVia`
+--
+
+CREATE TABLE `tipoVia` (
+  `idTipoVia` int(11) NOT NULL,
+  `tipoVia` varchar(25) NOT NULL,
+  `abreviacion` varchar(5) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+--
+-- Volcado de datos para la tabla `tipoVia`
+--
+
+INSERT INTO `tipoVia` (`idTipoVia`, `tipoVia`, `abreviacion`) VALUES
+(1, 'Avenida', 'AV'),
+(2, 'Autopista', 'Au'),
+(3, 'Calle', 'Cl'),
+(4, 'Carrera', 'Cr'),
+(5, 'Diagonal', 'Dg'),
+(6, 'Manzana', 'Mz'),
+(7, 'Transversal', 'Tr');
+
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `ciudad`
+--
+
+CREATE TABLE `ciudad` (
+  `idCiudad` int(11) NOT NULL,
+  `ciudad` varchar(15) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+--
+-- Volcado de datos para la tabla `ciudad`
+--
+
+INSERT INTO `ciudad` (`idCiudad`, `ciudad`) VALUES
+(1, 'Bogotá'),
+
 
 -- --------------------------------------------------------
 
@@ -98,17 +271,27 @@ INSERT INTO `cargo` (`idCargo`, `cargo`) VALUES
 (2, 'Cajero'),
 (3, 'Operador Logístico');
 
+
 -- --------------------------------------------------------
 
 --
--- Estructura de tabla para la tabla `carrito`
+-- Estructura de tabla para la tabla `complemento`
 --
 
-CREATE TABLE `carrito` (
-  `idCliente` int(11) NOT NULL,
-  `idProducto` int(11) NOT NULL,
-  `cantidad` int(11) NOT NULL
+CREATE TABLE `complemento` (
+  `idComplemento` int(11) NOT NULL,
+  `complemento` varchar(25) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+--
+-- Volcado de datos para la tabla `complemento`
+--
+
+INSERT INTO `complemento` (`idComplemento`, `complemento`) VALUES
+(1, 'Apartamento'),
+(2, 'Bodega'),
+(3, 'Casa'),
+(4, 'Oficina');
 
 -- --------------------------------------------------------
 
@@ -137,88 +320,34 @@ INSERT INTO `categoria` (`idCategoria`, `categoria`, `imagen`, `idEstado`) VALUE
 -- --------------------------------------------------------
 
 --
--- Estructura de tabla para la tabla `ciudad`
+-- Estructura de tabla para la tabla `persona`
 --
 
-CREATE TABLE `ciudad` (
-  `idCiudad` int(11) NOT NULL,
-  `ciudad` varchar(15) NOT NULL
+CREATE TABLE `persona` (
+  `idPersona` int(11) NOT NULL,
+  `idTipoDoc` int(11) NOT NULL,
+  `docPersona` bigint(20) NOT NULL,
+  `idTipoPersona` int(11) NOT NULL,
+  `primNombre` varchar(25) NOT NULL,
+  `secNombre` varchar(25) DEFAULT NULL,
+  `primApellido` varchar(25) NOT NULL,
+  `secApellido` varchar(25) NOT NULL,
+  `celular` varchar(20) NOT NULL,
+  `idGenero` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
--- Volcado de datos para la tabla `ciudad`
+-- Volcado de datos para la tabla `persona`
 --
 
-INSERT INTO `ciudad` (`idCiudad`, `ciudad`) VALUES
-(1, 'Bogotá'),
+INSERT INTO `persona` (`idPersona`, `idTipoDoc`, `docPersona`, `idTipoPersona`, `primNombre`, `secNombre`, `primApellido`, `secApellido`, `celular`, `idGenero`) VALUES
+(1, 3, 123456789, 2, 'Sistema', '', 'Loto', '', '3010006060', 3),
+(2, 1, 987654321, 1, 'Cliente', '', 'Mostrador', '', '3010006061', 2),
+(3, 1, 1234567890, 1, 'Esteban', 'Leonardo', 'Cárdenas', '', '3010006062', 2),
+(4, 1, 2345678901, 1, 'Edwin', 'Asmed', 'Tejada', '', '3010006063', 2),
+(5, 1, 3456789012, 1, 'Juan', 'Felipe', 'Moreno', '', '3010006064', 2),
+(6, 1, 4567890123, 1, 'Cristian', 'Andres', 'Moreno', 'Garces', '3010006065', 2);
 
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `cliente`
---
-
-CREATE TABLE `cliente` (
-  `idCliente` int(11) NOT NULL,
-  `idPersona` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
-
---
--- Volcado de datos para la tabla `cliente`
---
-
-INSERT INTO `cliente` (`idCliente`, `idPersona`) VALUES
-(1, 2),
-(2, 6);
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `complemento`
---
-
-CREATE TABLE `complemento` (
-  `idComplemento` int(11) NOT NULL,
-  `complemento` varchar(25) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
-
---
--- Volcado de datos para la tabla `complemento`
---
-
-INSERT INTO `complemento` (`idComplemento`, `complemento`) VALUES
-(1, 'Apartamento'),
-(2, 'Bodega'),
-(3, 'Casa'),
-(4, 'Oficina');
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `compra`
---
-
-CREATE TABLE `compra` (
-  `idCompra` int(11) NOT NULL,
-  `fechaCompra` datetime NOT NULL,
-  `idProducto` int(11) NOT NULL,
-  `cantProducto` int(11) NOT NULL,
-  `idTipoCompra` int(11) NOT NULL,
-  `idCliente` int(11) NOT NULL,
-  `idEmpleado` int(11) NOT NULL,
-  `idFactura` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
-
---
--- Volcado de datos para la tabla `compra`
---
-
-INSERT INTO `compra` (`idCompra`, `fechaCompra`, `idProducto`, `cantProducto`, `idTipoCompra`, `idCliente`, `idEmpleado`, `idFactura`) VALUES
-(1, '2024-05-29 20:40:00', 6, 6, 1, 2, 1, 1),
-(2, '2024-05-29 20:40:00', 3, 1, 1, 2, 1, 1),
-(3, '2024-05-29 20:50:00', 2, 1, 1, 2, 1, 2),
-(4, '2024-06-19 17:55:00', 1, 2, 2, 1, 2|, 4);
 
 -- --------------------------------------------------------
 
@@ -249,6 +378,87 @@ INSERT INTO `direccion` (`idDireccion`, `idPersona`, `idTipoViaPcpal`, `numViaPc
 (4, 4, 7, '50', 3, '69B', '28 SUR', 1, 6),
 (5, 5, 4, '53B', 3, '134F', '13', 1, 15),
 (6, 6, 1, '72 b bis', 1, '27', '57', 1, 1);
+
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `almacen`
+--
+
+CREATE TABLE `almacen` (
+  `idAlmacen` int(11) NOT NULL,
+  `almacen` varchar(25) NOT NULL,
+  `idDireccion` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+--
+-- Volcado de datos para la tabla `almacen`
+--
+
+INSERT INTO `almacen` (`idAlmacen`, `almacen`, `idDireccion`) VALUES
+(1, 'Almacen Principal', 1);
+
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `producto`
+--
+
+CREATE TABLE `producto` (
+  `idProducto` int(11) NOT NULL,
+  `producto` varchar(45) NOT NULL,
+  `valorProducto` double NOT NULL,
+  `imagen` varchar(255) DEFAULT NULL,
+  `cantProducto` int(11) NOT NULL,
+  `idAlmacen` int(11) NOT NULL,
+  `idCategoria` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+--
+-- Volcado de datos para la tabla `producto`
+--
+
+INSERT INTO `producto` (`idProducto`, `producto`, `valorProducto`, `imagen`, `cantProducto`, `idAlmacen`, `idCategoria`) VALUES
+(1, 'Almohada De Cuello', 25000, '/loto/assets/images/productos/Almohada de cuello.jpg', 20, 1, 2),
+(2, 'Difusor ultrasónico', 110000, '/loto/assets/images/productos/Difusor ultrasónico.jpg', 18, 1, 3),
+(3, 'Espuma de baño', 40000, '/loto/assets/images/productos/Espuma de baño.jpg', 40, 1, 4),
+(4, 'Jabón Artesanal Romero Menta', 18000, '/loto/assets/images/productos/Jabón Artesanal Romero Menta.jpg', 45, 1, 4),
+(5, 'Aceite esencial de naranja', 10000, '/loto/assets/images/productos/Aceite escencial de naranja.jpg', 15, 1, 1);
+
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `cliente`
+--
+
+CREATE TABLE `cliente` (
+  `idCliente` int(11) NOT NULL,
+  `idPersona` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+--
+-- Volcado de datos para la tabla `cliente`
+--
+
+INSERT INTO `cliente` (`idCliente`, `idPersona`) VALUES
+(1, 2),
+(2, 6);
+
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `carrito`
+--
+
+CREATE TABLE `carrito` (
+  `idCliente` int(11) NOT NULL,
+  `idProducto` int(11) NOT NULL,
+  `cantidad` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 -- --------------------------------------------------------
 
@@ -293,45 +503,9 @@ INSERT INTO `envio` (`idEnvio`, `idEstadoEnvio`, `fechaEnvio`, `fechaActualizaci
 (1, 6, '2024-05-30 08:00:00', '2024-05-30 08:00:00', '2024-06-01 08:00:00', 2),
 (2, 6, '2024-05-30 08:00:00', '2024-05-30 08:00:00', '2024-06-01 08:00:00', 3);
 
--- --------------------------------------------------------
 
---
--- Estructura de tabla para la tabla `estado`
---
 
-CREATE TABLE `estado` (
-  `idEstado` int(11) NOT NULL,
-  `estado` varchar(45) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
---
--- Volcado de datos para la tabla `estado`
---
-
-INSERT INTO `estado` (`idEstado`, `estado`) VALUES
-(1, 'Activo'),
-(2, 'Inactivo');
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `estadoenvio`
---
-
-CREATE TABLE `estadoenvio` (
-  `idEstadoEnvio` int(11) NOT NULL,
-  `estadoEnvio` varchar(25) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
-
---
--- Volcado de datos para la tabla `estadoenvio`
---
-
-INSERT INTO `estadoenvio` (`idEstadoEnvio`, `estadoEnvio`) VALUES
-(1, 'Cancelado'),
-(2, 'Enviado'),
-(3, 'Entregado'),
-(4, 'Por enviar');
 
 -- --------------------------------------------------------
 
@@ -356,84 +530,36 @@ INSERT INTO `factura` (`idFactura`, `totalProductos`, `totalFactura`, `fechaFact
 (2, 1, 110000, '2024-05-29 20:50:00', 2),
 (4, 2, 50000, '2024-06-19 17:55:00', 1);
 
--- --------------------------------------------------------
 
---
--- Estructura de tabla para la tabla `genero`
---
-
-CREATE TABLE `genero` (
-  `idGenero` int(11) NOT NULL,
-  `genero` varchar(45) NOT NULL,
-  `abreviacion` char(1) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
-
---
--- Volcado de datos para la tabla `genero`
---
-
-INSERT INTO `genero` (`idGenero`, `genero`, `abreviacion`) VALUES
-(1, 'Femenino', 'F'),
-(2, 'Masculino', 'M'),
-(3, 'Otro', 'O');
 
 -- --------------------------------------------------------
 
 --
--- Estructura de tabla para la tabla `persona`
+-- Estructura de tabla para la tabla `compra`
 --
 
-CREATE TABLE `persona` (
-  `idPersona` int(11) NOT NULL,
-  `idTipoDoc` int(11) NOT NULL,
-  `docPersona` bigint(20) NOT NULL,
-  `idTipoPersona` int(11) NOT NULL,
-  `primNombre` varchar(25) NOT NULL,
-  `secNombre` varchar(25) DEFAULT NULL,
-  `primApellido` varchar(25) NOT NULL,
-  `secApellido` varchar(25) NOT NULL,
-  `celular` varchar(20) NOT NULL,
-  `idGenero` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
-
---
--- Volcado de datos para la tabla `persona`
---
-
-INSERT INTO `persona` (`idPersona`, `idTipoDoc`, `docPersona`, `idTipoPersona`, `primNombre`, `secNombre`, `primApellido`, `secApellido`, `celular`, `idGenero`) VALUES
-(1, 3, 123456789, 2, 'Sistema', '', 'Loto', '', '3010006060', 3),
-(2, 1, 987654321, 1, 'Cliente', '', 'Mostrador', '', '3010006061', 2),
-(3, 1, 1234567890, 1, 'Esteban', 'Leonardo', 'Cárdenas', '', '3010006062', 2),
-(4, 1, 2345678901, 1, 'Edwin', 'Asmed', 'Tejada', '', '3010006063', 2),
-(5, 1, 3456789012, 1, 'Juan', 'Felipe', 'Moreno', '', '3010006064', 2),
-(6, 1, 4567890123, 1, 'Cristian', 'Andres', 'Moreno', 'Garces', '3010006065', 2);
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `producto`
---
-
-CREATE TABLE `producto` (
+CREATE TABLE `compra` (
+  `idCompra` int(11) NOT NULL,
+  `fechaCompra` datetime NOT NULL,
   `idProducto` int(11) NOT NULL,
-  `producto` varchar(45) NOT NULL,
-  `valorProducto` double NOT NULL,
-  `imagen` varchar(255) DEFAULT NULL,
   `cantProducto` int(11) NOT NULL,
-  `idAlmacen` int(11) NOT NULL,
-  `idCategoria` int(11) NOT NULL
+  `idTipoCompra` int(11) NOT NULL,
+  `idCliente` int(11) NOT NULL,
+  `idEmpleado` int(11) NOT NULL,
+  `idFactura` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
--- Volcado de datos para la tabla `producto`
+-- Volcado de datos para la tabla `compra`
 --
 
-INSERT INTO `producto` (`idProducto`, `producto`, `valorProducto`, `imagen`, `cantProducto`, `idAlmacen`, `idCategoria`) VALUES
-(1, 'Almohada De Cuello', 25000, '/loto/assets/images/productos/Almohada de cuello.jpg', 20, 1, 2),
-(2, 'Difusor ultrasónico', 110000, '/loto/assets/images/productos/Difusor ultrasónico.jpg', 18, 1, 3),
-(3, 'Espuma de baño', 40000, '/loto/assets/images/productos/Espuma de baño.jpg', 40, 1, 4),
-(4, 'Jabón Artesanal Romero Menta', 18000, '/loto/assets/images/productos/Jabón Artesanal Romero Menta.jpg', 45, 1, 4),
-(5, 'Aceite esencial de naranja', 10000, '/loto/assets/images/productos/Aceite escencial de naranja.jpg', 15, 1, 1);
+INSERT INTO `compra` (`idCompra`, `fechaCompra`, `idProducto`, `cantProducto`, `idTipoCompra`, `idCliente`, `idEmpleado`, `idFactura`) VALUES
+(1, '2024-05-29 20:40:00', 6, 6, 1, 2, 1, 1),
+(2, '2024-05-29 20:40:00', 3, 1, 1, 2, 1, 1),
+(3, '2024-05-29 20:50:00', 2, 1, 1, 2, 1, 2),
+(4, '2024-06-19 17:55:00', 1, 2, 2, 1, 2|, 4);
+
+
 
 -- --------------------------------------------------------
 
@@ -457,110 +583,6 @@ INSERT INTO `rol` (`idRol`, `rol`, `idTipoUsuario`) VALUES
 (3, 'Operador Logística', 1),
 (4, 'Cliente', 2);
 
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `tipocompra`
---
-
-CREATE TABLE `tipocompra` (
-  `idTipoCompra` int(11) NOT NULL,
-  `tipoCompra` varchar(10) NOT NULL,
-  `abreviacion` char(1) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
-
---
--- Volcado de datos para la tabla `tipocompra`
---
-
-INSERT INTO `tipocompra` (`idTipoCompra`, `tipoCompra`, `abreviacion`) VALUES
-(1, 'Virtual', 'V'),
-(2, 'Física', 'F');
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `tipodoc`
---
-
-CREATE TABLE `tipodoc` (
-  `idTipoDoc` int(11) NOT NULL,
-  `tipoDoc` varchar(45) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
-
---
--- Volcado de datos para la tabla `tipodoc`
---
-
-INSERT INTO `tipodoc` (`idTipoDoc`, `tipoDoc`) VALUES
-(1, 'Cédula de Ciudadanía'),
-(2, 'Cédula de Extranjería'),
-(3, 'NIT'),
-(4, 'Pasaporte'),
-(5, 'Tarjeta de identidad');
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `tipopersona`
---
-
-CREATE TABLE `tipopersona` (
-  `idTipoPersona` int(11) NOT NULL,
-  `tipoPersona` varchar(15) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
-
---
--- Volcado de datos para la tabla `tipopersona`
---
-
-INSERT INTO `tipopersona` (`idTipoPersona`, `tipoPersona`) VALUES
-(1, 'Natural'),
-(2, 'Juridica');
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `tipousuario`
---
-
-CREATE TABLE `tipousuario` (
-  `idTipoUsuario` int(11) NOT NULL,
-  `tipoUsuario` varchar(15) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
-
---
--- Volcado de datos para la tabla `tipousuario`
---
-
-INSERT INTO `tipousuario` (`idTipoUsuario`, `tipoUsuario`) VALUES
-(1, 'Corporativo'),
-(2, 'Cliente');
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `tipovia`
---
-
-CREATE TABLE `tipovia` (
-  `idTipoVia` int(11) NOT NULL,
-  `tipoVia` varchar(25) NOT NULL,
-  `abreviacion` varchar(5) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
-
---
--- Volcado de datos para la tabla `tipovia`
---
-
-INSERT INTO `tipovia` (`idTipoVia`, `tipoVia`, `abreviacion`) VALUES
-(1, 'Avenida', 'AV'),
-(2, 'Autopista', 'Au'),
-(3, 'Calle', 'Cl'),
-(4, 'Carrera', 'Cr'),
-(5, 'Diagonal', 'Dg'),
-(6, 'Manzana', 'Mz'),
-(7, 'Transversal', 'Tr');
 
 -- --------------------------------------------------------
 
@@ -695,9 +717,9 @@ ALTER TABLE `estado`
   ADD PRIMARY KEY (`idEstado`);
 
 --
--- Indices de la tabla `estadoenvio`
+-- Indices de la tabla `estadoEnvio`
 --
-ALTER TABLE `estadoenvio`
+ALTER TABLE `estadoEnvio`
   ADD PRIMARY KEY (`idEstadoEnvio`);
 
 --
@@ -739,33 +761,33 @@ ALTER TABLE `rol`
   ADD KEY `fk_rol_tipoUsuario1_idx` (`idTipoUsuario`);
 
 --
--- Indices de la tabla `tipocompra`
+-- Indices de la tabla `tipoCompra`
 --
-ALTER TABLE `tipocompra`
+ALTER TABLE `tipoCompra`
   ADD PRIMARY KEY (`idTipoCompra`);
 
 --
--- Indices de la tabla `tipodoc`
+-- Indices de la tabla `tipoDoc`
 --
-ALTER TABLE `tipodoc`
+ALTER TABLE `tipoDoc`
   ADD PRIMARY KEY (`idTipoDoc`);
 
 --
--- Indices de la tabla `tipopersona`
+-- Indices de la tabla `tipoPersona`
 --
-ALTER TABLE `tipopersona`
+ALTER TABLE `tipoPersona`
   ADD PRIMARY KEY (`idTipoPersona`);
 
 --
--- Indices de la tabla `tipousuario`
+-- Indices de la tabla `tipoUsuario`
 --
-ALTER TABLE `tipousuario`
+ALTER TABLE `tipoUsuario`
   ADD PRIMARY KEY (`idTipoUsuario`);
 
 --
--- Indices de la tabla `tipovia`
+-- Indices de la tabla `tipoVia`
 --
-ALTER TABLE `tipovia`
+ALTER TABLE `tipoVia`
   ADD PRIMARY KEY (`idTipoVia`);
 
 --
@@ -828,7 +850,7 @@ ALTER TABLE `complemento`
 -- AUTO_INCREMENT de la tabla `compra`
 --
 ALTER TABLE `compra`
-  MODIFY `idCompra` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `idCompra` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT de la tabla `direccion`
@@ -855,9 +877,9 @@ ALTER TABLE `estado`
   MODIFY `idEstado` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
--- AUTO_INCREMENT de la tabla `estadoenvio`
+-- AUTO_INCREMENT de la tabla `estadoEnvio`
 --
-ALTER TABLE `estadoenvio`
+ALTER TABLE `estadoEnvio`
   MODIFY `idEstadoEnvio` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
@@ -876,7 +898,7 @@ ALTER TABLE `genero`
 -- AUTO_INCREMENT de la tabla `persona`
 --
 ALTER TABLE `persona`
-  MODIFY `idPersona` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `idPersona` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT de la tabla `producto`
@@ -891,40 +913,40 @@ ALTER TABLE `rol`
   MODIFY `idRol` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
--- AUTO_INCREMENT de la tabla `tipocompra`
+-- AUTO_INCREMENT de la tabla `tipoCompra`
 --
-ALTER TABLE `tipocompra`
+ALTER TABLE `tipoCompra`
   MODIFY `idTipoCompra` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
--- AUTO_INCREMENT de la tabla `tipodoc`
+-- AUTO_INCREMENT de la tabla `tipoDoc`
 --
-ALTER TABLE `tipodoc`
+ALTER TABLE `tipoDoc`
   MODIFY `idTipoDoc` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
--- AUTO_INCREMENT de la tabla `tipopersona`
+-- AUTO_INCREMENT de la tabla `tipoPersona`
 --
-ALTER TABLE `tipopersona`
+ALTER TABLE `tipoPersona`
   MODIFY `idTipoPersona` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
--- AUTO_INCREMENT de la tabla `tipousuario`
+-- AUTO_INCREMENT de la tabla `tipoUsuario`
 --
-ALTER TABLE `tipousuario`
+ALTER TABLE `tipoUsuario`
   MODIFY `idTipoUsuario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
--- AUTO_INCREMENT de la tabla `tipovia`
+-- AUTO_INCREMENT de la tabla `tipoVia`
 --
-ALTER TABLE `tipovia`
-  MODIFY `idTipoVia` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+ALTER TABLE `tipoVia`
+  MODIFY `idTipoVia` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT de la tabla `usuario`
 --
 ALTER TABLE `usuario`
-  MODIFY `idUsuario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `idUsuario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- Restricciones para tablas volcadas
@@ -969,7 +991,7 @@ ALTER TABLE `compra`
   ADD CONSTRAINT `fk_Compra_Factura1` FOREIGN KEY (`idFactura`) REFERENCES `factura` (`idFactura`),
   ADD CONSTRAINT `fk_Compras_Empleado1` FOREIGN KEY (`idEmpleado`) REFERENCES `empleado` (`idEmpleado`),
   ADD CONSTRAINT `fk_Compras_Producto1` FOREIGN KEY (`idProducto`) REFERENCES `producto` (`idProducto`),
-  ADD CONSTRAINT `fk_Compras_TipoCompra1` FOREIGN KEY (`idTipoCompra`) REFERENCES `tipocompra` (`idTipoCompra`);
+  ADD CONSTRAINT `fk_Compras_TipoCompra1` FOREIGN KEY (`idTipoCompra`) REFERENCES `tipoCompra` (`idTipoCompra`);
 
 --
 -- Filtros para la tabla `direccion`
@@ -978,8 +1000,8 @@ ALTER TABLE `direccion`
   ADD CONSTRAINT `fk_direccion_Persona1` FOREIGN KEY (`idPersona`) REFERENCES `persona` (`idPersona`),
   ADD CONSTRAINT `fk_direccion_barrio1` FOREIGN KEY (`idBarrio`) REFERENCES `barrio` (`idBarrio`),
   ADD CONSTRAINT `fk_direccion_complemento1` FOREIGN KEY (`idComplemento`) REFERENCES `complemento` (`idComplemento`),
-  ADD CONSTRAINT `fk_direccion_tipoVia1` FOREIGN KEY (`idTipoViaPcpal`) REFERENCES `tipovia` (`idTipoVia`),
-  ADD CONSTRAINT `fk_direccion_tipoVia2` FOREIGN KEY (`idTipoViaSec`) REFERENCES `tipovia` (`idTipoVia`);
+  ADD CONSTRAINT `fk_direccion_tipoVia1` FOREIGN KEY (`idTipoViaPcpal`) REFERENCES `tipoVia` (`idTipoVia`),
+  ADD CONSTRAINT `fk_direccion_tipoVia2` FOREIGN KEY (`idTipoViaSec`) REFERENCES `tipoVia` (`idTipoVia`);
 
 --
 -- Filtros para la tabla `empleado`
@@ -993,7 +1015,7 @@ ALTER TABLE `empleado`
 --
 ALTER TABLE `envio`
   ADD CONSTRAINT `fk_Envio_Direccion1` FOREIGN KEY (`idDireccion`) REFERENCES `direccion` (`idDireccion`),
-  ADD CONSTRAINT `fk_Envio_EstadoEnvio1` FOREIGN KEY (`idEstadoEnvio`) REFERENCES `estadoenvio` (`idEstadoEnvio`);
+  ADD CONSTRAINT `fk_Envio_EstadoEnvio1` FOREIGN KEY (`idEstadoEnvio`) REFERENCES `estadoEnvio` (`idEstadoEnvio`);
 
 --
 -- Filtros para la tabla `factura`
@@ -1006,8 +1028,8 @@ ALTER TABLE `factura`
 --
 ALTER TABLE `persona`
   ADD CONSTRAINT `fk_persona_genero1` FOREIGN KEY (`idGenero`) REFERENCES `genero` (`idGenero`),
-  ADD CONSTRAINT `fk_persona_tipoDoc1` FOREIGN KEY (`idTipoDoc`) REFERENCES `tipodoc` (`idTipoDoc`),
-  ADD CONSTRAINT `fk_persona_tipoPersona1` FOREIGN KEY (`idTipoPersona`) REFERENCES `tipopersona` (`idTipoPersona`);
+  ADD CONSTRAINT `fk_persona_tipoDoc1` FOREIGN KEY (`idTipoDoc`) REFERENCES `tipoDoc` (`idTipoDoc`),
+  ADD CONSTRAINT `fk_persona_tipoPersona1` FOREIGN KEY (`idTipoPersona`) REFERENCES `tipoPersona` (`idTipoPersona`);
 
 --
 -- Filtros para la tabla `producto`
@@ -1020,7 +1042,7 @@ ALTER TABLE `producto`
 -- Filtros para la tabla `rol`
 --
 ALTER TABLE `rol`
-  ADD CONSTRAINT `fk_rol_tipoUsuario1` FOREIGN KEY (`idTipoUsuario`) REFERENCES `tipousuario` (`idTipoUsuario`);
+  ADD CONSTRAINT `fk_rol_tipoUsuario1` FOREIGN KEY (`idTipoUsuario`) REFERENCES `tipoUsuario` (`idTipoUsuario`);
 
 --
 -- Filtros para la tabla `usuario`
@@ -1029,7 +1051,7 @@ ALTER TABLE `usuario`
   ADD CONSTRAINT `fk_Usuario_Estado1` FOREIGN KEY (`idEstado`) REFERENCES `estado` (`idEstado`),
   ADD CONSTRAINT `fk_Usuario_Persona1` FOREIGN KEY (`idPersona`) REFERENCES `persona` (`idPersona`),
   ADD CONSTRAINT `fk_Usuario_Rol1` FOREIGN KEY (`idRol`) REFERENCES `rol` (`idRol`),
-  ADD CONSTRAINT `fk_usuario_tipoUsuario1` FOREIGN KEY (`idTipoUsuario`) REFERENCES `tipousuario` (`idTipoUsuario`);
+  ADD CONSTRAINT `fk_usuario_tipoUsuario1` FOREIGN KEY (`idTipoUsuario`) REFERENCES `tipoUsuario` (`idTipoUsuario`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
