@@ -46,12 +46,18 @@
             display: flex;
             justify-content: space-between;
             margin-bottom: 10px;
+            align-items: center;
         }
         .producto-seleccionado input {
             width: 70px;
         }
         .total-venta {
             font-weight: bold;
+        }
+        .eliminar-producto {
+            color: #dc3545;
+            cursor: pointer;
+            margin-left: 10px;
         }
     </style>
 </head>
@@ -253,54 +259,70 @@
 
             $('#agregarProducto').click(function() {
                 var productoId = $('#producto').val();
-                var cantidad = $('#cantidad').val();
-                agregarProductoSeleccionado(productoId, cantidad);
+                var productoNombre = $('#producto option:selected').text();
+                var precioUnitario = parseFloat($('#producto option:selected').data('precio'));
+                var cantidad = parseInt($('#cantidad').val());
+
+                agregarProductoSeleccionado(productoId, productoNombre, precioUnitario, cantidad);
             });
 
-            function agregarProductoSeleccionado(productoId, cantidad) {
-                var productoSeleccionado = $("#producto option:selected").text();
-                var precio = $("#producto option:selected").data('precio');
-                var subtotal = (precio * cantidad).toFixed(2);
+            function agregarProductoSeleccionado(productoId, productoNombre, precioUnitario, cantidad) {
+                var totalProducto = precioUnitario * cantidad;
 
-                var row = `
+                var productoHtml = `
                     <div class="producto-seleccionado">
-                        <span>${productoSeleccionado} (Cantidad: ${cantidad}) - $${subtotal}</span>
-                        <input type="hidden" name="productos[]" value="${productoId}">
-                        <input type="hidden" name="cantidades[]" value="${cantidad}">
-                        <input type="hidden" class="subtotal" value="${subtotal}">
+                        <span>${productoNombre} - Cantidad: ${cantidad} - Total: $${totalProducto.toFixed(2)}</span>
+                        <input type="hidden" class="producto-id" value="${productoId}">
+                        <input type="hidden" class="producto-precio" value="${precioUnitario}">
+                        <input type="hidden" class="producto-cantidad" value="${cantidad}">
+                        <span class="eliminar-producto" data-id="${productoId}">&times;</span>
                     </div>
                 `;
-                $('#productosSeleccionados').append(row);
+
+                $('#productosSeleccionados').append(productoHtml);
+
+                // Calcular y actualizar el total de la venta
                 actualizarTotalVenta();
             }
 
             function actualizarTotalVenta() {
                 var total = 0;
-                $('.subtotal').each(function() {
-                    total += parseFloat($(this).val());
+                $('.producto-seleccionado').each(function() {
+                    var precio = parseFloat($(this).find('.producto-precio').val());
+                    var cantidad = parseInt($(this).find('.producto-cantidad').val());
+                    total += precio * cantidad;
                 });
+
                 $('#totalVenta').text(total.toFixed(2));
             }
 
-            $('#guardarVenta').click(function() {
-                var productosSeleccionados = $('#productosSeleccionados').find('input[name="productos[]"]').map(function() {
-                    return $(this).val();
-                }).get();
-                var cantidadesSeleccionadas = $('#productosSeleccionados').find('input[name="cantidades[]"]').map(function() {
-                    return $(this).val();
-                }).get();
-
-                guardarVenta(productosSeleccionados, cantidadesSeleccionadas);
+            $('#productosSeleccionados').on('click', '.eliminar-producto', function() {
+                $(this).parent('.producto-seleccionado').remove();
+                actualizarTotalVenta();
             });
 
-            function guardarVenta(productosSeleccionados, cantidadesSeleccionadas) {
+            $('#guardarVenta').click(function() {
+                var productosSeleccionados = [];
+
+                $('.producto-seleccionado').each(function() {
+                    var productoId = $(this).find('.producto-id').val();
+                    var cantidad = $(this).find('.producto-cantidad').val();
+                    var precioUnitario = $(this).find('.producto-precio').val();
+                    productosSeleccionados.push({
+                        id: productoId,
+                        cantidad: cantidad,
+                        precioUnitario: precioUnitario
+                    });
+                });
+
+                guardarVenta(productosSeleccionados);
+            });
+
+            function guardarVenta(productosSeleccionados) {
                 $.ajax({
                     url: '/loto/controller/controllerRegistrarVenta.php',
                     method: 'POST',
-                    data: {
-                        productos: productosSeleccionados,
-                        cantidades: cantidadesSeleccionadas
-                    },
+                    data: { productos: productosSeleccionados },
                     dataType: 'json',
                     success: function(response) {
                         if (response.success) {
