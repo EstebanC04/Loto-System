@@ -1,3 +1,11 @@
+Link: webhost: https://lotosystemstore.000webhostapp.com/loto/
+correo webhost: tiena.lotosystem@gmail.com
+contraseña: Loto1234*
+
+nombre db: id22357638_loto_system
+usuario db: id22357638_adminloto
+contraseña: Loto1234*
+ 
 Usuario: compras sistema
 contraseña: Compras1234* 
 
