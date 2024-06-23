@@ -1,31 +1,32 @@
 <?php
-session_start();
-include_once '../../../model/conexion.php';
+require_once __DIR__ . '/../model/conexion.php';
+require_once __DIR__ . '/../model/entities/Compra.php';
 
-if (!isset($_SESSION['idPersona'])) {
-    echo json_encode(array('success' => false, 'message' => 'No se ha iniciado sesión.'));
-    exit;
-}
-
-if (!isset($_GET['idVenta'])) {
-    echo json_encode(array('success' => false, 'message' => 'ID de venta no proporcionado.'));
-    exit;
-}
-
-$idVenta = $_GET['idVenta'];
+$idFactura = isset($_GET['idFactura']) ? $_GET['idFactura'] : 0;
 
 try {
-    $sql = "SELECT vd.idProducto, p.nombre AS nombreProducto, vd.cantidad, vd.precioUnitario
-            FROM venta_detalle vd
-            INNER JOIN producto p ON vd.idProducto = p.idProducto
-            WHERE vd.idVenta = :idVenta";
-    $stmt = $conn->prepare($sql);
-    $stmt->bindParam(':idVenta', $idVenta);
-    $stmt->execute();
-    $detalleVenta = $stmt->fetchAll(PDO::FETCH_ASSOC);
+$sql = "
+        SELECT  c.idCompra, c.idProducto, c.cantProducto, c.idTipoCompra,
+                p.producto, p.imagen, p.valorProducto, SUM(p.valorProducto * c.cantProducto) AS totalCompra
+        FROM compra c
+        LEFT JOIN producto p ON c.idProducto = p.idProducto
+        WHERE idFactura = :idFactura
+        GROUP BY c.idCompra, c.idProducto, c.cantProducto, c.idTipoCompra, p.producto, p.imagen, p.valorProducto
+    ";
 
-    echo json_encode(array('success' => true, 'data' => $detalleVenta));
+    $stmt = $conn->prepare($sql);
+    $stmt->bindParam(':idFactura', $idFactura);
+    $stmt->execute();
+    $compras = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    foreach ($compras as &$compra) {
+        $compra['valorProducto'] = number_format($compra['valorProducto'], 2, '.', ',');
+        $compra['totalCompra'] = number_format($compra['totalCompra'], 2, '.', ',');
+    }
+    unset($compra); // Esto es importante para evitar errores en futuras iteraciones
+
+
+
+    echo json_encode($compras);
 } catch (PDOException $e) {
-    echo json_encode(array('success' => false, 'message' => 'Error al obtener los detalles de la venta: ' . $e->getMessage()));
+    echo "Error: " . $e->getMessage();
 }
-?>

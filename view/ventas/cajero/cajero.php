@@ -67,52 +67,56 @@
         <div class="button-container">
             <button id="btnRegistrarVenta" class="btn btn-success" data-toggle="modal" data-target="#registroVentaModal">Registrar Venta</button>
         </div>
-        <table id="ventasTable" class="table table-bordered">
-            <thead>
-                <tr>
-                    <th>ID Venta</th>
-                    <th>Fecha</th>
-                    <th>Total</th>
-                    <th>Acciones</th>
-                </tr>
-            </thead>
-            <tbody>
-                <!-- Aquí se llenarán las ventas de manera dinámica -->
-            </tbody>
-        </table>
+        <table id="facturasTable" class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>ID Factura</th>
+                        <th>Fecha Facturación</th>
+                        <th>Fecha Envío</th>
+                        <th>Estado Envío</th>
+                        <th>Total Factura</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="facturasTableBody">
+                    <!-- Aquí se llenarán las facturas de manera dinámica -->
+                </tbody>
+            </table>
     </div>
 
-    <!-- Modal para Detalle de Venta -->
-    <div class="modal fade" id="detalleVentaModal" tabindex="-1" role="dialog" aria-labelledby="detalleVentaModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="detalleVentaModalLabel">Detalle de Venta</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <table id="detalleVentaTable" class="table table-bordered">
-                        <thead>
-                            <tr>
-                                <th>ID Producto</th>
-                                <th>Nombre Producto</th>
-                                <th>Cantidad</th>
-                                <th>Precio Unitario</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <!-- Aquí se llenarán los detalles de la venta -->
-                        </tbody>
-                    </table>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+   <!-- Modal para mostrar detalles de la factura -->
+        <div class="modal fade" id="detalleModal" tabindex="-1" role="dialog" aria-labelledby="detalleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="detalleModalLabel">Detalle de la Factura</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>ID Compra</th>
+                                    <th>Imagen Producto</th>
+                                    <th>Nombre Producto</th>
+                                    <th>Valor Unitario</th>
+                                    <th>Cantidad de Productos</th>
+                                    <th>Total Compra</th>
+                                </tr>
+                            </thead>
+                            <tbody id="detalleTableBody">
+                                <!-- Aquí se llenarán los detalles de las compras de manera dinámica -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
     <!-- Modal para Registrar Venta -->
     <div class="modal fade" id="registroVentaModal" tabindex="-1" role="dialog" aria-labelledby="registroVentaModalLabel" aria-hidden="true">
@@ -155,85 +159,84 @@
     <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.25/js/jquery.dataTables.js"></script>
     <script>
         $(document).ready(function() {
-            $('#ventasTable').DataTable({
-                "paging": true,
-                "lengthChange": false,
-                "searching": true,
-                "ordering": true,
-                "info": true,
-                "autoWidth": false
-            });
+                $('#facturasTable').DataTable({
+                    "paging": true,
+                    "lengthChange": false,
+                    "searching": false,
+                    "ordering": true,
+                    "info": true,
+                    "autoWidth": false
+                });
 
-            cargarVentas();
-            cargarProductos();
+                cargarFacturas();
 
-            function cargarVentas() {
-                $.ajax({
-                    url: '/loto/controller/controllerGetVentas.php',
-                    method: 'GET',
-                    dataType: 'json',
-                    success: function(response) {
-                        if (response.success) {
-                            var ventas = response.data;
-                            var ventasTableBody = $('#ventasTable tbody');
-                            ventasTableBody.empty();
+                function cargarFacturas() {
+                    $.ajax({
+                        url: '/loto/controller/controllerGetVentas.php',
+                        method: 'GET',
+                        dataType: 'json',
+                        success: function(response) {
+                            var facturasTableBody = $('#facturasTableBody');
+                            facturasTableBody.empty();
 
-                            ventas.forEach(function(venta) {
+                            response.forEach(function(factura) {
                                 var row = `
                                     <tr>
-                                        <td>${venta.idCompra}</td>
-                                        <td>${venta.fechaCompra}</td>
-                                        <td>${venta.Valor_Producto}</td>
+                                        <td>${factura.idFactura}</td>
+                                        <td>${factura.fechaFactura}</td>
+                                        <td>${factura.fechaEnvio}</td>
+                                        <td>${factura.estadoEnvio}</td>
+                                        <td>${factura.totalFactura}</td> <!-- Se agrega el total de la factura -->
                                         <td>
-                                            <button class="btn btn-primary ver-detalle" data-id="${venta.idCompra}" data-toggle="modal" data-target="#detalleVentaModal">Ver Detalle</button>
+                                            <button class="btn btn-primary ver-detalle" data-id="${factura.idFactura}">Ver Detalle</button>
+                                            <button class="btn btn-secondary descargar-factura" data-id="${factura.idFactura}">Descargar Factura</button>
                                         </td>
                                     </tr>
                                 `;
-                                ventasTableBody.append(row);
+                                facturasTableBody.append(row);
                             });
 
                             $('.ver-detalle').click(function() {
-                                var idVenta = $(this).data('id');
-                                cargarDetalleVenta(idVenta);
+                                var idFactura = $(this).data('id');
+                                cargarDetalleFactura(idFactura);
                             });
-                        } else {
-                            alert(response.message);
+
+                            $('.descargar-factura').click(function() {
+                                var idFactura = $(this).data('id');
+                                descargarFactura(idFactura);
+                            });
                         }
-                    }
-                });
-            }
+                    });
+                }
 
-            function cargarDetalleVenta(idVenta) {
-                $.ajax({
-                    url: '/loto/controller/controllerGetDetalleVenta.php',
-                    method: 'GET',
-                    data: { idVenta: idVenta },
-                    dataType: 'json',
-                    success: function(response) {
-                        if (response.success) {
-                            var detalles = response.data;
-                            var detallesBody = $('#detalleVentaTable tbody');
-                            detallesBody.empty();
+            function cargarDetalleFactura(idFactura) {
+                    $.ajax({
+                        url: '/loto/controller/controllerGetDetalleVenta.php',
+                        method: 'GET',
+                        data: { idFactura: idFactura },
+                        dataType: 'json',
+                        success: function(response) {
+                            var detalleTableBody = $('#detalleTableBody');
+                            detalleTableBody.empty();
 
-                            detalles.forEach(function(detalle) {
+                            response.forEach(function(compra) {
                                 var row = `
                                     <tr>
-                                        <td>${detalle.idProducto}</td>
-                                        <td>${detalle.nombreProducto}</td>
-                                        <td>${detalle.cantidad}</td>
-                                        <td>${detalle.precioUnitario}</td>
+                                        <td>${compra.idCompra}</td>
+                                        <td><img src="${compra.imagen}" alt="Imagen Producto" style="max-width: 100px; max-height: 100px;"></td>
+                                        <td>${compra.producto}</td>
+                                        <td>${compra.valorProducto}</td>
+                                        <td>${compra.cantProducto}</td>
+                                        <td>${compra.totalCompra}</td>
                                     </tr>
                                 `;
-                                detallesBody.append(row);
+                                detalleTableBody.append(row);
                             });
 
-                            $('#detalleVentaModal').modal('show');
-                        } else {
-                            alert(response.message);
+                            $('#detalleModal').modal('show');
                         }
-                    }
-                });
-            }
+                    });
+                }
 
             function cargarProductos() {
                 $.ajax({
