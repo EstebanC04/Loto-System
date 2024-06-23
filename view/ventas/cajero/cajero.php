@@ -13,7 +13,6 @@
         .modal-footer .btn {
             margin-left: 10px;
         }
-        /* Estilos generales de botones */
         .btn-primary, .btn-info, .btn-success, .btn-danger {
             background-color: #57b572;
             color: white;
@@ -25,7 +24,6 @@
             color: #57b572;
             border: 1px solid #57b572;
         }
-        /* Botón para DataTable */
         .button-container {
             position: relative;
             width: 90%;
@@ -43,6 +41,17 @@
             padding: 8px 12px;
             cursor: pointer;
             transition: background-color 0.3s, color 0.3s;
+        }
+        .producto-seleccionado {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .producto-seleccionado input {
+            width: 70px;
+        }
+        .total-venta {
+            font-weight: bold;
         }
     </style>
 </head>
@@ -112,14 +121,20 @@
                 <div class="modal-body">
                     <form id="formRegistrarVenta">
                         <div class="form-group">
-                            <label for="productos">Productos</label>
-                            <select multiple class="form-control" id="productos">
+                            <label for="producto">Productos</label>
+                            <select class="form-control" id="producto">
                                 <!-- Opciones dinámicas de productos -->
                             </select>
                         </div>
-                        <div id="productosSeleccionados"></div>
+                        <div class="form-group">
+                            <label for="cantidad">Cantidad</label>
+                            <input type="number" class="form-control" id="cantidad" min="1" value="1">
+                        </div>
                         <button type="button" class="btn btn-primary" id="agregarProducto">Agregar Producto</button>
                     </form>
+                    <h3>Productos Seleccionados</h3>
+                    <div id="productosSeleccionados"></div>
+                    <h3 class="total-venta">Total: $<span id="totalVenta">0.00</span></h3>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
@@ -144,6 +159,7 @@
             });
 
             cargarVentas();
+            cargarProductos();
 
             function cargarVentas() {
                 $.ajax({
@@ -205,7 +221,6 @@
                                 detallesBody.append(row);
                             });
 
-                            // Abrir el modal de detalle de venta
                             $('#detalleVentaModal').modal('show');
                         } else {
                             alert(response.message);
@@ -214,28 +229,78 @@
                 });
             }
 
+            function cargarProductos() {
+                $.ajax({
+                    url: '/loto/controller/controllerGetProductos.php',
+                    method: 'GET',
+                    dataType: 'json',
+                    success: function(response) {
+                        if (response.success) {
+                            var productos = response.data;
+                            var productoSelect = $('#producto');
+                            productoSelect.empty();
+
+                            productos.forEach(function(producto) {
+                                var option = `<option value="${producto.idProducto}" data-precio="${producto.valorProducto}">${producto.nombreProducto}</option>`;
+                                productoSelect.append(option);
+                            });
+                        } else {
+                            alert(response.message);
+                        }
+                    }
+                });
+            }
+
             $('#agregarProducto').click(function() {
-                var productoId = $('#productos').val();
-                agregarProductoSeleccionado(productoId);
+                var productoId = $('#producto').val();
+                var cantidad = $('#cantidad').val();
+                agregarProductoSeleccionado(productoId, cantidad);
             });
 
-            function agregarProductoSeleccionado(productoId) {
-                // Implementar lógica para agregar producto seleccionado
+            function agregarProductoSeleccionado(productoId, cantidad) {
+                var productoSeleccionado = $("#producto option:selected").text();
+                var precio = $("#producto option:selected").data('precio');
+                var subtotal = (precio * cantidad).toFixed(2);
+
+                var row = `
+                    <div class="producto-seleccionado">
+                        <span>${productoSeleccionado} (Cantidad: ${cantidad}) - $${subtotal}</span>
+                        <input type="hidden" name="productos[]" value="${productoId}">
+                        <input type="hidden" name="cantidades[]" value="${cantidad}">
+                        <input type="hidden" class="subtotal" value="${subtotal}">
+                    </div>
+                `;
+                $('#productosSeleccionados').append(row);
+                actualizarTotalVenta();
+            }
+
+            function actualizarTotalVenta() {
+                var total = 0;
+                $('.subtotal').each(function() {
+                    total += parseFloat($(this).val());
+                });
+                $('#totalVenta').text(total.toFixed(2));
             }
 
             $('#guardarVenta').click(function() {
-                var productosSeleccionados = $('#productosSeleccionados').find('input').map(function() {
+                var productosSeleccionados = $('#productosSeleccionados').find('input[name="productos[]"]').map(function() {
+                    return $(this).val();
+                }).get();
+                var cantidadesSeleccionadas = $('#productosSeleccionados').find('input[name="cantidades[]"]').map(function() {
                     return $(this).val();
                 }).get();
 
-                guardarVenta(productosSeleccionados);
+                guardarVenta(productosSeleccionados, cantidadesSeleccionadas);
             });
 
-            function guardarVenta(productosSeleccionados) {
+            function guardarVenta(productosSeleccionados, cantidadesSeleccionadas) {
                 $.ajax({
-                    url: '/path/to/controllerSaveVenta.php',
+                    url: '/loto/controller/controllerRegistrarVenta.php',
                     method: 'POST',
-                    data: { productos: productosSeleccionados },
+                    data: {
+                        productos: productosSeleccionados,
+                        cantidades: cantidadesSeleccionadas
+                    },
                     dataType: 'json',
                     success: function(response) {
                         if (response.success) {
