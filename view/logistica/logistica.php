@@ -9,8 +9,5 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Scripting/EmptyPHPWebPage.php to 
         <title></title>
     </head>
     <body>
-        <?php
-        // put your code here
-        ?>
     </body>
 </html>

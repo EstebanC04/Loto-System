@@ -5,7 +5,7 @@ class EstadoEnvio {
 
     public static function getById($conn, $idEstadoEnvio) {
         try {
-            $sql = "SELECT * FROM estado_envio WHERE idEstadoEnvio = :idEstadoEnvio";
+            $sql = "SELECT * FROM estadoEnvio WHERE idEstadoEnvio = :idEstadoEnvio";
             $stmt = $conn->prepare($sql);
             $stmt->bindParam(':idEstadoEnvio', $idEstadoEnvio);
             $stmt->execute();

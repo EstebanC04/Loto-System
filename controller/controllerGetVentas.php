@@ -12,13 +12,15 @@ $idPersona = $_SESSION['idPersona'];
 try {
     // Consulta SQL ajustada
     $sql = "
-        SELECT c.idCompra, c.fechaCompra, SUM(pr.valorProducto) AS Valor_Producto 
-        FROM compra c
-        INNER JOIN empleado e ON c.idEmpleado = e.idEmpleado
-        INNER JOIN persona p ON p.idPersona = e.idPersona
-        INNER JOIN producto pr ON pr.idProducto = c.idProducto
-        WHERE p.idPersona = :idPersona
-        GROUP BY c.idCompra, c.fechaCompra
+       SELECT f.idFactura, f.fechaFactura, f.totalFactura, e.fechaEnvio, es.estadoEnvio
+        FROM factura f
+        JOIN envio e ON f.idEnvio = e.idEnvio
+        JOIN estadoenvio es ON e.idEstadoEnvio = es.idEstadoEnvio
+        JOIN compra c ON f.idFactura = c.idFactura
+        JOIN cliente cl ON c.idCliente = cl.idCliente
+        WHERE cl.idPersona = :idPersona
+        GROUP BY f.idFactura, f.fechaFactura, e.fechaEnvio, es.estadoEnvio
+        ORDER BY f.fechaFactura DESC
     ";
     $stmt = $conn->prepare($sql);
     $stmt->bindParam(':idPersona', $idPersona, PDO::PARAM_INT);

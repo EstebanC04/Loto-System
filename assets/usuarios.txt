@@ -1,0 +1,17 @@
+Usuario: compras sistema
+contraseña: Compras1234* 
+
+Usuario: Cliente sistema
+contraseña: ClienteLocal1234* 
+
+Usuario: Admin
+contraseña: Admin1234* 
+
+Usuario: Cajero
+contraseña: Cajero1234* 
+
+Usuario: Operador 
+contraseña: OperadorLog1234* 
+
+Usuario: Cliente
+contraseña: Cliente1234* 
