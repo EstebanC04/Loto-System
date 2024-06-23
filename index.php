@@ -203,7 +203,7 @@
                     <div class="footer-info">
                       <div class="footer-brand">
                         <a href="index.php">
-                          <img src="/loto/assets/images/logo/logo-loto_.png" alt="" width="150" height="100"/>
+                          <img src="/loto/assets/images/logo/logo-loto.png" alt="" width="150" height="100"/>
                         </a>
                       </div>
                       <p>Loto Bienestar & Vida es una empresa de aromaterapia ubicada en Bogotá D.C. Ofrecemos kits y productos saludables a nuestros clientes.</p>
