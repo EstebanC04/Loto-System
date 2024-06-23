@@ -247,7 +247,7 @@
                             productoSelect.empty();
 
                             productos.forEach(function(producto) {
-                                var option = `<option value="${producto.idProducto}" data-precio="${producto.valorProducto}">${producto.nombreProducto}</option>`;
+                                var option = `<option value="${producto.idProducto}" data-precio="${producto.precioProducto}">${producto.nombreProducto} - $${producto.precioProducto}</option>`;
                                 productoSelect.append(option);
                             });
                         } else {
@@ -281,7 +281,6 @@
 
                 $('#productosSeleccionados').append(productoHtml);
 
-                // Calcular y actualizar el total de la venta
                 actualizarTotalVenta();
             }
 
