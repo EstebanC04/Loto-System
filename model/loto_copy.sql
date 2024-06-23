@@ -210,7 +210,7 @@ CREATE TABLE `ciudad` (
 --
 
 INSERT INTO `ciudad` (`idCiudad`, `ciudad`) VALUES
-(1, 'Bogotá'),
+(1, 'Bogotá');
 
 
 -- --------------------------------------------------------
@@ -234,17 +234,17 @@ INSERT INTO `barrio` (`idBarrio`, `barrio`, `idCiudad`) VALUES
 (2, 'Barrios Unidos', 1),
 (3, 'Bosa', 1),
 (4, 'Candelaria', 1),
-(5, 'Chapinero', 1);
+(5, 'Chapinero', 1),
 (6, 'Ciudad Bolivar', 1),
 (7, 'Engativa', 1),
 (8, 'Fontibon', 1),
 (9, 'Kennedy', 1),
-(10, 'Los Martires', 1);
+(10, 'Los Martires', 1),
 (11, 'Puente Aranda', 1),
 (12, 'Rafael Uribe Uribe', 1),
 (13, 'San Cristobal', 1),
 (14, 'Santa Fe', 1),
-(15, 'Suba', 1);
+(15, 'Suba', 1),
 (16, 'Sumapaz', 1),
 (17, 'Teusaquillo', 1),
 (18, 'Tunjuelito', 1),
@@ -500,8 +500,8 @@ CREATE TABLE `envio` (
 --
 
 INSERT INTO `envio` (`idEnvio`, `idEstadoEnvio`, `fechaEnvio`, `fechaActualizacion`, `fechaEntrega`, `idDireccion`) VALUES
-(1, 6, '2024-05-30 08:00:00', '2024-05-30 08:00:00', '2024-06-01 08:00:00', 2),
-(2, 6, '2024-05-30 08:00:00', '2024-05-30 08:00:00', '2024-06-01 08:00:00', 3);
+(1, 4, '2024-05-30 08:00:00', '2024-05-30 08:00:00', '2024-06-01 08:00:00', 6),
+(2, 4, '2024-05-30 08:00:00', '2024-05-30 08:00:00', '2024-06-01 08:00:00', 6);
 
 
 
@@ -554,10 +554,10 @@ CREATE TABLE `compra` (
 --
 
 INSERT INTO `compra` (`idCompra`, `fechaCompra`, `idProducto`, `cantProducto`, `idTipoCompra`, `idCliente`, `idEmpleado`, `idFactura`) VALUES
-(1, '2024-05-29 20:40:00', 6, 6, 1, 2, 1, 1),
+(1, '2024-05-29 20:40:00', 5, 6, 1, 2, 1, 1),
 (2, '2024-05-29 20:40:00', 3, 1, 1, 2, 1, 1),
 (3, '2024-05-29 20:50:00', 2, 1, 1, 2, 1, 2),
-(4, '2024-06-19 17:55:00', 1, 2, 2, 1, 2|, 4);
+(4, '2024-06-19 17:55:00', 1, 2, 2, 1, 2, 4);
 
 
 
