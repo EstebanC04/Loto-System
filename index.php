@@ -8,10 +8,10 @@
             <h2 class="text-center mt-5 mb-4">¡Descubre nuestras categorías!</h2>
             <div class="items"> 
                 <?php
-                include 'model/conexion.php';
-                include 'model/entities/Categoria.php';
-                $categorias = Categoria::getAllCategorias($conn);
-                foreach ($categorias as $categoria) {
+                    include 'model/conexion.php';
+                    include 'model/entities/Categoria.php';
+                    $categorias = Categoria::getAllCategorias($conn);
+                    foreach ($categorias as $categoria) {
                 ?>
                     <div class="card-product">
                         <img data-lazy="<?php echo $categoria->imagen; ?>" class="card-img-top">
@@ -36,19 +36,20 @@
             </div>
         </div>
         <!-- Quiénes somos-->
-         <div class="container mt-4 image-section" id="quienes-somos">
-            <img src="/loto/assets/images/banners/baner1.jpg" alt="Imagen Quiénes Somos">
-            <div class="overlay-text">
-                    <h2><a href="#top">Inicio</a> / Quiénes Somos</h2>
+        <div>
+            <div class="container mt-4 image-section" id="quienes-somos">
+               <img src="/loto/assets/images/banners/baner1.jpg" alt="Imagen Quiénes Somos">
+               <div class="overlay-text">
+                       <h2><a href="#top">Inicio</a> / Quiénes Somos</h2>
                 </div>
             </div>
             <div class="container mt-2">
-                <div class="row">
-                        <div class="col-md-12 text-center">
-                            <h2>Nuestra Historia</h2>
+                    <div class="row">
+                            <div class="col-md-12 text-center">
+                                <h2>Nuestra Historia</h2>
+                            </div>
                         </div>
-                    </div>
-                </div>
+            </div>
             <div class="owl-carousel owl-theme mt-4">
                 <div class="item">
                     <img src="/loto/assets/images/carrusel/Creacion emprendimiento.jpeg" alt="Creación Emprendimiento" class="timeline-img" width="420" height="308">
@@ -83,7 +84,7 @@
             </div>
         </div>
         <!-- Nuestro equipo-->
-        <<div class="container mt-4">
+        <div class="container mt-4">
     <div class="row">
         <div class="col-md-12 text-center">
             <h2>Nuestro Equipo</h2>
@@ -98,7 +99,7 @@
                     <h5 class="card-title">Esteban Cárdenas</h5>
                     <p class="card-text">Product Owner.
                         Maximizar el valor del equipo es su responsabilidad.
-                        Gran conocedor del negocio, jestiona el product backlog.
+                        Gran conocedor del negocio, gestiona el product backlog.
                         Conoce metricas cuantitativas y cualitativas del negocio
                         para medir y validar el impacto o el valor, incluyendo el rol.</p>
                 </div>
@@ -159,102 +160,102 @@
             </div>
         </div>
         <section class="section section-md section-first bg-default">
-    <div class="container">
-      <div class="row row-30 justify-content-center">
-        <div class="col-sm-8 col-md-6 col-lg-4">
-          <article class="box-contacts">
-            <div class="box-contacts-body">
-              <div class="box-contacts-icon fl-bigmug-line-cellphone55"></div>
-              <div class="box-contacts-decor"></div>
-              <p class="box-contacts-link"><a ">+57 3234393755</a></p>
-              <p class="box-contacts-link"><a ">+57 3023325657</a></p>
+            <div class="container">
+              <div class="row row-30 justify-content-center">
+                <div class="col-sm-8 col-md-6 col-lg-4">
+                  <article class="box-contacts">
+                    <div class="box-contacts-body">
+                      <div class="box-contacts-icon fl-bigmug-line-cellphone55"></div>
+                      <div class="box-contacts-decor"></div>
+                      <p class="box-contacts-link"><a ">+57 3234393755</a></p>
+                      <p class="box-contacts-link"><a ">+57 3023325657</a></p>
+                    </div>
+                  </article>
+                </div>
+                <div class="col-sm-8 col-md-6 col-lg-4">
+                  <article class="box-contacts">
+                    <div class="box-contacts-body">
+                      <div class="box-contacts-icon fl-bigmug-line-up104"></div>
+                      <div class="box-contacts-decor"></div>
+                      <p class="box-contacts-link"><a>Bogota D.C</a></p>
+                      <p class="box-contacts-link"><a>Kr 13 #65-10</a></p>
+                    </div>
+                  </article>
+                </div>
+                <div class="col-sm-8 col-md-6 col-lg-4">
+                  <article class="box-contacts">
+                    <div class="box-contacts-body">
+                      <div class="box-contacts-icon fl-bigmug-line-chat55"></div>
+                      <div class="box-contacts-decor"></div>
+                      <p class="box-contacts-link"><a href="mailto:#">Lotobienestar&vida@gmail.com</a></p>
+                      <p class="box-contacts-link"><a href="mailto:#">Lotosystem@gmail.com</a></p>
+                    </div>
+                  </article>
+                </div>
+              </div>
             </div>
-          </article>
-        </div>
-        <div class="col-sm-8 col-md-6 col-lg-4">
-          <article class="box-contacts">
-            <div class="box-contacts-body">
-              <div class="box-contacts-icon fl-bigmug-line-up104"></div>
-              <div class="box-contacts-decor"></div>
-              <p class="box-contacts-link"><a>Bogota D.C</a></p>
-              <p class="box-contacts-link"><a>Kr 13 #65-10</a></p>
-            </div>
-          </article>
-        </div>
-        <div class="col-sm-8 col-md-6 col-lg-4">
-          <article class="box-contacts">
-            <div class="box-contacts-body">
-              <div class="box-contacts-icon fl-bigmug-line-chat55"></div>
-              <div class="box-contacts-decor"></div>
-              <p class="box-contacts-link"><a href="mailto:#">Lotobienestar&vida@gmail.com</a></p>
-              <p class="box-contacts-link"><a href="mailto:#">Lotosystem@gmail.com</a></p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-          <footer class="section footer-variant-2 footer-modern context-dark section-top-image section-top-image-dark">
-  <div class="footer-variant-2-content">
-    <div class="container">
-      <div class="row row-40 justify-content-between">
-        <div class="footer-content-wrapper">
-          <div class="footer-info">
-            <div class="footer-brand">
-              <a href="index.php">
-                <img src="/loto/assets/images/logo/logo-loto_.png" alt="" width="150" height="100"/>
-              </a>
-            </div>
-            <p>Loto Bienestar & Vida es una empresa de aromaterapia ubicada en Bogotá D.C. Ofrecemos kits y productos saludables a nuestros clientes.</p>
-          </div>
-          <div class="footer-contacts-column">
-            <ul class="footer-contacts">
-              <li>
-                <div class="unit unit-spacing-xs">
-                  <div class="unit-left">
-                    <span class="icon fa fa-phone"></span>
-                  </div>
-                  <div class="unit-body">
-                    <a class="link-phone" href="tel:+573125604219">+57 3125604219</a>
+        </section>
+        <footer class="section footer-variant-2 footer-modern context-dark section-top-image section-top-image-dark">
+            <div class="footer-variant-2-content">
+              <div class="container">
+                <div class="row row-40 justify-content-between">
+                  <div class="footer-content-wrapper">
+                    <div class="footer-info">
+                      <div class="footer-brand">
+                        <a href="index.php">
+                          <img src="/loto/assets/images/logo/logo-loto_.png" alt="" width="150" height="100"/>
+                        </a>
+                      </div>
+                      <p>Loto Bienestar & Vida es una empresa de aromaterapia ubicada en Bogotá D.C. Ofrecemos kits y productos saludables a nuestros clientes.</p>
+                    </div>
+                    <div class="footer-contacts-column">
+                      <ul class="footer-contacts">
+                        <li>
+                          <div class="unit unit-spacing-xs">
+                            <div class="unit-left">
+                              <span class="icon fa fa-phone"></span>
+                            </div>
+                            <div class="unit-body">
+                              <a class="link-phone" href="tel:+573125604219">+57 3125604219</a>
+                            </div>
+                          </div>
+                        </li>
+                        <li>
+                          <div class="unit unit-spacing-xs">
+                            <div class="unit-left">
+                              <span class="icon fa fa-clock-o"></span>
+                            </div>
+                            <div class="unit-body">
+                              <p>Lunes-Domingo: 07:00AM - 05:00PM</p>
+                            </div>
+                          </div>
+                        </li>
+                        <li>
+                          <div class="unit unit-spacing-xs">
+                            <div class="unit-left">
+                              <span class="icon fa fa-location-arrow"></span>
+                            </div>
+                            <div class="unit-body">
+                              <a class="link-location" href="#">Bogotá D.C</a>
+                            </div>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
                   </div>
                 </div>
-              </li>
-              <li>
-                <div class="unit unit-spacing-xs">
-                  <div class="unit-left">
-                    <span class="icon fa fa-clock-o"></span>
-                  </div>
-                  <div class="unit-body">
-                    <p>Lunes-Domingo: 07:00AM - 05:00PM</p>
-                  </div>
+              </div>
+            </div>
+            <div class="footer-variant-2-bottom-panel">
+              <div class="container">
+                <div class="group-sm group-sm-justify">
+                  <p class="rights">
+                    <span>&copy;&nbsp;</span><span class="copyright-year"></span> <span>Loto System</span>. All rights reserved
+                  </p>
+                  <p class="rights">Design&nbsp;by&nbsp;Scrum Team 02</p>
                 </div>
-              </li>
-              <li>
-                <div class="unit unit-spacing-xs">
-                  <div class="unit-left">
-                    <span class="icon fa fa-location-arrow"></span>
-                  </div>
-                  <div class="unit-body">
-                    <a class="link-location" href="#">Bogotá D.C</a>
-                  </div>
-                </div>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="footer-variant-2-bottom-panel">
-    <div class="container">
-      <div class="group-sm group-sm-justify">
-        <p class="rights">
-          <span>&copy;&nbsp;</span><span class="copyright-year"></span> <span>Loto System</span>. All rights reserved
-        </p>
-        <p class="rights">Design&nbsp;by&nbsp;Scrum Team 02</p>
-      </div>
-    </div>
-  </div>
-</footer>
+              </div>
+            </div>
+          </footer>
     </body>
 </html>

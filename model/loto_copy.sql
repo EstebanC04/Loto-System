@@ -169,11 +169,8 @@ CREATE TABLE `cliente` (
 --
 
 INSERT INTO `cliente` (`idCliente`, `idPersona`) VALUES
-(2, 7),
-(1, 8),
-(3, 9),
-(4, 10),
-(5, 11);
+(1, 2),
+(2, 6);
 
 -- --------------------------------------------------------
 
@@ -218,10 +215,10 @@ CREATE TABLE `compra` (
 --
 
 INSERT INTO `compra` (`idCompra`, `fechaCompra`, `idProducto`, `cantProducto`, `idTipoCompra`, `idCliente`, `idEmpleado`, `idFactura`) VALUES
-(1, '2024-05-29 20:40:00', 6, 6, 1, 1, 1, 1),
-(2, '2024-05-29 20:40:00', 3, 1, 1, 1, 1, 1),
+(1, '2024-05-29 20:40:00', 6, 6, 1, 2, 1, 1),
+(2, '2024-05-29 20:40:00', 3, 1, 1, 2, 1, 1),
 (3, '2024-05-29 20:50:00', 2, 1, 1, 2, 1, 2),
-(4, '2024-06-19 17:55:00', 1, 2, 2, 2, 2, 4);
+(4, '2024-06-19 17:55:00', 1, 2, 2, 1, 2|, 4);
 
 -- --------------------------------------------------------
 
@@ -293,8 +290,8 @@ CREATE TABLE `envio` (
 --
 
 INSERT INTO `envio` (`idEnvio`, `idEstadoEnvio`, `fechaEnvio`, `fechaActualizacion`, `fechaEntrega`, `idDireccion`) VALUES
-(1, 4, '2024-05-30 08:00:00', '2024-05-30 08:00:00', '2024-06-01 08:00:00', 2),
-(2, 4, '2024-05-30 08:00:00', '2024-05-30 08:00:00', '2024-06-01 08:00:00', 3);
+(1, 6, '2024-05-30 08:00:00', '2024-05-30 08:00:00', '2024-06-01 08:00:00', 2),
+(2, 6, '2024-05-30 08:00:00', '2024-05-30 08:00:00', '2024-06-01 08:00:00', 3);
 
 -- --------------------------------------------------------
 
@@ -435,8 +432,8 @@ INSERT INTO `producto` (`idProducto`, `producto`, `valorProducto`, `imagen`, `ca
 (1, 'Almohada De Cuello', 25000, '/loto/assets/images/productos/Almohada de cuello.jpg', 20, 1, 2),
 (2, 'Difusor ultrasónico', 110000, '/loto/assets/images/productos/Difusor ultrasónico.jpg', 18, 1, 3),
 (3, 'Espuma de baño', 40000, '/loto/assets/images/productos/Espuma de baño.jpg', 40, 1, 4),
-(5, 'Jabón Artesanal Romero Menta', 18000, NULL, 45, 1, 4),
-(6, 'Aceite esencial de naranja', 10000, '/loto/assets/images/productos/Aceite escencial de naranja.jpg', 15, 1, 1);
+(4, 'Jabón Artesanal Romero Menta', 18000, '/loto/assets/images/productos/Jabón Artesanal Romero Menta.jpg', 45, 1, 4),
+(5, 'Aceite esencial de naranja', 10000, '/loto/assets/images/productos/Aceite escencial de naranja.jpg', 15, 1, 1);
 
 -- --------------------------------------------------------
 
@@ -795,7 +792,7 @@ ALTER TABLE `almacen`
 -- AUTO_INCREMENT de la tabla `barrio`
 --
 ALTER TABLE `barrio`
-  MODIFY `idBarrio` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `idBarrio` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
 -- AUTO_INCREMENT de la tabla `cargo`
@@ -813,13 +810,13 @@ ALTER TABLE `categoria`
 -- AUTO_INCREMENT de la tabla `ciudad`
 --
 ALTER TABLE `ciudad`
-  MODIFY `idCiudad` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `idCiudad` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT de la tabla `cliente`
 --
 ALTER TABLE `cliente`
-  MODIFY `idCliente` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `idCliente` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT de la tabla `complemento`
