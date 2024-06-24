@@ -31,7 +31,7 @@ try {
 
     // Modificar la consulta SQL para filtrar por el empleado
     $sql = "
-       SELECT f.idFactura, f.fechaFactura, f.totalFactura, e.fechaEnvio, es.estadoEnvio
+        SELECT f.idFactura, f.fechaFactura, f.totalFactura, e.fechaEnvio, es.estadoEnvio
         FROM factura f
         JOIN envio e ON f.idEnvio = e.idEnvio
         JOIN estadoenvio es ON e.idEstadoEnvio = es.idEstadoEnvio
@@ -39,12 +39,12 @@ try {
         JOIN empleado em ON c.idEmpleado = em.idEmpleado
         JOIN persona pr ON em.idPersona = pr.idPersona
         WHERE pr.idPersona = :idPersona 
-        GROUP BY f.idFactura, f.fechaFactura, f.totalFactura, e.fechaEnvio, es.estadoEnvio
+        GROUP BY f.idFactura, f.fechaFactura, e.fechaEnvio, es.estadoEnvio
         ORDER BY f.fechaFactura DESC;
-
     ";
+
     $stmt = $conn->prepare($sql);
-    $stmt->bindParam(':idEmpleado', $idEmpleado);
+    $stmt->bindParam(':idPersona', $idPersona);
     $stmt->execute();
     $facturas = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -60,3 +60,4 @@ try {
 } catch (Exception $e) {
     echo json_encode(["error" => "Error: " . $e->getMessage()]);
 }
+?>

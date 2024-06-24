@@ -193,21 +193,21 @@
                                         </td>
                                     </tr>
                                 `;
-                                facturasTableBody.append(row);
-                            });
+                                            facturasTableBody.append(row);
+                                        });
 
-                            $('.ver-detalle').click(function() {
-                                var idFactura = $(this).data('id');
-                                cargarDetalleFactura(idFactura);
-                            });
+                                        $('.ver-detalle').click(function() {
+                                            var idFactura = $(this).data('id');
+                                            cargarDetalleFactura(idFactura);
+                                        });
 
-                            $('.descargar-factura').click(function() {
-                                var idFactura = $(this).data('id');
-                                descargarFactura(idFactura);
-                            });
-                        }
-                    });
-                }
+                                        $('.descargar-factura').click(function() {
+                                            var idFactura = $(this).data('id');
+                                            descargarFactura(idFactura);
+                                        });
+                                    }
+                                });
+                            }
 
             function cargarDetalleFactura(idFactura) {
                     $.ajax({
@@ -229,14 +229,14 @@
                                         <td>${compra.cantProducto}</td>
                                         <td>${compra.totalCompra}</td>
                                     </tr>
-                                `;
-                                detalleTableBody.append(row);
-                            });
+                                    `;
+                                    detalleTableBody.append(row);
+                                });
 
-                            $('#detalleModal').modal('show');
-                        }
-                    });
-                }
+                                $('#detalleModal').modal('show');
+                                    }
+                                });
+                            }
 
             function cargarProductos() {
                 $.ajax({
