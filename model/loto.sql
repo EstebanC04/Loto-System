@@ -526,7 +526,7 @@ CREATE TABLE `factura` (
 --
 
 INSERT INTO `factura` (`idFactura`, `totalProductos`, `totalFactura`, `fechaFactura`, `idEnvio`) VALUES
-(1, 10, 40000, '2024-05-29 20:40:00', 1),
+(1, 10, 100000, '2024-05-29 20:40:00', 1),
 (2, 1, 110000, '2024-05-29 20:50:00', 2),
 (4, 2, 50000, '2024-06-19 17:55:00', 1);
 
