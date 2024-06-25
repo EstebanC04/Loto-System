@@ -1,5 +1,4 @@
 <?php
-
 class Factura {
     public $idFactura;
     public $totalProductos;
@@ -20,12 +19,12 @@ class Factura {
         try {
             $sql = "SELECT * FROM factura WHERE idFactura = :idFactura";
             $stmt = $conn->prepare($sql);
-            $stmt->bindParam(':idFactura', $idFactura);
+            $stmt->bindParam(':idFactura', $idFactura, PDO::PARAM_INT);
             $stmt->execute();
             $result = $stmt->fetch(PDO::FETCH_ASSOC);
             return $result;
         } catch (PDOException $e) {
-            echo "Error al obtener la factura por ID: " . $e->getMessage();
+            throw new Exception("Error al obtener la factura por ID: " . $e->getMessage());
         }
     }
 
@@ -41,7 +40,7 @@ class Factura {
                     INNER JOIN usuario u ON p.idPersona = u.idPersona
                     WHERE f.idFactura = :idFactura";
             $stmt = $conn->prepare($sql);
-            $stmt->bindParam(':idFactura', $idFactura);
+            $stmt->bindParam(':idFactura', $idFactura, PDO::PARAM_INT);
             $stmt->execute();
             $result = $stmt->fetch(PDO::FETCH_ASSOC);
             
@@ -51,7 +50,8 @@ class Factura {
             
             return $result;
         } catch (PDOException $e) {
-            echo "Error al obtener la factura completa por ID: " . $e->getMessage();
+            throw new Exception("Error al obtener la factura completa por ID: " . $e->getMessage());
         }
     }
 }
+?>

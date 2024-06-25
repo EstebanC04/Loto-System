@@ -1,3 +1,6 @@
+<?php
+require_once 'db_connection.php'; // Include your database connection file
+
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     try {
         $productos = $_POST['productos'];
@@ -7,39 +10,30 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             exit;
         }
 
-        // Verificar que todos los productos existen
-        $productoIds = array_column($productos, 'id');
-        $productoIdsString = implode(',', array_map('intval', $productoIds)); // Convertir IDs a un string separado por comas
-
-        $sql = "SELECT idProducto FROM producto WHERE idProducto IN ($productoIdsString)";
-        $stmt = $conn->query($sql);
-        $productosExistentes = $stmt->fetchAll(PDO::FETCH_COLUMN, 0);
-
-        if (count($productosExistentes) !== count($productoIds)) {
-            echo json_encode(array('success' => false, 'message' => 'Uno o más productos no existen.'));
-            exit;
-        }
-
         $conn->beginTransaction();
 
-        $sql = "INSERT INTO compra (idEmpleado, fechaCompra) VALUES ((SELECT idEmpleado FROM empleado WHERE idPersona = :idPersona), NOW())";
+        // Insertar la factura (ejemplo de inserción, ajustar según tu lógica)
+        $sql = "INSERT INTO factura (totalProductos, totalFactura, fechaFactura, idEnvio) VALUES (:totalProductos, :totalFactura, NOW(), :idEnvio)";
         $stmt = $conn->prepare($sql);
-        $stmt->bindParam(':idPersona', $idPersona, PDO::PARAM_INT);
+        $totalProductos = count($productos); // Ejemplo, ajustar según tu lógica real
+        $totalFactura = 0; // Calcular el total de la factura según los productos vendidos
+        $idEnvio = 1; // Ejemplo, ajustar según tu lógica
+        $stmt->bindParam(':totalProductos', $totalProductos, PDO::PARAM_INT);
+        $stmt->bindParam(':totalFactura', $totalFactura, PDO::PARAM_INT);
+        $stmt->bindParam(':idEnvio', $idEnvio, PDO::PARAM_INT);
         $stmt->execute();
-        
-        $idCompra = $conn->lastInsertId();
+        $idFactura = $conn->lastInsertId();
 
+        // Insertar cada compra asociada a la factura
         foreach ($productos as $producto) {
             $idProducto = $producto['id'];
             $cantidad = $producto['cantidad'];
 
-            $sql = "INSERT INTO compra (idFactura, idProducto, cantProducto, idTipoCompra) VALUES (:idCompra, :idProducto, :cantProducto, :idTipoCompra)";
+            $sql = "INSERT INTO compra (idFactura, idProducto, cantProducto, idTipoCompra) VALUES (:idFactura, :idProducto, :cantProducto, 1)";
             $stmt = $conn->prepare($sql);
-            $stmt->bindParam(':idCompra', $idCompra, PDO::PARAM_INT);
+            $stmt->bindParam(':idFactura', $idFactura, PDO::PARAM_INT);
             $stmt->bindParam(':idProducto', $idProducto, PDO::PARAM_INT);
             $stmt->bindParam(':cantProducto', $cantidad, PDO::PARAM_INT);
-            $idTipoCompra = 1;
-            $stmt->bindParam(':idTipoCompra', $idTipoCompra, PDO::PARAM_INT);
             $stmt->execute();
         }
 
@@ -55,3 +49,4 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     echo json_encode(array('success' => false, 'message' => 'Método no permitido.'));
     exit;
 }
+?>
