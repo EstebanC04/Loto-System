@@ -1,7 +1,7 @@
 <?php
 $servername = "localhost";
 $username = "root";
-$password = "7169";
+$password = "";
 $dbname = "loto_system";
 
 try {

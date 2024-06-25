@@ -1,22 +1,28 @@
 <?php
-session_start();
-include_once '../model/conexion.php';
+// Incluir la configuración de conexión a la base de datos y cualquier archivo necesario
+include '../model/entities/Producto.php';
+include '../model/conexion.php'; // Asegúrate de que la ruta sea correcta según tu estructura de archivos
 
-// Verificar si el usuario está autenticado, en este caso con $_SESSION
-if (!isset($_SESSION['idPersona'])) {
-    echo json_encode(array('success' => false, 'message' => 'No se ha iniciado sesión.'));
-    exit;
-}
+// Inicializar un array para almacenar la respuesta
+$response = array();
 
 try {
-    $sql = "SELECT idProducto, nombreProducto, precioProducto FROM producto";
+    // Consulta SQL para obtener los productos
+    $sql = "SELECT idProducto, producto, valorProducto FROM producto";
     $stmt = $conn->prepare($sql);
     $stmt->execute();
     $productos = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-    echo json_encode(array('success' => true, 'data' => $productos));
+    
+    // Preparar la respuesta en formato JSON
+    $response['success'] = true;
+    $response['data'] = $productos;
 } catch (PDOException $e) {
-    echo json_encode(array('success' => false, 'message' => 'Error al obtener los productos: ' . $e->getMessage()));
+    // En caso de error, preparar una respuesta de error
+    $response['success'] = false;
+    $response['message'] = 'Error al obtener los productos: ' . $e->getMessage();
 }
-?>
 
+// Devolver la respuesta como JSON
+header('Content-Type: application/json');
+echo json_encode($response);
+?>
