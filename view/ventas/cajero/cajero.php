@@ -68,55 +68,55 @@
             <button id="btnRegistrarVenta" class="btn btn-success" data-toggle="modal" data-target="#registroVentaModal">Registrar Venta</button>
         </div>
         <table id="facturasTable" class="table table-bordered">
-                <thead>
-                    <tr>
-                        <th>ID Factura</th>
-                        <th>Fecha Facturación</th>
-                        <th>Fecha Envío</th>
-                        <th>Estado Envío</th>
-                        <th>Total Factura</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody id="facturasTableBody">
-                    <!-- Aquí se llenarán las facturas de manera dinámica -->
-                </tbody>
-            </table>
+            <thead>
+                <tr>
+                    <th>ID Factura</th>
+                    <th>Fecha Facturación</th>
+                    <th>Fecha Envío</th>
+                    <th>Estado Envío</th>
+                    <th>Total Factura</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="facturasTableBody">
+                <!-- Aquí se llenarán las facturas de manera dinámica -->
+            </tbody>
+        </table>
     </div>
 
-   <!-- Modal para mostrar detalles de la factura -->
-        <div class="modal fade" id="detalleModal" tabindex="-1" role="dialog" aria-labelledby="detalleModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-lg" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="detalleModalLabel">Detalle de la Factura</h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <table class="table table-bordered">
-                            <thead>
-                                <tr>
-                                    <th>ID Compra</th>
-                                    <th>Imagen Producto</th>
-                                    <th>Nombre Producto</th>
-                                    <th>Valor Unitario</th>
-                                    <th>Cantidad de Productos</th>
-                                    <th>Total Compra</th>
-                                </tr>
-                            </thead>
-                            <tbody id="detalleTableBody">
-                                <!-- Aquí se llenarán los detalles de las compras de manera dinámica -->
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
-                    </div>
+    <!-- Modal para mostrar detalles de la factura -->
+    <div class="modal fade" id="detalleModal" tabindex="-1" role="dialog" aria-labelledby="detalleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="detalleModalLabel">Detalle de la Factura</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>ID Compra</th>
+                                <th>Imagen Producto</th>
+                                <th>Nombre Producto</th>
+                                <th>Valor Unitario</th>
+                                <th>Cantidad de Productos</th>
+                                <th>Total Compra</th>
+                            </tr>
+                        </thead>
+                        <tbody id="detalleTableBody">
+                            <!-- Aquí se llenarán los detalles de las compras de manera dinámica -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
                 </div>
             </div>
         </div>
+    </div>
 
     <!-- Modal para Registrar Venta -->
     <div class="modal fade" id="registroVentaModal" tabindex="-1" role="dialog" aria-labelledby="registroVentaModalLabel" aria-hidden="true">
@@ -159,88 +159,96 @@
     <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.25/js/jquery.dataTables.js"></script>
     <script>
         $(document).ready(function() {
-                $('#facturasTable').DataTable({
-                    "paging": true,
-                    "lengthChange": false,
-                    "searching": false,
-                    "ordering": true,
-                    "info": true,
-                    "autoWidth": false
+            $('#facturasTable').DataTable({
+                "paging": true,
+                "lengthChange": false,
+                "searching": false,
+                "ordering": true,
+                "info": true,
+                "autoWidth": false
+            });
+
+            cargarFacturas();
+
+            function cargarFacturas() {
+                $.ajax({
+                    url: '/loto/controller/controllerGetVentas.php',
+                    method: 'GET',
+                    dataType: 'json',
+                    success: function(response) {
+                        var facturasTableBody = $('#facturasTableBody');
+                        facturasTableBody.empty();
+
+                        response.forEach(function(factura) {
+                            var row = `
+                                <tr>
+                                    <td>${factura.idFactura}</td>
+                                    <td>${factura.fechaFactura}</td>
+                                    <td>${factura.fechaEnvio}</td>
+                                    <td>${factura.estadoEnvio}</td>
+                                    <td>${factura.totalFactura}</td> <!-- Se agrega el total de la factura -->
+                                    <td>
+                                        <button class="btn btn-primary ver-detalle" data-id="${factura.idFactura}">Ver Detalle</button>
+                                        <button class="btn btn-secondary descargar-factura" data-id="${factura.idFactura}">Descargar Factura</button>
+                                    </td>
+                                </tr>
+                            `;
+                            facturasTableBody.append(row);
+                        });
+
+                        $('.ver-detalle').click(function() {
+                            var idFactura = $(this).data('id');
+                            cargarDetalleFactura(idFactura);
+                        });
+
+                        $('.descargar-factura').click(function() {
+                            var idFactura = $(this).data('id');
+                            descargarFactura(idFactura);
+                        });
+                    },
+                    error: function(xhr, status, error) {
+                        console.error(error);
+                        alert('Error al cargar las facturas.');
+                    }
                 });
-
-                cargarFacturas();
-
-                function cargarFacturas() {
-                    $.ajax({
-                        url: '/loto/controller/controllerGetVentas.php',
-                        method: 'GET',
-                        dataType: 'json',
-                        success: function(response) {
-                            var facturasTableBody = $('#facturasTableBody');
-                            facturasTableBody.empty();
-
-                            response.forEach(function(factura) {
-                                var row = `
-                                    <tr>
-                                        <td>${factura.idFactura}</td>
-                                        <td>${factura.fechaFactura}</td>
-                                        <td>${factura.fechaEnvio}</td>
-                                        <td>${factura.estadoEnvio}</td>
-                                        <td>${factura.totalFactura}</td> <!-- Se agrega el total de la factura -->
-                                        <td>
-                                            <button class="btn btn-primary ver-detalle" data-id="${factura.idFactura}">Ver Detalle</button>
-                                            <button class="btn btn-secondary descargar-factura" data-id="${factura.idFactura}">Descargar Factura</button>
-                                        </td>
-                                    </tr>
-                                `;
-                                            facturasTableBody.append(row);
-                                        });
-
-                                        $('.ver-detalle').click(function() {
-                                            var idFactura = $(this).data('id');
-                                            cargarDetalleFactura(idFactura);
-                                        });
-
-                                        $('.descargar-factura').click(function() {
-                                            var idFactura = $(this).data('id');
-                                            descargarFactura(idFactura);
-                                        });
-                                    }
-                                });
-                            }
+            }
 
             function cargarDetalleFactura(idFactura) {
-                    $.ajax({
-                        url: '/loto/controller/controllerGetDetalleVenta.php',
-                        method: 'GET',
-                        data: { idFactura: idFactura },
-                        dataType: 'json',
-                        success: function(response) {
-                            var detalleTableBody = $('#detalleTableBody');
-                            detalleTableBody.empty();
+                $.ajax({
+                    url: '/loto/controller/controllerGetDetalleVenta.php',
+                    method: 'GET',
+                    data: { idFactura: idFactura },
+                    dataType: 'json',
+                    success: function(response) {
+                        var detalleTableBody = $('#detalleTableBody');
+                        detalleTableBody.empty();
 
-                            response.forEach(function(compra) {
-                                var row = `
-                                    <tr>
-                                        <td>${compra.idCompra}</td>
-                                        <td><img src="${compra.imagen}" alt="Imagen Producto" style="max-width: 100px; max-height: 100px;"></td>
-                                        <td>${compra.producto}</td>
-                                        <td>${compra.valorProducto}</td>
-                                        <td>${compra.cantProducto}</td>
-                                        <td>${compra.totalCompra}</td>
-                                    </tr>
-                                    `;
-                                    detalleTableBody.append(row);
-                                });
+                        response.forEach(function(compra) {
+                            var row = `
+                                <tr>
+                                    <td>${compra.idCompra}</td>
+                                    <td><img src="${compra.imagen}" alt="Imagen Producto" style="max-width: 100px; max-height: 100px;"></td>
+                                    <td>${compra.producto}</td>
+                                    <td>${compra.valorProducto}</td>
+                                    <td>${compra.cantProducto}</td>
+                                    <td>${compra.totalCompra}</td>
+                                </tr>
+                            `;
+                            detalleTableBody.append(row);
+                        });
 
-                                $('#detalleModal').modal('show');
-                                    }
-                                });
-                            }
+                        $('#detalleModal').modal('show');
+                    },
+                    error: function(xhr, status, error) {
+                        console.error(error);
+                        alert('Error al cargar el detalle de la factura.');
+                    }
+                });
+            }
 
             function cargarProductos() {
                 $.ajax({
-                    url: '/loto/controller/controllerGetProductos.php',
+                    url: '/loto/controller/controllerGetProducto.php',
                     method: 'GET',
                     dataType: 'json',
                     success: function(response) {
@@ -250,15 +258,21 @@
                             productoSelect.empty();
 
                             productos.forEach(function(producto) {
-                                var option = `<option value="${producto.idProducto}" data-precio="${producto.precioProducto}">${producto.nombreProducto} - $${producto.precioProducto}</option>`;
+                                var option = `<option value="${producto.idProducto}" data-precio="${producto.valorProducto}">${producto.producto} - $${producto.valorProducto}</option>`;
                                 productoSelect.append(option);
                             });
                         } else {
                             alert(response.message);
                         }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error(error);
+                        alert('Error al cargar los productos.');
                     }
                 });
             }
+
+            cargarProductos();
 
             $('#agregarProducto').click(function() {
                 var productoId = $('#producto').val();
@@ -278,7 +292,9 @@
                         <input type="hidden" class="producto-id" value="${productoId}">
                         <input type="hidden" class="producto-precio" value="${precioUnitario}">
                         <input type="hidden" class="producto-cantidad" value="${cantidad}">
-                        <span class="eliminar-producto" data-id="${productoId}">&times;</span>
+                        <button type="button" class="btn btn-danger eliminar-producto" data-id="${productoId}">
+                            <i class="fas fa-times"></i>
+                        </button>
                     </div>
                 `;
 
@@ -286,6 +302,11 @@
 
                 actualizarTotalVenta();
             }
+
+            $('#productosSeleccionados').on('click', '.eliminar-producto', function() {
+                $(this).parent('.producto-seleccionado').remove();
+                actualizarTotalVenta();
+            });
 
             function actualizarTotalVenta() {
                 var total = 0;
@@ -298,24 +319,21 @@
                 $('#totalVenta').text(total.toFixed(2));
             }
 
-            $('#productosSeleccionados').on('click', '.eliminar-producto', function() {
-                $(this).parent('.producto-seleccionado').remove();
-                actualizarTotalVenta();
-            });
-
             $('#guardarVenta').click(function() {
                 var productosSeleccionados = [];
-
                 $('.producto-seleccionado').each(function() {
                     var productoId = $(this).find('.producto-id').val();
                     var cantidad = $(this).find('.producto-cantidad').val();
                     var precioUnitario = $(this).find('.producto-precio').val();
+
                     productosSeleccionados.push({
                         id: productoId,
                         cantidad: cantidad,
                         precioUnitario: precioUnitario
                     });
                 });
+                
+                console.log(productosSeleccionados);
 
                 guardarVenta(productosSeleccionados);
             });
@@ -330,10 +348,14 @@
                         if (response.success) {
                             alert('Venta registrada con éxito');
                             $('#registroVentaModal').modal('hide');
-                            cargarVentas();
+                            cargarFacturas();
                         } else {
-                            alert('Error al registrar la venta');
+                            alert('Error al registrar la venta: ' + response.message);
                         }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error(error);
+                        alert('Error de comunicación con el servidor.');
                     }
                 });
             }
