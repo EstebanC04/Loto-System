@@ -64,7 +64,7 @@
         <nav class="navbar">
             <div class="nav-left">
                 <span class="menu-icon" onclick="toggleNav()">&#9776;</span>
-                <a href="/loto/view/admin/admin.php" class="navbar-brand">
+                <a href="/loto/view/logistica/logistica.php" class="navbar-brand">
                     <img src="/loto/assets/images/logo/logo-loto.png" alt="Logo" class="logo">
                 </a>
             </div>
@@ -84,10 +84,7 @@
             </div>
         </nav>
     </header>
-    <div id="mySidenav" class="sidebar">
-        <a href="/loto/view/admin/logistica.php">Productos</a>
-        <a href="/loto/view/admin/logistica_envios.php">Envios</a>
-    </div>
+    
     <div id="overlay"></div>
     <div id="loader-wrapper">
         <div id="loader"></div>
