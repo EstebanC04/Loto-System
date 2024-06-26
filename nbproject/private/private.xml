@@ -3,10 +3,20 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
+<<<<<<< HEAD
             <file>file:/C:/xampp/htdocs/loto/controller/controllerRegistrarVenta.php</file>
             <file>file:/C:/xampp/htdocs/loto/model/entities/Compra.php</file>
             <file>file:/C:/xampp/htdocs/loto/view/ventas/cajero/cajero.php</file>
             <file>file:/C:/xampp/htdocs/loto/model/loto.sql</file>
+=======
+            <file>file:/C:/xampp/htdocs/loto/model/entities/Empleado.php</file>
+            <file>file:/C:/xampp/htdocs/loto/model/entities/Rol.php</file>
+            <file>file:/C:/xampp/htdocs/loto/controller/controllerRegistrarUsuarioAdmin.php</file>
+            <file>file:/C:/xampp/htdocs/loto/view/admin/admin_usuarios.php</file>
+            <file>file:/C:/xampp/htdocs/loto/model/entities/Persona.php</file>
+            <file>file:/C:/xampp/htdocs/loto/model/entities/Cargo.php</file>
+            <file>file:/C:/xampp/htdocs/loto/model/entities/Usuario.php</file>
+>>>>>>> c7c8bfaa15479a8df65b432c291f106db5d674f4
         </group>
     </open-files>
 </project-private>
