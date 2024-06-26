@@ -2,8 +2,11 @@
 <html lang="es">
 <head>
     <?php include '../include/header_admin.php'; ?>
-    
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.25/css/jquery.dataTables.css">
     <style>
+        .container{
+            margin-top: 150px;
+        }
         /* Estilos generales de botones */
         .btn-primary, .btn-info, .btn-success, .btn-danger {
             background-color: #57b572;
@@ -41,199 +44,18 @@
     </style>
 </head>
 <body>
-<<<<<<< HEAD
-      <?php
-        // put your code here
-      ?>
-    </body>
-=======
-
-    
-    <div class="container"> 
-    <!-- Agregar Botón para Abrir Modal -->
-    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#registroUsuarioModal">
-        Registrar Usuario
-    </button>
-
-     
-    <!-- Datatable para mostrar usuarios -->
-    <table id="usuariosTable" class="table table-striped table-bordered">
-        <thead>
-            <tr>
-                <th>Nombre Completo</th>
-                <th>Rol</th>
-                <th>Correo</th>
-                <th>Celular</th>
-                <th>Estado</th>
-                <th>Fecha de Creación</th>
-                <th>Fecha de Actualización</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php
-            include_once '../../model/conexion.php';
-            include_once '../../model/entities/Usuario.php';
-            $usuarios = Usuario::getAll($conn);
-            foreach ($usuarios as $usuario) {
-                if ($usuario['idRol'] != 4) { // No mostrar usuarios con idRol 4
-                    echo "<tr>
-                        <td>{$usuario['primNombre']} {$usuario['primApellido']}</td>
-                        <td>{$usuario['nombreRol']}</td>
-                        <td>{$usuario['correo']}</td>
-                        <td>{$usuario['celular']}</td>
-                        <td>{$usuario['idEstado']}</td>
-                        <td>{$usuario['fechaCreacion']}</td>
-                        <td>{$usuario['fechaModificacion']}</td>
-                        <td>
-                            <button class='btn btn-warning btnEdit' data-id='{$usuario['idPersona']}'>Editar</button>
-                            <button class='btn btn-danger btnDelete' data-id='{$usuario['idPersona']}'>Eliminar</button>
-                        </td>
-                    </tr>";
-                }
-            }
-            ?>
-        </tbody>
-    </table>
-    </div>
-    <!-- Modal de Edición de Usuario -->
-    <div class="modal fade" id="editarUsuarioModal" tabindex="-1" role="dialog" aria-labelledby="editarUsuarioModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="editarUsuarioModalLabel">Editar Usuario</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <form id="editarUsuarioForm">
-                        <!-- Campos para editar usuario, similares a los de registro -->
-                        <!-- Aquí deberás cargar los datos del usuario a editar mediante AJAX -->
-                        <div class="form-group">
-                            <label for="editPrimNombre">Primer Nombre</label>
-                            <input type="text" class="form-control" id="editPrimNombre" name="primNombre" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="editSecNombre">Segundo Nombre</label>
-                            <input type="text" class="form-control" id="editSecNombre" name="secNombre">
-                        </div>
-                        <div class="form-group">
-                            <label for="editPrimApellido">Primer Apellido</label>
-                            <input type="text" class="form-control" id="editPrimApellido" name="primApellido" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="editSecApellido">Segundo Apellido</label>
-                            <input type="text" class="form-control" id="editSecApellido" name="secApellido">
-                        </div>
-                        <div class="form-group">
-                            <label for="editCelular">Celular</label>
-                            <input type="text" class="form-control" id="editCelular" name="celular" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="editCorreo">Correo</label>
-                            <input type="email" class="form-control" id="editCorreo" name="correo" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="editUsuario">Usuario</label>
-                            <input type="text" class="form-control" id="editUsuario" name="usuario" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="editContrasena">Contraseña</label>
-                            <input type="password" class="form-control" id="editContrasena" name="contrasena">
-                        </div>
-                        <div class="form-group">
-                            <label for="editIdRol">Rol</label>
-                            <select class="form-control" id="editIdRol" name="idRol" required>
-                                <!-- Rellenar los roles mediante PHP -->
-                                <?php
-                                    $roles = Rol::getAllRoles($conn);
-                                    foreach ($roles as $rol) {
-                                        echo "<option value='{$rol['idRol']}'>{$rol['rol']}</option>";
-                                    }
-                                ?>
-                            </select>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Guardar Cambios</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-
-       <!-- Modal de Registro de Usuario -->
-    <div class="modal fade" id="registroUsuarioModal" tabindex="-1" role="dialog" aria-labelledby="registroUsuarioModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="registroUsuarioModalLabel">Registrar Usuario</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <form id="registroUsuarioForm">
-                        <!-- Campos del formulario de persona -->
-                        <div class="form-group">
-                            <label for="primNombre">Primer Nombre</label>
-                            <input type="text" class="form-control" id="primNombre" name="primNombre" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="secNombre">Segundo Nombre</label>
-                            <input type="text" class="form-control" id="secNombre" name="secNombre">
-                        </div>
-                        <div class="form-group">
-                            <label for="primApellido">Primer Apellido</label>
-                            <input type="text" class="form-control" id="primApellido" name="primApellido" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="secApellido">Segundo Apellido</label>
-                            <input type="text" class="form-control" id="secApellido" name="secApellido">
-                        </div>
-                        <div class="form-group">
-                            <label for="celular">Celular</label>
-                            <input type="text" class="form-control" id="celular" name="celular" required>
-                        </div>
-                        <!-- Otros campos de la tabla persona -->
-                        
-                        <!-- Campos del formulario de usuario -->
-                        <div class="form-group">
-                            <label for="correo">Correo</label>
-                            <input type="email" class="form-control" id="correo" name="correo" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="usuario">Usuario</label>
-                            <input type="text" class="form-control" id="usuario" name="usuario" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="contrasena">Contraseña</label>
-                            <input type="password" class="form-control" id="contrasena" name="contrasena" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="idRol">Rol</label>
-                            <select class="form-control" id="idRol" name="idRol" required>
-                                <?php
-                                    include_once '../../model/entities/Rol.php';
-                                    $roles = Rol::getAllRoles($conn);
-                                    foreach ($roles as $rol) {
-                                        echo "<option value='{$rol['idRol']}'>{$rol['rol']}</option>";
-                                    }
-                                ?>
-                            </select>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Registrar</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-<<<<<<< HEAD
-=======
-    <!-- Datatable para mostrar usuarios -->
     <div class="container">
-        <h2>Lista de usuarios</h2>
-            <table id="usuariosTable" class="table table-striped table-bordered">
+        <!-- Botón para abrir el modal de registrar usuario -->
+        <div class="button-container">
+            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#registroUsuarioModal">
+                Registrar Usuario
+            </button>
+        </div>
+
+        <!-- Datatable para mostrar usuarios -->
+        <div class="">
+            <h2>Lista de usuarios</h2>
+            <table id="usuariosTable" class="table">
                 <thead>
                     <tr>
                         <th>Nombre Completo</th>
@@ -261,7 +83,7 @@
                                 <td>{$usuario['fechaCreacion']}</td>
                                 <td>{$usuario['fechaModificacion']}</td>
                                 <td>
-                                    <button class='btn btn-info' data-id='{$usuario['idPersona']}'>Editar</button>
+                                    <button class='btn btn-info' data-toggle='modal' data-target='#editarUsuarioModal' data-id='{$usuario['idPersona']}'>Editar</button>
                                 </td>
                             </tr>";
                         }
@@ -270,7 +92,91 @@
                 </tbody>
             </table>
         </div>
-        
+    </div>
+
+    <!-- Modal de Registro de Usuario -->
+<div class="modal fade" id="registroUsuarioModal" tabindex="-1" role="dialog" aria-labelledby="registroUsuarioModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="registroUsuarioModalLabel">Registrar Usuario</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="registroUsuarioForm">
+                    <!-- Campos del formulario de persona -->
+                    <div class="form-group">
+                        <label for="primNombre">Primer Nombre</label>
+                        <input type="text" class="form-control" id="primNombre" name="primNombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="secNombre">Segundo Nombre</label>
+                        <input type="text" class="form-control" id="secNombre" name="secNombre">
+                    </div>
+                    <div class="form-group">
+                        <label for="primApellido">Primer Apellido</label>
+                        <input type="text" class="form-control" id="primApellido" name="primApellido" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="secApellido">Segundo Apellido</label>
+                        <input type="text" class="form-control" id="secApellido" name="secApellido">
+                    </div>
+                    <div class="form-group">
+                        <label for="celular">Celular</label>
+                        <input type="text" class="form-control" id="celular" name="celular" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="docPersona">Documento</label>
+                        <input type="text" class="form-control" id="docPersona" name="docPersona" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="idGenero">Género</label>
+                        <select class="form-control" id="idGenero" name="idGenero" required>
+                            <?php
+                                include_once '../../model/entities/Genero.php';
+                                $generos = Genero::getAllGeneros($conn);
+                                foreach ($generos as $genero) {
+                                    echo "<option value='{$genero['idGenero']}'>{$genero['genero']}</option>";
+                                }
+                            ?>
+                        </select>
+                    </div>
+                    
+                    <!-- Campos del formulario de usuario -->
+                    <div class="form-group">
+                        <label for="correo">Correo</label>
+                        <input type="email" class="form-control" id="correo" name="correo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="usuario">Usuario</label>
+                        <input type="text" class="form-control" id="usuario" name="usuario" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contrasena">Contraseña</label>
+                        <input type="password" class="form-control" id="contrasena" name="contrasena" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="idRol">Rol</label>
+                        <select class="form-control" id="idRol" name="idRol" required>
+                            <?php
+                                include_once '../../model/entities/Rol.php';
+                                $roles = Rol::getAllRoles($conn);
+                                foreach ($roles as $rol) {
+                                    echo "<option value='{$rol['idRol']}'>{$rol['rol']}</option>";
+                                }
+                            ?>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Registrar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
     <!-- Modal de Edición de Usuario -->
     <div class="modal fade" id="editarUsuarioModal" tabindex="-1" role="dialog" aria-labelledby="editarUsuarioModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -335,8 +241,11 @@
             </div>
         </div>
     </div>
-
->>>>>>> Edwin
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+       <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>            
+       <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+       <script src="https://cdn.datatables.net/1.10.25/js/jquery.dataTables.min.js"></script>
     <script>
         // Manejar la edición del formulario
         $('#usuariosTable').on('click', '.btnEdit', function() {
@@ -406,7 +315,7 @@
             var formData = $(this).serialize();
             $.ajax({
                 type: 'POST',
-                url: '../../controllerRegistrarUsuariosAdmin.php',
+                url: '/loto/controller/controllerRegistrarUsuarioAdmin.php',
                 data: formData,
                 success: function(response) {
                     alert('Usuario registrado exitosamente');
@@ -429,5 +338,4 @@
     </script>
   
 </body>
->>>>>>> c7c8bfaa15479a8df65b432c291f106db5d674f4
 </html>
