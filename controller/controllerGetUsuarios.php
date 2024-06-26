@@ -5,6 +5,7 @@ include_once '../../model/entities/Persona.php';
 
 if ($_SERVER['REQUEST_METHOD'] == 'GET') {
     $idPersona = $_GET['idPersona'];
+<<<<<<< HEAD
 
     try {
         // Obtener información de la persona
@@ -22,4 +23,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'GET') {
     } catch (Exception $e) {
         echo json_encode(['error' => 'Error al obtener los datos del usuario: ' . $e->getMessage()]);
     }
+=======
+    $usuario = Usuario::getUsuarioById($conn, $idPersona); // Ajusta el método según tu implementación
+    echo json_encode($usuario);
+>>>>>>> Edwin
 }
