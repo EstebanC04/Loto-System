@@ -4,13 +4,6 @@
     <?php include '../include/header_admin.php'; ?>
     
     <style>
-        .container {
-            margin-top: 130px;
-        }
-        .modal-footer .btn {
-            margin-left: 10px;
-        }
-        
         /* Estilos generales de botones */
         .btn-primary, .btn-info, .btn-success, .btn-danger {
             background-color: #57b572;
@@ -122,44 +115,46 @@
     </div>
     
     <!-- Datatable para mostrar usuarios -->
-    <table id="usuariosTable" class="table table-striped table-bordered">
-        <thead>
-            <tr>
-                <th>Nombre Completo</th>
-                <th>Rol</th>
-                <th>Correo</th>
-                <th>Celular</th>
-                <th>Estado</th>
-                <th>Fecha de Creación</th>
-                <th>Fecha de Actualización</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php
-            include_once '../../model/entities/Usuario.php';
-            $usuarios = Usuario::getAll($conn);
-            foreach ($usuarios as $usuario) {
-                if ($usuario['idRol'] != 4) { // No mostrar usuarios con idRol 4
-                    echo "<tr>
-                        <td>{$usuario['primNombre']} {$usuario['primApellido']}</td>
-                        <td>{$usuario['nombreRol']}</td>
-                        <td>{$usuario['correo']}</td>
-                        <td>{$usuario['celular']}</td>
-                        <td>{$usuario['idEstado']}</td>
-                        <td>{$usuario['fechaCreacion']}</td>
-                        <td>{$usuario['fechaModificacion']}</td>
-                        <td>
-                            <button class='btn btn-warning btnEdit' data-id='{$usuario['idPersona']}'>Editar</button>
-                            <button class='btn btn-danger btnDelete' data-id='{$usuario['idPersona']}'>Eliminar</button>
-                        </td>
-                    </tr>";
-                }
-            }
-            ?>
-        </tbody>
-    </table>
-
+    <div class="container">
+        <h2>Lista de usuarios</h2>
+            <table id="usuariosTable" class="table table-striped table-bordered">
+                <thead>
+                    <tr>
+                        <th>Nombre Completo</th>
+                        <th>Rol</th>
+                        <th>Correo</th>
+                        <th>Celular</th>
+                        <th>Estado</th>
+                        <th>Fecha de Creación</th>
+                        <th>Fecha de Actualización</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php
+                    include_once '../../model/entities/Usuario.php';
+                    $usuarios = Usuario::getAll($conn);
+                    foreach ($usuarios as $usuario) {
+                        if ($usuario['idRol'] != 4) { // No mostrar usuarios con idRol 4
+                            echo "<tr>
+                                <td>{$usuario['nombre']}</td>
+                                <td>{$usuario['rol']}</td>
+                                <td>{$usuario['correo']}</td>
+                                <td>{$usuario['celular']}</td>
+                                <td>{$usuario['estado']}</td>
+                                <td>{$usuario['fechaCreacion']}</td>
+                                <td>{$usuario['fechaModificacion']}</td>
+                                <td>
+                                    <button class='btn btn-info' data-id='{$usuario['idPersona']}'>Editar</button>
+                                </td>
+                            </tr>";
+                        }
+                    }
+                    ?>
+                </tbody>
+            </table>
+        </div>
+        
     <!-- Modal de Edición de Usuario -->
     <div class="modal fade" id="editarUsuarioModal" tabindex="-1" role="dialog" aria-labelledby="editarUsuarioModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">

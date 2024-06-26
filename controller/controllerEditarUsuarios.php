@@ -12,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $celular = $_POST['celular'];
     $correo = $_POST['correo'];
     $usuario = $_POST['usuario'];
-    $contrasena = password_hash($_POST['contrasena'], PASSWORD_BCRYPT);
+    $contrasena = password_hash($_POST['contrasena'], PASSWORD_BCRYPT); // Asegúrate de que este campo coincida con el formulario
     $idRol = $_POST['idRol'];
     $fechaModificacion = date('Y-m-d H:i:s');
 
@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $usuarioObj->idPersona = $idPersona;
         $usuarioObj->correo = $correo;
         $usuarioObj->usuario = $usuario;
-        $usuarioObj->contrasena = $contrasena;
+        $usuarioObj->contrasena = $contrasena; // Asegúrate de que este campo coincida con el formulario
         $usuarioObj->fechaModificacion = $fechaModificacion;
         $usuarioObj->idRol = $idRol;
 
@@ -42,3 +42,4 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         echo 'Error al editar el usuario: ' . $e->getMessage();
     }
 }
+

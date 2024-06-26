@@ -180,6 +180,30 @@ class Usuario {
         }
     }
 
+    public static function getAll($conn) {
+        try {
+            $sql = "SELECT  u.idUsuario,
+                            u.idPersona, 
+                            CONCAT (p.primNombre,' ',p.primApellido) AS nombre, 
+                            u.correo, 
+                            p.celular, 
+                            e.estado, 
+                            u.fechaCreacion, 
+                            u.fechaModificacion, 
+                            r.rol,
+                            u.idRol,
+                            u.idEstado
+                  FROM usuario u
+                  INNER JOIN persona p ON u.idPersona = p.idPersona
+                  INNER JOIN rol r ON u.idRol = r.idRol
+                  INNER JOIN estado e ON u.idEstado = e.idEstado";
+            $stmt = $conn->prepare($sql);
+            $stmt->execute();
+            $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            return $result;
+        } catch (PDOException $e) {
+            echo "Error al obtener todos los usuarios: " . $e->getMessage();
+            return false;
+        }
+    }
 }
-
-
