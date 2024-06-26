@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loto System - Admin</title>
+    <title>Loto System - Logistica</title>
     <link rel="icon" href="/loto/assets/images/logo/lotoicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="/loto/assets/css/admin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
@@ -86,7 +86,7 @@
     </header>
     <div id="mySidenav" class="sidebar">
         <a href="/loto/view/admin/logistica.php">Productos</a>
-        <a href="/loto/view/admin/admin_logistica_envios.php">Envios</a>
+        <a href="/loto/view/admin/logistica_envios.php">Envios</a>
     </div>
     <div id="overlay"></div>
     <div id="loader-wrapper">
@@ -96,10 +96,10 @@
         <div class="tabs">
             <ul class="nav nav-tabs">
                 <li class="nav-item">
-                    <a class="nav-link <?php echo ($current_page == 'logistica_productos') ? 'active' : ''; ?>" href="/loto/view/admin/admin_logistica_envios.php">Envíos</a>
+                    <a class="nav-link <?php echo ($current_page == 'logistica') ? 'active' : ''; ?>" href="/loto/view/logistica/logistica.php">Productos</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link <?php echo ($current_page == 'logistica_envios') ? 'active' : ''; ?>" href="/loto/view/admin/admin_logistica_productos.php">Productos</a>
+                    <a class="nav-link <?php echo ($current_page == 'logistica_envios') ? 'active' : ''; ?>" href="/loto/view/logistica/logistica_envios.php">Envios</a>
                 </li>
             </ul>
         </div>
