@@ -17,4 +17,18 @@ class Rol {
             echo "Error al obtener el rol: " . $e->getMessage();
         }
     }
+    
+    // Método para obtener todos los roles
+    public static function getAllRoles($conn) {
+        try {
+            $sql = "SELECT * FROM rol";
+            $stmt = $conn->prepare($sql);
+            $stmt->execute();
+            $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            return $result;
+        } catch (PDOException $e) {
+            echo "Error al obtener los roles: " . $e->getMessage();
+            return [];
+        }
+    }
 }

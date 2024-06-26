@@ -114,5 +114,4 @@ class Persona {
             echo "Error al obtener los datos de la persona por ID: " . $e->getMessage();
         }
     }
-
 }
