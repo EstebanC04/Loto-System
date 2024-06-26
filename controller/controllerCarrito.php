@@ -20,18 +20,13 @@ function agregarAlCarrito($idProducto, $cantidad) {
     }
 }
 
-// Función para eliminar un producto del carrito
-function eliminarDelCarrito($idProducto) {
-    // Verificar si el carrito existe y si el producto está en el carrito
-    if (isset($_SESSION['carrito'][$idProducto])) {
-        // Eliminar el producto del carrito
-        unset($_SESSION['carrito'][$idProducto]);
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $action = $_POST['action'];
+    if ($action == 'agregar') {
+        $idProducto = $_POST['idProducto'];
+        $cantidad = $_POST['cantidad'];
+        agregarAlCarrito($idProducto, $cantidad);
+        echo json_encode(array('status' => 'success', 'message' => 'Producto agregado al carrito'));
     }
+    // Otras acciones pueden manejarse aquí
 }
-
-// Función para vaciar el carrito
-function vaciarCarrito() {
-    // Eliminar todos los productos del carrito
-    unset($_SESSION['carrito']);
-}
-
