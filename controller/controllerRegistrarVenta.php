@@ -50,12 +50,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
         // Verificar que todos los productos existen
         foreach ($productos as $producto) {
-            $sql = "SELECT idProducto FROM producto WHERE idProducto = :idProducto";
+            $sql = "SELECT idProducto, cantProducto FROM producto WHERE idProducto = :idProducto";
             $stmt = $conn->prepare($sql);
             $stmt->bindParam(':idProducto', $producto['id'], PDO::PARAM_INT);
             $stmt->execute();
-            if (!$stmt->fetch(PDO::FETCH_ASSOC)) {
+            $productoDB = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if (!$productoDB) {
                 throw new Exception("Producto con ID " . $producto['id'] . " no encontrado.");
+            }
+
+            if ($productoDB['cantProducto'] < $producto['cantidad']) {
+                throw new Exception("No hay suficiente cantidad del producto con ID " . $producto['id'] . ".");
             }
         }
 
@@ -72,9 +78,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         
         $idFactura = $conn->lastInsertId();
 
-        // Insertar en la tabla 'compra'
+        // Insertar en la tabla 'compra' y actualizar la cantidad de productos
         foreach ($productos as $producto) {
-            $sql = "INSERT INTO compra (idFactura, idProducto, cantProducto, idTipoCompra, idEmpleado, idCliente) VALUES (:idFactura, :idProducto, :cantProducto, :idTipoCompra, :idEmpleado, :idCliente)";
+            $sql = "INSERT INTO compra (idFactura, idProducto, cantProducto, idTipoCompra, idEmpleado, idCliente, fechaCompra) VALUES (:idFactura, :idProducto, :cantProducto, :idTipoCompra, :idEmpleado, :idCliente, NOW())";
             $stmt = $conn->prepare($sql);
             $stmt->bindParam(':idFactura', $idFactura, PDO::PARAM_INT);
             $stmt->bindParam(':idProducto', $producto['id'], PDO::PARAM_INT);
@@ -83,6 +89,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $stmt->bindParam(':idTipoCompra', $idTipoCompra, PDO::PARAM_INT);
             $stmt->bindParam(':idEmpleado', $idEmpleado, PDO::PARAM_INT);
             $stmt->bindParam(':idCliente', $idCliente, PDO::PARAM_INT);
+            $stmt->execute();
+
+            // Actualizar la cantidad de productos en la tabla 'producto'
+            $sql = "UPDATE producto SET cantProducto = cantProducto - :cantProducto WHERE idProducto = :idProducto";
+            $stmt = $conn->prepare($sql);
+            $stmt->bindParam(':cantProducto', $producto['cantidad'], PDO::PARAM_INT);
+            $stmt->bindParam(':idProducto', $producto['id'], PDO::PARAM_INT);
             $stmt->execute();
         }
 
